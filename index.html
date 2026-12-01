@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-IN" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#031018" />
+    <title>ARHAM QUANT | Research. Clarity. Conviction.</title>
+    <meta
+      name="description"
+      content="ARHAM QUANT combines quantitative screening with analyst-led equity research to evaluate businesses through fundamentals, outlook, risk, and market signals."
+    />
+    <meta property="og:title" content="ARHAM QUANT | Research. Clarity. Conviction." />
+    <meta
+      property="og:description"
+      content="Beyond the numbers. Into the business. Structured quantitative and qualitative equity research for Indian capital markets."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('arham-quant-theme');
+          if (saved === 'light') {
+            document.documentElement.classList.remove('dark');
+            document.documentElement.style.colorScheme = 'light';
+          } else {
+            document.documentElement.classList.add('dark');
+            document.documentElement.style.colorScheme = 'dark';
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#F7F9FC] text-[#0D2236] antialiased transition-colors duration-300 selection:bg-[#F2B705]/40 selection:text-[#042F47] dark:bg-[#031018] dark:text-[#F4F9FA] dark:selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

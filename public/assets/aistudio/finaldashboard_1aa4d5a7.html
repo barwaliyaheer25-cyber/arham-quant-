@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stock Portfolio Monte Carlo Simulator</title>
+  <meta name="description" content="Simulate monthly stock buying strategy outcomes with Monte Carlo analysis. View absolute returns and XIRR projections." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <style>
+    /* ───────── Reset & Base ───────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-primary:    #0b0b1a;
+      --bg-secondary:  #10102a;
+      --bg-card:       rgba(22, 22, 50, 0.65);
+      --bg-card-hover: rgba(30, 30, 65, 0.80);
+      --bg-input:      rgba(255,255,255,0.06);
+      --border-subtle: rgba(255,255,255,0.08);
+      --border-accent: rgba(120,120,255,0.25);
+      --text-primary:  #e8e8f0;
+      --text-secondary:#9a9ab5;
+      --text-muted:    #6b6b88;
+      --accent:        #7c6cf0;
+      --accent-bright: #9b8aff;
+      --green:         #34d399;
+      --green-dim:     rgba(52,211,153,0.15);
+      --red:           #f87171;
+      --red-dim:       rgba(248,113,113,0.15);
+      --blue:          #60a5fa;
+      --orange:        #fbbf24;
+      --radius:        14px;
+      --radius-sm:     10px;
+      --shadow:        0 8px 32px rgba(0,0,0,0.45);
+      --transition:    0.25s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    html { font-size: 15px; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg-primary);
+      background-image:
+        radial-gradient(ellipse 80% 60% at 20% 10%, rgba(100,80,220,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 80% 90%, rgba(60,120,255,0.06) 0%, transparent 60%);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ───────── Layout ───────── */
+    .app-container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 28px 24px 60px;
+    }
+
+    /* ───────── Header ───────── */
+    .header {
+      text-align: center;
+      margin-bottom: 36px;
+      animation: fadeInDown 0.6s ease-out;
+    }
+    .header h1 {
+      font-size: 2.1rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, var(--accent-bright), var(--blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 6px;
+    }
+    .header p {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* ───────── Card ───────── */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+      transition: border-color var(--transition), box-shadow var(--transition);
+      margin-bottom: 24px;
+    }
+    .card:hover {
+      border-color: var(--border-accent);
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .card-title .icon {
+      font-size: 1.2rem;
+    }
+
+    /* ───────── Settings Row ───────── */
+    .settings-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 18px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 7px;
+    }
+
+    .input-group input,
+    .input-group select {
+      width: 100%;
+      padding: 10px 14px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 500;
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .input-group input:focus,
+    .input-group select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(124,108,240,0.18);
+    }
+    .input-group input[type="number"] { -moz-appearance: textfield; }
+    .input-group input::-webkit-outer-spin-button,
+    .input-group input::-webkit-inner-spin-button { -webkit-appearance: none; }
+
+    /* ───────── Bracket Grid ───────── */
+    .bracket-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 550px) {
+      .bracket-grid { grid-template-columns: 1fr; }
+    }
+
+    .bracket-item {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      text-align: center;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+    .bracket-item:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-2px);
+    }
+    .bracket-item .bracket-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      letter-spacing: 0.3px;
+    }
+    .bracket-item.positive .bracket-label { color: var(--green); }
+    .bracket-item.negative .bracket-label { color: var(--red); }
+
+    .bracket-item input {
+      width: 100%;
+      padding: 8px 10px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 600;
+      text-align: center;
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .bracket-item input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(124,108,240,0.18);
+    }
+
+    .total-stocks {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+    .total-stocks strong { color: var(--accent-bright); font-weight: 700; }
+
+    .total-stocks-input {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .total-stocks-input label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .total-stocks-input input {
+      width: 90px;
+      padding: 8px 12px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-sm);
+      color: var(--accent-bright);
+      font-family: inherit;
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-align: center;
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .total-stocks-input input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(124,108,240,0.18);
+    }
+
+    .bracket-item.auto-filled {
+      position: relative;
+      border-color: rgba(96,165,250,0.25);
+      background: rgba(96,165,250,0.06);
+    }
+    .bracket-item.auto-filled input {
+      color: var(--blue);
+      background: rgba(96,165,250,0.08);
+      cursor: default;
+    }
+    .bracket-item.auto-filled .auto-badge {
+      display: inline-block;
+      font-size: 0.62rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--blue);
+      background: rgba(96,165,250,0.12);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-top: 6px;
+    }
+    .bracket-error {
+      color: var(--red);
+      font-size: 0.8rem;
+      text-align: center;
+      margin-top: 8px;
+      min-height: 1.2em;
+    }
+
+    /* ───────── Run Button ───────── */
+    .run-btn {
+      display: block;
+      width: 100%;
+      padding: 15px;
+      margin-top: 8px;
+      background: linear-gradient(135deg, var(--accent), #5b4cd4);
+      border: none;
+      border-radius: var(--radius-sm);
+      color: #fff;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition), opacity var(--transition);
+      box-shadow: 0 4px 20px rgba(124,108,240,0.35);
+    }
+    .run-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 28px rgba(124,108,240,0.50);
+    }
+    .run-btn:active { transform: translateY(0); }
+    .run-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    /* ───────── Progress ───────── */
+    .progress-wrap {
+      margin-top: 16px;
+      display: none;
+    }
+    .progress-bar-bg {
+      width: 100%;
+      height: 6px;
+      background: var(--bg-input);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--blue));
+      border-radius: 3px;
+      transition: width 0.15s ease;
+    }
+    .progress-text {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 5px;
+      text-align: center;
+    }
+
+    /* ───────── Results ───────── */
+    #results-section { display: none; animation: fadeInUp 0.5s ease-out; }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 550px) {
+      .metrics-grid { grid-template-columns: 1fr; }
+    }
+
+    .metric-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 18px 16px;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+    .metric-card:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-2px);
+    }
+    .metric-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      margin-bottom: 6px;
+    }
+    .metric-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+    .metric-delta {
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-top: 3px;
+    }
+    .metric-delta.positive { color: var(--green); }
+    .metric-delta.negative { color: var(--red); }
+
+    /* ───────── Charts Stack ───────── */
+    .charts-row {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .chart-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      backdrop-filter: blur(18px);
+    }
+    .chart-box > div {
+      width: 100%;
+      height: 420px;
+    }
+
+    /* ───────── Table ───────── */
+    .scenario-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.88rem;
+    }
+    .scenario-table thead th {
+      background: rgba(124,108,240,0.12);
+      color: var(--accent-bright);
+      font-weight: 700;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .scenario-table thead th:first-child { border-radius: var(--radius-sm) 0 0 0; }
+    .scenario-table thead th:last-child  { border-radius: 0 var(--radius-sm) 0 0; }
+
+    .scenario-table tbody td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+    .scenario-table tbody tr {
+      transition: background var(--transition);
+    }
+    .scenario-table tbody tr:hover {
+      background: rgba(124,108,240,0.06);
+    }
+    .scenario-table tbody tr:last-child td { border-bottom: none; }
+    .scenario-table tbody tr:last-child td:first-child { border-radius: 0 0 0 var(--radius-sm); }
+    .scenario-table tbody tr:last-child td:last-child  { border-radius: 0 0 var(--radius-sm) 0; }
+
+    .val-pos { color: var(--green); }
+    .val-neg { color: var(--red); }
+
+    /* ───────── Download ───────── */
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 24px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background var(--transition), border-color var(--transition);
+      text-decoration: none;
+    }
+    .download-btn:hover {
+      background: rgba(255,255,255,0.10);
+      border-color: var(--accent);
+    }
+
+    /* ───────── Link Toggle ───────── */
+    .link-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .link-toggle label {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+    .toggle-switch {
+      position: relative;
+      width: 40px;
+      height: 22px;
+      cursor: pointer;
+    }
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .toggle-slider {
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.1);
+      border-radius: 22px;
+      transition: background var(--transition);
+    }
+    .toggle-slider::before {
+      content: '';
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      left: 3px;
+      bottom: 3px;
+      background: var(--text-secondary);
+      border-radius: 50%;
+      transition: transform var(--transition), background var(--transition);
+    }
+    .toggle-switch input:checked + .toggle-slider {
+      background: rgba(124,108,240,0.35);
+    }
+    .toggle-switch input:checked + .toggle-slider::before {
+      transform: translateX(18px);
+      background: var(--accent-bright);
+    }
+    .link-info {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 6px;
+      font-style: italic;
+    }
+    .months-extended {
+      display: none;
+      margin-top: 14px;
+    }
+    .months-extended .input-group {
+      max-width: 260px;
+      margin: 0 auto;
+    }
+
+    /* ───────── Tip ───────── */
+    .tip-box {
+      background: rgba(96,165,250,0.08);
+      border: 1px solid rgba(96,165,250,0.20);
+      border-radius: var(--radius-sm);
+      padding: 16px 20px;
+      font-size: 0.86rem;
+      color: var(--blue);
+      line-height: 1.65;
+    }
+    .tip-box strong { color: #93c5fd; }
+
+    /* ───────── Animations ───────── */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Plotly overrides */
+    .js-plotly-plot .plotly .modebar { right: 8px !important; }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="header">
+      <h1>📈 Monthly Stock Portfolio — Monte Carlo Simulator</h1>
+      <p>Buy one stock every month with a fixed amount. Define your expected return distribution, then simulate thousands of possible outcomes to see absolute returns and XIRR.</p>
+    </header>
+
+    <!-- Investment Settings -->
+    <section class="card" id="settings-card">
+      <div class="card-title"><span class="icon">💰</span> Investment Settings</div>
+      <div class="settings-row">
+        <div class="input-group">
+          <label for="monthly-investment">Monthly Investment (₹)</label>
+          <input type="number" id="monthly-investment" value="10000" min="1000" step="1000" />
+        </div>
+        <div class="input-group">
+          <label for="num-months">Number of Months</label>
+          <input type="number" id="num-months" value="36" min="6" max="360" step="1" oninput="onMonthsChange()" />
+        </div>
+        <div class="input-group">
+          <label for="num-sims">Monte Carlo Simulations</label>
+          <select id="num-sims">
+            <option value="1000">1,000</option>
+            <option value="2500">2,500</option>
+            <option value="5000">5,000</option>
+            <option value="10000" selected>10,000</option>
+            <option value="25000">25,000</option>
+            <option value="50000">50,000</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Return Brackets -->
+    <section class="card" id="brackets-card">
+      <div class="card-title"><span class="icon">📊</span> Define Your Expected Return Distribution</div>
+      <p style="font-size:0.84rem;color:var(--text-secondary);margin-bottom:18px;">
+        Total stocks = number of months by default. Enter the high-return and deep-loss counts;
+        the middle bracket auto-fills with the remainder.
+      </p>
+      <div class="total-stocks-input">
+        <label for="total-stocks">Total Stocks (= Months):</label>
+        <input type="number" id="total-stocks" value="36" min="1" step="1" oninput="onTotalStocksChange()" />
+      </div>
+      <div class="bracket-grid" id="bracket-grid">
+        <!-- Filled by JS -->
+      </div>
+      <div class="bracket-error" id="bracket-error"></div>
+      <div class="link-toggle">
+        <label for="extend-toggle">Extend simulation beyond stock pool</label>
+        <label class="toggle-switch">
+          <input type="checkbox" id="extend-toggle" onchange="onExtendToggle()" />
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      <div class="link-info" id="link-info">Months and stocks are synced. Toggle above to simulate more months than your stock pool.</div>
+      <div class="months-extended" id="months-extended">
+        <div class="input-group">
+          <label for="extended-months">Check Portfolio at Month (hold without new investment)</label>
+          <input type="number" id="extended-months" value="48" min="1" max="360" step="1" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Run Button -->
+    <button class="run-btn" id="run-btn" onclick="runSimulation()">🚀&ensp;Run Simulation</button>
+
+    <div class="progress-wrap" id="progress-wrap">
+      <div class="progress-bar-bg"><div class="progress-bar-fill" id="progress-fill"></div></div>
+      <div class="progress-text" id="progress-text">Running…</div>
+    </div>
+
+    <!-- Results -->
+    <div id="results-section">
+      <!-- Metrics -->
+      <section class="card" style="margin-top:24px;">
+        <div class="card-title"><span class="icon">🎲</span> Simulation Results</div>
+        <div class="metrics-grid" id="metrics-grid"><!-- Filled by JS --></div>
+      </section>
+
+      <!-- Charts -->
+      <div class="charts-row" style="margin-bottom:24px;">
+        <div class="chart-box">
+          <div id="chart-portfolio" style="width:100%;height:380px;"></div>
+        </div>
+        <div class="chart-box">
+          <div id="chart-xirr" style="width:100%;height:380px;"></div>
+        </div>
+      </div>
+
+      <!-- Scenario Table -->
+      <section class="card">
+        <div class="card-title"><span class="icon">📋</span> Scenario Summary</div>
+        <div style="overflow-x:auto;">
+          <table class="scenario-table" id="scenario-table">
+            <thead>
+              <tr>
+                <th>Scenario</th>
+                <th>Portfolio Value (₹)</th>
+                <th>Return %</th>
+                <th>XIRR %</th>
+              </tr>
+            </thead>
+            <tbody id="scenario-tbody"><!-- Filled by JS --></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Download -->
+      <section class="card">
+        <div class="card-title"><span class="icon">📥</span> Download Full Results</div>
+        <a class="download-btn" id="download-btn" href="#" download="monte_carlo_results.csv">⬇&ensp;Download CSV</a>
+      </section>
+
+      <!-- Tip -->
+      <div class="tip-box" style="margin-top:8px;">
+        💡 <strong>Tip:</strong> Focus on the 5th–10th percentile results for setting realistic minimum expectations.
+        The mean can be pulled upward by a few outlier multibagger stocks.
+      </div>
+    </div>
+  </div>
+
+<script>
+/* ══════════════════════════════════════════════
+   Configuration
+   ══════════════════════════════════════════════ */
+const BRACKETS = [
+  { label: "+100% to +300%",   low: 1.00, high: 3.00, default: 5,  positive: true  },
+  { label: "−50% to +100%",    low:-0.50, high: 1.00, default: 26, positive: true  },
+  { label: "Below −50%",       low:-0.90, high:-0.50, default: 5,  positive: false },
+];
+
+/* ══════════════════════════════════════════════
+   Months ↔ Stocks Sync
+   ══════════════════════════════════════════════ */
+let isExtended = false;
+
+function onMonthsChange() {
+  if (!isExtended) {
+    document.getElementById("total-stocks").value = getInt("num-months");
+    updateAutoFill();
+  }
+}
+
+function onTotalStocksChange() {
+  if (!isExtended) {
+    document.getElementById("num-months").value = getInt("total-stocks");
+  }
+  updateAutoFill();
+}
+
+function onExtendToggle() {
+  isExtended = document.getElementById("extend-toggle").checked;
+  const extPanel = document.getElementById("months-extended");
+  const infoEl   = document.getElementById("link-info");
+  const monthsInput = document.getElementById("num-months");
+
+  if (isExtended) {
+    extPanel.style.display = "block";
+    document.getElementById("extended-months").value = Math.max(getInt("num-months") * 2, 120);
+    monthsInput.closest(".input-group").style.display = "none";
+    infoEl.textContent = "You invest for the stock-count months, then hold (no new investment). Check portfolio at a later month.";
+  } else {
+    extPanel.style.display = "none";
+    monthsInput.closest(".input-group").style.display = "";
+    monthsInput.value = getInt("total-stocks");
+    infoEl.textContent = "Months and stocks are synced. Toggle above to hold longer without new investment.";
+  }
+}
+
+/* ══════════════════════════════════════════════
+   Bracket Grid Initialisation
+   ══════════════════════════════════════════════ */
+(function initBrackets() {
+  const grid = document.getElementById("bracket-grid");
+  BRACKETS.forEach((b, i) => {
+    const div = document.createElement("div");
+    const isAuto = (i === 1); // middle bracket is auto-filled
+    div.className = `bracket-item ${b.positive ? "positive" : "negative"}${isAuto ? " auto-filled" : ""}`;
+    div.innerHTML = `
+      <div class="bracket-label">${b.label}</div>
+      <input type="number" id="bracket-${i}" value="${b.default}" min="0" step="1"
+             ${isAuto ? 'readonly tabindex="-1"' : 'oninput="updateAutoFill()"'} />
+      ${isAuto ? '<div class="auto-badge">Auto-calculated</div>' : ''}
+    `;
+    grid.appendChild(div);
+  });
+  updateAutoFill();
+})();
+
+function updateAutoFill() {
+  const total = getInt("total-stocks");
+  const top   = getInt("bracket-0");
+  const bot   = getInt("bracket-2");
+  const mid   = total - top - bot;
+  const errEl = document.getElementById("bracket-error");
+
+  if (mid < 0) {
+    errEl.textContent = `⚠ Top (${top}) + Bottom (${bot}) = ${top + bot} exceeds total (${total}). Reduce inputs.`;
+    document.getElementById("bracket-1").value = 0;
+  } else {
+    errEl.textContent = "";
+    document.getElementById("bracket-1").value = mid;
+  }
+}
+
+/* ══════════════════════════════════════════════
+   Helpers
+   ══════════════════════════════════════════════ */
+function getInt(id)   { return parseInt(document.getElementById(id).value, 10) || 0; }
+function getFloat(id) { return parseFloat(document.getElementById(id).value) || 0; }
+function fmt(n)       { return "₹" + n.toLocaleString("en-IN", { maximumFractionDigits: 0 }); }
+function pct(n)       { return n.toFixed(1) + "%"; }
+
+function percentile(arr, p) {
+  const sorted = arr.slice().sort((a, b) => a - b);
+  const idx = (p / 100) * (sorted.length - 1);
+  const lo = Math.floor(idx), hi = Math.ceil(idx);
+  return lo === hi ? sorted[lo] : sorted[lo] + (sorted[hi] - sorted[lo]) * (idx - lo);
+}
+
+/* Seeded PRNG (xoshiro128**) for reproducibility toggleable */
+function mulberry32(a) {
+  return function() {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+
+/* ══════════════════════════════════════════════
+   XIRR via Interpolation
+   ══════════════════════════════════════════════ */
+function buildXirrLookup(monthlyInv, numPurchases, holdingMonths) {
+  // Investments happen at months 0 … numPurchases-1
+  // Final portfolio is valued at month holdingMonths
+  const yearFracsInv = [];
+  for (let i = 0; i < numPurchases; i++) yearFracsInv.push((30 * i) / 365.25);
+  const tFinal = (30 * holdingMonths) / 365.25;
+
+  const R_LO = -0.50, R_HI = 8.0, R_PTS = 20000;
+  const rGrid = new Float64Array(R_PTS);
+  const fvGrid = new Float64Array(R_PTS);
+
+  for (let k = 0; k < R_PTS; k++) {
+    const r = R_LO + (R_HI - R_LO) * k / (R_PTS - 1);
+    rGrid[k] = r;
+    let fvSum = 0;
+    const base = 1 + r;
+    for (let i = 0; i < numPurchases; i++) {
+      fvSum += Math.pow(base, tFinal - yearFracsInv[i]);
+    }
+    fvGrid[k] = monthlyInv * fvSum;
+  }
+
+  // fvGrid is monotonically increasing → binary-search interpolation
+  return function fvToXirr(fv) {
+    if (fv <= fvGrid[0])           return NaN;
+    if (fv >= fvGrid[R_PTS - 1])   return NaN;
+    let lo = 0, hi = R_PTS - 1;
+    while (hi - lo > 1) {
+      const mid = (lo + hi) >> 1;
+      if (fvGrid[mid] <= fv) lo = mid; else hi = mid;
+    }
+    const t = (fv - fvGrid[lo]) / (fvGrid[hi] - fvGrid[lo]);
+    return (rGrid[lo] + t * (rGrid[hi] - rGrid[lo])) * 100;
+  };
+}
+
+/* ══════════════════════════════════════════════
+   Monte Carlo Simulation
+   ══════════════════════════════════════════════ */
+async function runSimulation() {
+  const monthlyInv   = getFloat("monthly-investment");
+  const numStocks    = getInt("total-stocks");
+  const numSims      = getInt("num-sims");
+
+  // numPurchases = how many stocks you buy (one per month)
+  // holdingMonths = when to check portfolio value (for XIRR timeline)
+  const numPurchases = numStocks;
+  const holdingMonths = isExtended ? getInt("extended-months") : numStocks;
+
+  if (isExtended && holdingMonths < numPurchases) {
+    alert(`Holding period (${holdingMonths} months) must be ≥ investment period (${numPurchases} months).`);
+    return;
+  }
+
+  // Read bracket counts & build probability weights
+  const counts = BRACKETS.map((_, i) => getInt(`bracket-${i}`));
+  const totalDefined = counts.reduce((a, b) => a + b, 0);
+  if (totalDefined === 0) { alert("Enter at least one stock in any bracket."); return; }
+
+  const probs = counts.map(c => c / totalDefined);
+
+  // Build cumulative distribution for bracket sampling
+  const cumProbs = new Float64Array(BRACKETS.length);
+  cumProbs[0] = probs[0];
+  for (let i = 1; i < BRACKETS.length; i++) cumProbs[i] = cumProbs[i - 1] + probs[i];
+  cumProbs[BRACKETS.length - 1] = 1.0;
+
+  // Precompute XIRR lookup (investments for numPurchases months, value at holdingMonths)
+  const fvToXirr = buildXirrLookup(monthlyInv, numPurchases, holdingMonths);
+
+  // Total invested = monthly × number of stocks purchased (NOT holding months)
+  const totalInvested = monthlyInv * numPurchases;
+
+  // UI setup
+  const btn = document.getElementById("run-btn");
+  btn.disabled = true;
+  const pw = document.getElementById("progress-wrap");
+  const pf = document.getElementById("progress-fill");
+  const pt = document.getElementById("progress-text");
+  pw.style.display = "block";
+  pf.style.width = "0%";
+
+  const rng = mulberry32(Date.now() & 0xffffffff);
+
+  const finalValues = new Float64Array(numSims);
+  const xirrValues  = new Float64Array(numSims);
+
+  const BATCH = 500;
+  let done = 0;
+
+  await new Promise(resolve => {
+    function processBatch() {
+      const end = Math.min(done + BATCH, numSims);
+      for (let s = done; s < end; s++) {
+        let portfolioValue = 0;
+        // Buy numPurchases stocks (one per month), each gets a random return
+        for (let m = 0; m < numPurchases; m++) {
+          const u1 = rng();
+          let bIdx = 0;
+          for (let b = 0; b < cumProbs.length; b++) { if (u1 <= cumProbs[b]) { bIdx = b; break; } }
+          const lo = BRACKETS[bIdx].low, hi = BRACKETS[bIdx].high;
+          const ret = lo + rng() * (hi - lo);
+          portfolioValue += monthlyInv * (1 + ret);
+        }
+        finalValues[s] = portfolioValue;
+        xirrValues[s]  = fvToXirr(portfolioValue);
+      }
+      done = end;
+      const pctDone = (done / numSims * 100);
+      pf.style.width = pctDone + "%";
+      pt.textContent = `${done.toLocaleString()} / ${numSims.toLocaleString()} simulations`;
+
+      if (done < numSims) {
+        requestAnimationFrame(processBatch);
+      } else {
+        resolve();
+      }
+    }
+    requestAnimationFrame(processBatch);
+  });
+
+  pw.style.display = "none";
+  btn.disabled = false;
+
+  // ─── Compute Metrics ───
+  const sorted = Array.from(finalValues).sort((a, b) => a - b);
+  const mean   = finalValues.reduce((a, b) => a + b, 0) / numSims;
+  const median = percentile(sorted, 50);
+  const p5     = percentile(sorted, 5);
+  const p10    = percentile(sorted, 10);
+  const p25    = percentile(sorted, 25);
+  const p75    = percentile(sorted, 75);
+  const p90    = percentile(sorted, 90);
+  const p95    = percentile(sorted, 95);
+  const worst  = sorted[0];
+  const best   = sorted[sorted.length - 1];
+
+  const probProfit = (finalValues.filter(v => v > totalInvested).length / numSims * 100);
+
+  const validXirr = Array.from(xirrValues).filter(v => !isNaN(v));
+  const meanXirr   = validXirr.reduce((a, b) => a + b, 0) / validXirr.length;
+  const medianXirr = percentile(validXirr.sort((a, b) => a - b), 50);
+
+  // ─── Render Metrics ───
+  const retPct = v => ((v / totalInvested - 1) * 100);
+
+  document.getElementById("metrics-grid").innerHTML = [
+    metricHTML("Total Invested",           fmt(totalInvested), null),
+    metricHTML("Probability of Profit",    pct(probProfit),    null),
+    metricHTML("Expected (Mean) Value",    fmt(mean),          retPct(mean)),
+    metricHTML("Mean XIRR",                pct(meanXirr),      null),
+    metricHTML("Worst Case",               fmt(p5),            retPct(p5)),
+    metricHTML("Best Case",                fmt(p95),           retPct(p95)),
+  ].join("");
+
+  // ─── Render Charts ───
+  const plotBg    = "rgba(0,0,0,0)";
+  const plotFont  = { family: "Inter", color: "#9a9ab5" };
+  const gridColor = "rgba(255,255,255,0.06)";
+  const chartMargin = { t: 45, b: 55, l: 70, r: 25 };
+
+  // Pre-render both histograms to find the shared max y-axis
+  // We'll compute bin counts manually so both charts have the same y range
+  function histMax(values, nbins) {
+    const min = Math.min(...values), max = Math.max(...values);
+    const binW = (max - min) / nbins;
+    const bins = new Array(nbins).fill(0);
+    for (const v of values) {
+      let idx = Math.floor((v - min) / binW);
+      if (idx >= nbins) idx = nbins - 1;
+      bins[idx]++;
+    }
+    return Math.max(...bins);
+  }
+  const maxY1 = histMax(Array.from(finalValues), 80);
+  const maxY2 = histMax(validXirr, 80);
+  const sharedMaxY = Math.ceil(Math.max(maxY1, maxY2) * 1.35);
+
+  Plotly.newPlot("chart-portfolio", [{
+    x: Array.from(finalValues),
+    type: "histogram",
+    nbinsx: 80,
+    marker: { color: "rgba(124,108,240,0.55)", line: { color: "rgba(155,138,255,0.7)", width: 0.5 } },
+  }], {
+    title: { text: "Distribution of Final Portfolio Values", font: { size: 14, color: "#e8e8f0" } },
+    xaxis: { title: "Portfolio Value (₹)", color: "#9a9ab5", gridcolor: gridColor },
+    yaxis: { title: "Simulations", color: "#9a9ab5", gridcolor: gridColor, range: [0, sharedMaxY], autorange: false },
+    paper_bgcolor: plotBg, plot_bgcolor: plotBg, font: plotFont,
+    margin: { t: 60, b: 55, l: 70, r: 25 },
+    shapes: [
+      { type: "line", x0: totalInvested, x1: totalInvested, y0: 0, y1: 1, yref: "paper",
+        line: { color: "#f87171", width: 2, dash: "dash" } },
+      { type: "line", x0: median, x1: median, y0: 0, y1: 1, yref: "paper",
+        line: { color: "#34d399", width: 2, dash: "dash" } },
+    ],
+    annotations: [
+      { x: totalInvested, y: 1, yref: "paper", text: "Invested", showarrow: false,
+        font: { color: "#f87171", size: 11 }, yshift: 10 },
+      { x: median, y: 0.92, yref: "paper", text: "Median", showarrow: false,
+        font: { color: "#34d399", size: 11 }, yshift: 10 },
+    ],
+  }, { responsive: true, displayModeBar: false });
+
+  Plotly.newPlot("chart-xirr", [{
+    x: validXirr,
+    type: "histogram",
+    nbinsx: 80,
+    marker: { color: "rgba(248,113,113,0.50)", line: { color: "rgba(248,140,140,0.7)", width: 0.5 } },
+  }], {
+    title: { text: "Distribution of XIRR (%)", font: { size: 14, color: "#e8e8f0" } },
+    xaxis: { title: "XIRR (%)", color: "#9a9ab5", gridcolor: gridColor },
+    yaxis: { title: "Simulations", color: "#9a9ab5", gridcolor: gridColor, range: [0, sharedMaxY], autorange: false },
+    paper_bgcolor: plotBg, plot_bgcolor: plotBg, font: plotFont,
+    margin: { t: 60, b: 55, l: 70, r: 25 },
+    shapes: [
+      { type: "line", x0: 0, x1: 0, y0: 0, y1: 1, yref: "paper",
+        line: { color: "rgba(255,255,255,0.35)", width: 2, dash: "dash" } },
+      { type: "line", x0: medianXirr, x1: medianXirr, y0: 0, y1: 1, yref: "paper",
+        line: { color: "#34d399", width: 2, dash: "dash" } },
+    ],
+    annotations: [
+      { x: 0, y: 1, yref: "paper", text: "Break-even", showarrow: false,
+        font: { color: "#ccc", size: 11 }, yshift: 10 },
+      { x: medianXirr, y: 0.92, yref: "paper", text: "Median", showarrow: false,
+        font: { color: "#34d399", size: 11 }, yshift: 10 },
+    ],
+  }, { responsive: true, displayModeBar: false });
+
+  // ─── Scenario Table ───
+  const scenarios = [
+    ["Worst Case",        p5],
+    ["10th Percentile",   p10],
+    ["25th Percentile",   p25],
+    ["Median",            median],
+    ["Mean (Expected)",   mean],
+    ["75th Percentile",   p75],
+    ["90th Percentile",   p90],
+    ["Best Case",         p95],
+  ];
+
+  const tbody = document.getElementById("scenario-tbody");
+  tbody.innerHTML = scenarios.map(([name, val]) => {
+    const absRet   = val - totalInvested;
+    const retP     = retPct(val);
+    const xirr     = fvToXirr(val);
+    const cls      = absRet >= 0 ? "val-pos" : "val-neg";
+    return `<tr>
+      <td>${name}</td>
+      <td>${fmt(val)}</td>
+      <td class="${cls}">${retP.toFixed(2)}%</td>
+      <td class="${cls}">${isNaN(xirr) ? "—" : xirr.toFixed(2) + "%"}</td>
+    </tr>`;
+  }).join("");
+
+  // ─── Download CSV ───
+  let csv = "Simulation,Portfolio_Value,Absolute_Return,Return_Pct,XIRR_Pct\n";
+  for (let i = 0; i < numSims; i++) {
+    csv += `${i + 1},${finalValues[i].toFixed(2)},${(finalValues[i] - totalInvested).toFixed(2)},${retPct(finalValues[i]).toFixed(2)},${isNaN(xirrValues[i]) ? "" : xirrValues[i].toFixed(2)}\n`;
+  }
+  const blob = new Blob([csv], { type: "text/csv" });
+  const dlBtn = document.getElementById("download-btn");
+  if (dlBtn._url) URL.revokeObjectURL(dlBtn._url);
+  dlBtn._url = URL.createObjectURL(blob);
+  dlBtn.href = dlBtn._url;
+
+  // Show results
+  document.getElementById("results-section").style.display = "block";
+  document.getElementById("results-section").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+/* Metric card helper */
+function metricHTML(label, value, delta) {
+  let deltaHTML = "";
+  if (delta !== null && delta !== undefined) {
+    const cls = delta >= 0 ? "positive" : "negative";
+    const sign = delta >= 0 ? "+" : "";
+    deltaHTML = `<div class="metric-delta ${cls}">${sign}${delta.toFixed(1)}%</div>`;
+  }
+  return `<div class="metric-card">
+    <div class="metric-label">${label}</div>
+    <div class="metric-value">${value}</div>
+    ${deltaHTML}
+  </div>`;
+}
+</script>
+</body>
+</html>

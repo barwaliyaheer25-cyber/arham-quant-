@@ -1,0 +1,6 @@
+# Google sign-in for the "Get your portfolio rating" analyser.
+# Create an OAuth 2.0 Client ID (type: Web application) at
+# https://console.cloud.google.com/apis/credentials and add your site's
+# origins (e.g. http://localhost:5173 and https://your-domain.com) under
+# "Authorised JavaScript origins". Then copy this file to .env and fill it in.
+VITE_GOOGLE_CLIENT_ID=

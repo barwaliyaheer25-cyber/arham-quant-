@@ -1,0 +1,8 @@
+{
+  "name": "Remix ARHAM Quant",
+  "description": "ARHAM Quant — Research that earns trust. SEBI-registered Research Analyst dashboard featuring the FORT framework, real-time illustrative market pulse, interactive Recharts financial visualizations, Alpha Shift, Edge, and Sankalp research services.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
