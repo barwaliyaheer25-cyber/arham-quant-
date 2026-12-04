@@ -60,6 +60,7 @@ const REG_LEDGER = [
   { label: 'Research Desk Email', value: FIRM.email },
   { label: 'Telephone / Desk Hours', value: `${FIRM.phone} · ${FIRM.hours}` },
   { label: 'Compliance Officer', value: FIRM.complianceOfficer },
+  { label: 'Principal Officer', value: FIRM.principalOfficer },
   { label: 'Grievance Redressal Desk', value: FIRM.grievance },
 ];
 
@@ -1048,10 +1049,28 @@ export default function GovernanceDeskPage({
                         </div>
                         <div className="flex items-baseline justify-between gap-2 border-t border-[#E6EFF5] pt-2 dark:border-[#143748]">
                           <dt className="font-mono font-semibold text-[#62748A] dark:text-[#8EAAB7]">
-                            Email
+                            Compliance Email
                           </dt>
                           <dd className="text-right font-mono font-semibold text-[#0A3A6B] dark:text-[#8CC4FF]">
-                            [Compliance Email]
+                            <a
+                              href={`mailto:${FIRM.complianceEmail}`}
+                              className="break-all hover:underline"
+                            >
+                              {FIRM.complianceEmail}
+                            </a>
+                          </dd>
+                        </div>
+                        <div className="flex items-baseline justify-between gap-2 border-t border-[#E6EFF5] pt-2 dark:border-[#143748]">
+                          <dt className="font-mono font-semibold text-[#62748A] dark:text-[#8EAAB7]">
+                            Principal Officer
+                          </dt>
+                          <dd className="text-right font-mono font-semibold text-[#0A3A6B] dark:text-[#8CC4FF]">
+                            <a
+                              href={`mailto:${FIRM.principalOfficerEmail}`}
+                              className="break-all hover:underline"
+                            >
+                              {FIRM.principalOfficerEmail}
+                            </a>
                           </dd>
                         </div>
                         <div className="flex items-baseline justify-between gap-2 border-t border-[#E6EFF5] pt-2 dark:border-[#143748]">

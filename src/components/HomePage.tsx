@@ -381,9 +381,9 @@ export default function HomePage({ onNavigate }: HomePageProps) {
       {/* ── SECTION 2: ABOUT ARHAM QUANT & RESEARCH APPROACH ── */}
       <section
         id="how-we-research"
-        className="border-b border-[#D5E3F1] bg-[#F2F6FA] py-16 sm:py-20 lg:py-24 dark:border-[#143748] dark:bg-[#061A28]"
+        className="border-b border-[#D5E3F1] bg-[#F2F6FA] py-16 sm:py-20 lg:flex lg:min-h-[calc(100vh-72px)] lg:items-center lg:py-20 dark:border-[#143748] dark:bg-[#061A28]"
       >
-        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-12">
           <div className="max-w-[50rem]">
             <ScrollReveal y={14}>
               <span className="inline-flex items-center rounded-full border border-[#E6D08A]/75 bg-[#FFF6DC] px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.14em] text-[#9A7200] uppercase dark:border-[#F5B800]/30 dark:bg-[#2B2410] dark:text-[#F5B800]">
@@ -442,9 +442,9 @@ export default function HomePage({ onNavigate }: HomePageProps) {
       {/* ── SECTION 3: RESEARCH PROCESS — FIVE HORIZONTAL CARDS ── */}
       <section
         id="research-journey"
-        className="border-b border-[#D8E5F0] bg-white py-16 sm:py-20 lg:py-24 dark:border-[#143748] dark:bg-[#04131E]"
+        className="border-b border-[#D8E5F0] bg-white py-16 sm:py-20 lg:flex lg:min-h-[calc(100vh-72px)] lg:items-center lg:py-20 dark:border-[#143748] dark:bg-[#04131E]"
       >
-        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-12">
           <div className="max-w-[46rem]">
             <ScrollReveal y={14}>
               <span className="inline-flex items-center rounded-full border border-[#BBD4F0] bg-[#EAF1FB] px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.14em] text-[#0A3A6B] uppercase dark:border-[#1F4B6E] dark:bg-[#0E2840] dark:text-[#8CC4FF]">
@@ -645,58 +645,58 @@ export default function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* ── SECTION 5: ROLE OF FORT ── */}
-      <section className="bg-[#072C4C] py-16 text-white sm:py-20 lg:py-24">
-        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
+      {/* ── SECTION 5: RESEARCH DISCIPLINE + CONSISTENCY & DISCIPLINE (Unified Full-Viewport Band) ── */}
+      <section className="border-b border-[#D8E5F0] bg-white py-16 sm:py-20 lg:flex lg:min-h-[calc(100vh-72px)] lg:items-center lg:py-16 dark:border-[#143748] dark:bg-[#051722]">
+        <div className="mx-auto w-full max-w-[1360px] space-y-8 px-5 sm:px-8 lg:space-y-10 lg:px-12">
           <ScrollReveal y={16}>
-            <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
-              <div className="lg:col-span-6">
-                <span className="inline-flex items-center rounded-full border border-[#F2B705]/40 bg-[#F2B705]/15 px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.14em] text-[#F5C533] uppercase">
-                  Research Discipline
-                </span>
-                <h2 className="mt-4 font-heading text-[clamp(1.6rem,2.9vw,2.45rem)] font-extrabold leading-[1.12] tracking-[-0.03em] text-white">
-                  FORT is our research discipline—not a shortcut to an investment decision.
-                </h2>
-              </div>
+            <div className="rounded-3xl bg-[#072C4C] p-7 text-white shadow-[0_24px_56px_-28px_rgba(4,47,71,0.45)] sm:p-10 lg:p-12">
+              <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+                <div className="lg:col-span-6">
+                  <span className="inline-flex items-center rounded-full border border-[#F2B705]/40 bg-[#F2B705]/15 px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.14em] text-[#F5C533] uppercase">
+                    Research Discipline
+                  </span>
+                  <h2 className="mt-4 font-heading text-[clamp(1.6rem,2.9vw,2.45rem)] font-extrabold leading-[1.12] tracking-[-0.03em] text-white">
+                    FORT is our research discipline—not a shortcut to an investment decision.
+                  </h2>
+                </div>
 
-              <div className="space-y-5 lg:col-span-6">
-                <p className="font-prose text-[15.5px] leading-[1.82] text-[#D4E4EF]">
-                  Quantitative analysis helps measure and screen. Qualitative research helps
-                  interpret and validate. FORT connects both through a consistent set of
-                  questions—supporting analyst judgement without replacing it or automatically
-                  determining an investment decision.
-                </p>
-                <p className="rounded-xl border border-[#F5C533]/25 bg-white/[0.06] px-5 py-4 font-heading text-[15.5px] font-bold text-[#F5C533]">
-                  Markets and narratives will change. The discipline behind our research should not.
-                </p>
+                <div className="space-y-5 lg:col-span-6">
+                  <p className="font-prose text-[15px] leading-[1.82] text-[#D4E4EF]">
+                    Quantitative analysis helps measure and screen. Qualitative research helps
+                    interpret and validate. FORT connects both through a consistent set of
+                    questions—supporting analyst judgement without replacing it or automatically
+                    determining an investment decision.
+                  </p>
+                  <p className="rounded-xl border border-[#F5C533]/25 bg-white/[0.06] px-5 py-4 font-heading text-[15px] font-bold text-[#F5C533]">
+                    Markets and narratives will change. The discipline behind our research should
+                    not.
+                  </p>
+                </div>
               </div>
             </div>
           </ScrollReveal>
-        </div>
-      </section>
 
-      {/* ── SECTION 6: CONSISTENCY & DISCIPLINE ── */}
-      <section className="border-b border-[#D8E5F0] bg-[#F4F8F5] py-16 sm:py-20 lg:py-24 dark:border-[#143748] dark:bg-[#051722]">
-        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
-          <ScrollReveal y={14}>
-            <span className="inline-flex items-center rounded-full border border-[#BBD4F0] bg-[#EAF1FB] px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.14em] text-[#0A3A6B] uppercase dark:border-[#1F4B6E] dark:bg-[#0E2840] dark:text-[#8CC4FF]">
-              Consistency &amp; Discipline
-            </span>
-          </ScrollReveal>
+          <div>
+            <ScrollReveal y={14}>
+              <span className="inline-flex items-center rounded-full border border-[#BBD4F0] bg-[#EAF1FB] px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.14em] text-[#0A3A6B] uppercase dark:border-[#1F4B6E] dark:bg-[#0E2840] dark:text-[#8CC4FF]">
+                Consistency &amp; Discipline
+              </span>
+            </ScrollReveal>
 
-          <div className="mt-6 grid items-stretch gap-5 md:grid-cols-3">
-            {CONSISTENCY_POINTS.map((point, idx) => (
-              <ScrollReveal key={point.title} delay={idx * 0.06} y={14} className="h-full">
-                <SpotlightCard
-                  className={`flex h-full flex-col rounded-2xl border p-6 shadow-[0_12px_30px_-20px_rgba(10,58,107,0.12)] transition-transform duration-300 hover:-translate-y-0.5 sm:p-7 ${point.cardTint}`}
-                >
-                  <h3 className="font-heading text-lg font-extrabold tracking-[-0.02em] text-[#0A3A6B] dark:text-[#F4F9FA]">
-                    {point.title}
-                  </h3>
-                  <p className="editorial-note mt-2.5">{point.body}</p>
-                </SpotlightCard>
-              </ScrollReveal>
-            ))}
+            <div className="mt-5 grid items-stretch gap-5 md:grid-cols-3">
+              {CONSISTENCY_POINTS.map((point, idx) => (
+                <ScrollReveal key={point.title} delay={idx * 0.06} y={14} className="h-full">
+                  <SpotlightCard
+                    className={`flex h-full flex-col rounded-2xl border p-6 shadow-[0_12px_30px_-20px_rgba(10,58,107,0.12)] transition-transform duration-300 hover:-translate-y-0.5 sm:p-7 ${point.cardTint}`}
+                  >
+                    <h3 className="font-heading text-lg font-extrabold tracking-[-0.02em] text-[#0A3A6B] dark:text-[#F4F9FA]">
+                      {point.title}
+                    </h3>
+                    <p className="editorial-note mt-2.5">{point.body}</p>
+                  </SpotlightCard>
+                </ScrollReveal>
+              ))}
+            </div>
           </div>
         </div>
       </section>

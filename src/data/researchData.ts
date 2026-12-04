@@ -28,8 +28,11 @@ export const FIRM = {
   office: 'U-8, Jolly Plaza, Athwagate, Surat, Gujarat – 395001',
   registrationStatus:
     'Registered as Research Analyst with SEBI having registration number INH000032832.',
-  complianceOfficer: '[Name] · compliance@example.com', // [EDIT]
-  grievance: '[Name] · grievance@example.com · +91 00000 00000', // [EDIT]
+  complianceEmail: 'compliance@arhamquant.com',
+  principalOfficerEmail: 'principalofficer@arham.com',
+  complianceOfficer: '[Compliance Officer Name] · compliance@arhamquant.com', // [EDIT]
+  principalOfficer: 'principalofficer@arham.com',
+  grievance: 'compliance@arhamquant.com · +91 00000 00000', // [EDIT]
 };
 
 export interface ResearchJourneyStage {
@@ -1499,6 +1502,7 @@ export const SERVICES: ResearchService[] = [
     horizon: 'Long-term compounding',
     deployment: 'Monthly stock recommendation',
     text: 'SANKALP is a monthly stock recommendation service focused on identifying fundamentally strong businesses with the potential to compound earnings and shareholder wealth over the long term. Each month, we present one carefully researched stock, backed by business fundamentals, growth durability, valuation discipline, and a long-term investment thesis.',
+    featuresLabel: 'Key Highlights',
     features: [
       'One fundamentally researched stock recommendation every month',
       'Focus on consistent businesses with sustainable earnings growth',
@@ -1682,81 +1686,214 @@ export const COMPARISON_ROWS = [
   },
 ];
 
+export type QuizChoiceKey = 'sankalp' | 'edge' | 'shift' | 'combo';
+
+export type QuizMatchId =
+  | 'sankalp'
+  | 'edge'
+  | 'shift'
+  | 'sankalp+edge'
+  | 'edge+shift'
+  | 'sankalp+shift'
+  | 'sankalp+edge+shift';
+
 export interface QuizQuestion {
-  id: 'goal' | 'risk' | 'deployment';
+  id: 'goal' | 'approach' | 'usage';
+  stepLabel: string;
   question: string;
   options: {
+    code: 'A' | 'B' | 'C' | 'D';
+    key: QuizChoiceKey;
     label: string;
     detail: string;
-    weights: { shift: number; edge: number; sankalp: number };
   }[];
+}
+
+export interface QuizMatchProfile {
+  id: QuizMatchId;
+  kind: 'single' | 'combination';
+  title: string;
+  subtitle: string;
+  description: string;
+  enquiryMandate: string;
 }
 
 export const QUIZ_QUESTIONS: QuizQuestion[] = [
   {
     id: 'goal',
-    question: 'What primary role do you want this research product to serve in your portfolio?',
+    stepLabel: 'Question 1 of 3',
+    question: 'What would you primarily like to achieve through this research product?',
     options: [
       {
-        label: 'Disciplined monthly long-term stock investing',
-        detail: 'Build a focused direct-equity portfolio steadily over 36 months.',
-        weights: { shift: 1, edge: 0, sankalp: 3 },
+        code: 'A',
+        key: 'sankalp',
+        label: 'Build long-term wealth through individual businesses',
+        detail:
+          'Explore fundamentally strong companies with potential for long-term earnings and wealth compounding.',
       },
       {
-        label: 'Targeted growth investing with market-strength validation',
-        detail: 'Focus on up to 15 expanding businesses confirmed by both price strength and fundamentals.',
-        weights: { shift: 0, edge: 3, sankalp: 1 },
+        code: 'B',
+        key: 'edge',
+        label: 'Participate in growth opportunities',
+        detail:
+          'Identify businesses demonstrating growth potential, supported by fundamental strength and market momentum.',
       },
       {
-        label: 'Diversified sector rotation without single-stock dependency',
-        detail: 'Participate in changing sector leadership through liquid ETFs.',
-        weights: { shift: 3, edge: 0, sankalp: 1 },
+        code: 'C',
+        key: 'shift',
+        label: 'Explore sectoral themes and overlooked opportunities',
+        detail:
+          'Identify value and contrarian opportunities across sectors through ETF-based model portfolios.',
+      },
+      {
+        code: 'D',
+        key: 'combo',
+        label: 'Build a more diversified research approach',
+        detail:
+          'Combine different investment styles and market opportunities within my overall portfolio.',
       },
     ],
   },
   {
-    id: 'risk',
-    question: 'How comfortable are you with equity market volatility and periodic drawdowns?',
+    id: 'approach',
+    stepLabel: 'Question 2 of 3',
+    question: 'Which investment approach best reflects your preference?',
     options: [
       {
-        label: 'Prefer broader diversification and lower single-stock risk',
-        detail: 'Prioritize sector-level ETF exposure over concentrated stock positions.',
-        weights: { shift: 3, edge: 0, sankalp: 1 },
+        code: 'A',
+        key: 'sankalp',
+        label: 'Fundamental Investing',
+        detail:
+          'I prefer understanding business quality, financial strength, growth outlook, and valuation.',
       },
       {
-        label: 'Comfortable holding quality equities through market cycles',
-        detail: 'Prefer disciplined monthly accumulation across varying market prices.',
-        weights: { shift: 1, edge: 1, sankalp: 3 },
+        code: 'B',
+        key: 'edge',
+        label: 'Fundamental + Momentum',
+        detail:
+          'I prefer fundamentally sound businesses where price momentum supports the investment thesis.',
       },
       {
-        label: 'Accept higher volatility in pursuit of growth opportunities',
-        detail: 'Willing to hold a focused growth portfolio governed by defined exit rules.',
-        weights: { shift: 0, edge: 3, sankalp: 1 },
+        code: 'C',
+        key: 'shift',
+        label: 'Thematic & Contrarian Investing',
+        detail:
+          'I prefer identifying sectoral themes, overlooked opportunities, and areas where market expectations may be changing.',
+      },
+      {
+        code: 'D',
+        key: 'combo',
+        label: 'A combination of approaches',
+        detail:
+          'I prefer combining fundamental stock research, growth-oriented investing, and thematic sector exposure.',
       },
     ],
   },
   {
-    id: 'deployment',
-    question: 'How do you prefer to allocate capital from your brokerage account?',
+    id: 'usage',
+    stepLabel: 'Question 3 of 3',
+    question: 'How would you prefer to use research within your portfolio?',
     options: [
       {
-        label: 'Fixed monthly stock-SIP cadence',
-        detail: 'Commit capital every month over a structured multi-year schedule.',
-        weights: { shift: 1, edge: 0, sankalp: 3 },
+        code: 'A',
+        key: 'sankalp',
+        label: 'Individual Stock Recommendations',
+        detail:
+          'I prefer reviewing stock recommendations and deciding independently when and how much to invest.',
       },
       {
-        label: 'Gradual allocation into selective growth entries',
-        detail: 'Deploy in tranches when market strength and fundamental criteria align.',
-        weights: { shift: 0, edge: 3, sankalp: 1 },
+        code: 'B',
+        key: 'edge',
+        label: 'Focused Equity Model Portfolio',
+        detail:
+          'I prefer a structured research model portfolio focused on selected growth stocks.',
       },
       {
-        label: 'Periodic rotation across sector ETFs',
-        detail: 'Shift capital cleanly between ETFs as sector leadership changes.',
-        weights: { shift: 3, edge: 1, sankalp: 0 },
+        code: 'C',
+        key: 'shift',
+        label: 'Thematic ETF Model Portfolio',
+        detail:
+          'I prefer sector-level exposure through ETFs based on identified themes and research views.',
+      },
+      {
+        code: 'D',
+        key: 'combo',
+        label: 'Multiple Portfolio Approaches',
+        detail:
+          'I prefer combining individual stock recommendations with one or more model portfolio strategies.',
       },
     ],
   },
 ];
+
+export const QUIZ_MATCH_PROFILES: Record<QuizMatchId, QuizMatchProfile> = {
+  sankalp: {
+    id: 'sankalp',
+    kind: 'single',
+    title: 'SANKALP',
+    subtitle: 'Monthly Stock Recommendation Service',
+    description:
+      'For investors interested in long-term fundamental stock investing through monthly research recommendations.',
+    enquiryMandate: 'SANKALP',
+  },
+  edge: {
+    id: 'edge',
+    kind: 'single',
+    title: 'EDGE',
+    subtitle: 'Fundamentum Model Portfolio',
+    description:
+      'For investors seeking focused growth-oriented equity exposure combining fundamental research and price momentum.',
+    enquiryMandate: 'EDGE',
+  },
+  shift: {
+    id: 'shift',
+    kind: 'single',
+    title: 'SHIFT',
+    subtitle: 'Thematic ETF Model Portfolio',
+    description:
+      'For investors interested in sectoral themes, value and contrarian opportunities, and ETF-based allocation.',
+    enquiryMandate: 'SHIFT',
+  },
+  'sankalp+edge': {
+    id: 'sankalp+edge',
+    kind: 'combination',
+    title: 'SANKALP + EDGE',
+    subtitle: 'Product Combination',
+    description:
+      'Long-term stock recommendations combined with a focused growth model portfolio.',
+    enquiryMandate: 'SANKALP + EDGE',
+  },
+  'edge+shift': {
+    id: 'edge+shift',
+    kind: 'combination',
+    title: 'EDGE + SHIFT',
+    subtitle: 'Product Combination',
+    description:
+      'Growth-oriented equity exposure combined with thematic sector allocation.',
+    enquiryMandate: 'EDGE + SHIFT',
+  },
+  'sankalp+shift': {
+    id: 'sankalp+shift',
+    kind: 'combination',
+    title: 'SANKALP + SHIFT',
+    subtitle: 'Product Combination',
+    description:
+      'Individual stock research combined with value-oriented thematic ETF exposure.',
+    enquiryMandate: 'SANKALP + SHIFT',
+  },
+  'sankalp+edge+shift': {
+    id: 'sankalp+edge+shift',
+    kind: 'combination',
+    title: 'SANKALP + EDGE + SHIFT',
+    subtitle: 'Full Research Suite Combination',
+    description:
+      'A combination of monthly stock recommendations, focused growth investing, and thematic sector strategies.',
+    enquiryMandate: 'SANKALP + EDGE + SHIFT',
+  },
+};
+
+export const QUIZ_DISCLAIMER =
+  'Your result reflects the research approaches that appear closest to your stated preferences. Product combinations are intended to help explore different research styles and do not imply portfolio suitability or a recommended allocation.';
 
 // ── Client Deliverables, Governance Expectations & Onboarding ────────────────
 export const DELIVERABLES = [
