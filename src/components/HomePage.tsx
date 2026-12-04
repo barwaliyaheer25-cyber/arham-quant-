@@ -145,24 +145,26 @@ const FORT_CATEGORIES: FortCategory[] = [
     titleSuffix: 'utlook',
     fullTitle: 'Growth Outlook',
     examines: 'Growth visibility and durability.',
-    isDarkCard: true,
     cardSurfaceClass:
-      'border-[#0A3A6B] bg-[#042F47] text-white dark:border-[#245A82] dark:bg-[#0A2942]',
-    initialClass: 'text-[#A9CF38]',
-    headingTextClass: 'text-white',
-    subTextClass: 'text-[#D3E4EF]',
-    strongLabelClass: 'text-[#F5C533]',
-    indexTextClass: 'text-[#A9CF38]',
-    quantBoxClass: 'border-white/15 bg-white/[0.06]',
-    quantLabelClass: 'text-[#8CC4FF]',
-    quantDotClass: 'bg-[#A9CF38]',
-    qualBoxClass: 'border-white/15 bg-white/[0.06]',
-    qualLabelClass: 'text-[#A9CF38]',
-    qualDotClass: 'bg-[#F5C533]',
-    listTextClass: 'text-[#DCEBF4]',
-    coreBoxClass: 'border-[#F2B705]/35 bg-[#F2B705]/12',
-    coreLabelClass: 'text-[#F5C533]',
-    coreTextClass: 'text-white',
+      'border-[#C5DAF0] bg-[#EAF1FB] dark:border-[#1E4A70] dark:bg-[#0A2238]',
+    initialClass: 'text-[#1557A0] dark:text-[#8CC4FF]',
+    headingTextClass: 'text-[#042F47] dark:text-white',
+    subTextClass: 'text-[#253F56] dark:text-[#D3E4EF]',
+    strongLabelClass: 'text-[#0A3A6B] dark:text-[#F5B800]',
+    indexTextClass: 'text-[#0A3A6B] dark:text-[#8CC4FF]',
+    quantBoxClass:
+      'border-[#CBE0F4] bg-white/85 dark:border-[#1B4266] dark:bg-[#071A2C]/85',
+    quantLabelClass: 'text-[#0A3A6B] dark:text-[#8CC4FF]',
+    quantDotClass: 'bg-[#0A3A6B] dark:bg-[#8CC4FF]',
+    qualBoxClass:
+      'border-[#CBE0F4] bg-white/85 dark:border-[#1B4266] dark:bg-[#071A2C]/85',
+    qualLabelClass: 'text-[#2B7A34] dark:text-[#7CD649]',
+    qualDotClass: 'bg-[#B98A00] dark:bg-[#F5B800]',
+    listTextClass: 'text-[#264056] dark:text-[#D1E3EB]',
+    coreBoxClass:
+      'border-[#E7D49A] bg-[#FFF6DC]/90 dark:border-[#F5B800]/30 dark:bg-[#241E0E]/85',
+    coreLabelClass: 'text-[#9A7200] dark:text-[#F5B800]',
+    coreTextClass: 'text-[#0D2236] dark:text-[#F4F9FA]',
     noteBoxClass: '',
     noteTextClass: '',
     quantitative: [
@@ -188,27 +190,27 @@ const FORT_CATEGORIES: FortCategory[] = [
     fullTitle: 'Market Risk',
     examines: 'Price and valuation risk.',
     cardSurfaceClass:
-      'border-[#C3DEC0] bg-[#EAF6E8] dark:border-[#1E533C] dark:bg-[#0B241C]',
-    initialClass: 'text-[#A67800] dark:text-[#F5B800]',
+      'border-[#ECC7C7] bg-[#FDF1F1] dark:border-[#562A36] dark:bg-[#231218]',
+    initialClass: 'text-[#B43434] dark:text-[#FCA5A5]',
     headingTextClass: 'text-[#042F47] dark:text-white',
-    subTextClass: 'text-[#233F3A] dark:text-[#CDE3DC]',
-    strongLabelClass: 'text-[#2B7A34] dark:text-[#7CD649]',
-    indexTextClass: 'text-[#2B7A34] dark:text-[#7CD649]',
+    subTextClass: 'text-[#4A2C30] dark:text-[#E8D2D6]',
+    strongLabelClass: 'text-[#9E2B2B] dark:text-[#FCA5A5]',
+    indexTextClass: 'text-[#B43434] dark:text-[#FCA5A5]',
     quantBoxClass:
-      'border-[#CBE3C8] bg-white/85 dark:border-[#1B4A38] dark:bg-[#071A14]/85',
+      'border-[#EED2D2] bg-white/88 dark:border-[#4A2630] dark:bg-[#190D11]/85',
     quantLabelClass: 'text-[#0A3A6B] dark:text-[#8CC4FF]',
-    quantDotClass: 'bg-[#2B7A34] dark:bg-[#7CD649]',
+    quantDotClass: 'bg-[#B43434] dark:bg-[#FCA5A5]',
     qualBoxClass:
-      'border-[#CBE3C8] bg-white/85 dark:border-[#1B4A38] dark:bg-[#071A14]/85',
-    qualLabelClass: 'text-[#2B7A34] dark:text-[#7CD649]',
+      'border-[#EED2D2] bg-white/88 dark:border-[#4A2630] dark:bg-[#190D11]/85',
+    qualLabelClass: 'text-[#9E2B2B] dark:text-[#FCA5A5]',
     qualDotClass: 'bg-[#B98A00] dark:bg-[#F5B800]',
-    listTextClass: 'text-[#253D47] dark:text-[#C7DCE5]',
+    listTextClass: 'text-[#3A2B30] dark:text-[#DFCFD3]',
     coreBoxClass: '',
     coreLabelClass: '',
     coreTextClass: '',
     noteBoxClass:
-      'border-[#CBE3C8] bg-white/75 dark:border-[#1B4A38] dark:bg-[#071A14]/75',
-    noteTextClass: 'text-[#35555B] dark:text-[#A9C9C0]',
+      'border-[#EED2D2] bg-white/80 dark:border-[#4A2630] dark:bg-[#190D11]/75',
+    noteTextClass: 'text-[#5A3D42] dark:text-[#CFAEB5]',
     quantitative: [
       'Beta and standard deviation',
       'Maximum drawdown and downside deviation',
@@ -233,24 +235,24 @@ const FORT_CATEGORIES: FortCategory[] = [
     fullTitle: 'Investment Trigger',
     examines: 'What may change the investment case.',
     cardSurfaceClass:
-      'border-[#E7D49A] bg-[#FFF6DC] dark:border-[#245A68] dark:bg-[#0A222D]',
-    initialClass: 'text-[#0F6E6A] dark:text-[#A9CF38]',
+      'border-[#C3DEC0] bg-[#EAF6E8] dark:border-[#1E533C] dark:bg-[#0B241C]',
+    initialClass: 'text-[#2B7A34] dark:text-[#A9CF38]',
     headingTextClass: 'text-[#042F47] dark:text-white',
-    subTextClass: 'text-[#334452] dark:text-[#D1E3EB]',
-    strongLabelClass: 'text-[#9A7200] dark:text-[#F5B800]',
-    indexTextClass: 'text-[#9A7200] dark:text-[#F5B800]',
+    subTextClass: 'text-[#233F3A] dark:text-[#CDE3DC]',
+    strongLabelClass: 'text-[#2B7A34] dark:text-[#7CD649]',
+    indexTextClass: 'text-[#2B7A34] dark:text-[#7CD649]',
     quantBoxClass:
-      'border-[#EAE0BF] bg-white/90 dark:border-[#1B4958] dark:bg-[#071922]/85',
+      'border-[#CBE3C8] bg-white/85 dark:border-[#1B4A38] dark:bg-[#071A14]/85',
     quantLabelClass: 'text-[#0A3A6B] dark:text-[#8CC4FF]',
-    quantDotClass: 'bg-[#0F6E6A] dark:bg-[#A9CF38]',
+    quantDotClass: 'bg-[#2B7A34] dark:bg-[#7CD649]',
     qualBoxClass:
-      'border-[#EAE0BF] bg-white/90 dark:border-[#1B4958] dark:bg-[#071922]/85',
+      'border-[#CBE3C8] bg-white/85 dark:border-[#1B4A38] dark:bg-[#071A14]/85',
     qualLabelClass: 'text-[#2B7A34] dark:text-[#7CD649]',
     qualDotClass: 'bg-[#B98A00] dark:bg-[#F5B800]',
-    listTextClass: 'text-[#2A3D4F] dark:text-[#C7DCE5]',
+    listTextClass: 'text-[#253D47] dark:text-[#C7DCE5]',
     coreBoxClass:
-      'border-[#D5C38A] bg-white/90 dark:border-[#F5B800]/30 dark:bg-[#1E1A0D]/80',
-    coreLabelClass: 'text-[#9A7200] dark:text-[#F5B800]',
+      'border-[#C8DFC6] bg-white/90 dark:border-[#7CD649]/30 dark:bg-[#081F17]/85',
+    coreLabelClass: 'text-[#2B7A34] dark:text-[#A9CF38]',
     coreTextClass: 'text-[#0D2236] dark:text-[#F4F9FA]',
     noteBoxClass: '',
     noteTextClass: '',
@@ -551,25 +553,18 @@ export default function HomePage({ onNavigate }: HomePageProps) {
                 >
                   {/* Card Meta + Heading with Refined Uppercase F / O / R / T Initial */}
                   <div>
-                    <div className="flex flex-wrap items-baseline justify-between gap-3">
-                      <h3
-                        aria-label={category.fullTitle}
-                        className={`font-heading text-[1.45rem] font-extrabold leading-tight tracking-[-0.025em] sm:text-[1.72rem] ${category.headingTextClass}`}
-                      >
-                        {category.titlePrefix}
-                        <span
-                          className={`inline-block text-[1.28em] font-black leading-none tracking-[-0.02em] ${category.initialClass}`}
-                        >
-                          {category.initial}
-                        </span>
-                        {category.titleSuffix}
-                      </h3>
+                    <h3
+                      aria-label={category.fullTitle}
+                      className={`font-heading text-[1.45rem] font-extrabold leading-tight tracking-[-0.025em] sm:text-[1.72rem] ${category.headingTextClass}`}
+                    >
+                      {category.titlePrefix}
                       <span
-                        className={`font-mono text-[11px] font-bold tracking-[0.14em] uppercase tabular-nums ${category.indexTextClass}`}
+                        className={`inline-block text-[1.28em] font-black leading-none tracking-[-0.02em] ${category.initialClass}`}
                       >
-                        0{idx + 1} / 0{FORT_CATEGORIES.length}
+                        {category.initial}
                       </span>
-                    </div>
+                      {category.titleSuffix}
+                    </h3>
 
                     <p
                       className={`mt-2.5 font-sans text-[14.5px] leading-relaxed sm:text-[15px] ${category.subTextClass}`}
