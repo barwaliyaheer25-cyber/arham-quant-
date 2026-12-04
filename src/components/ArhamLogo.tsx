@@ -1,5 +1,5 @@
-const LIGHT_LOGO_PATH = '/assets/aistudio/arham-quant-logo_eb03ae10.png';
-const DARK_LOGO_PATH = '/assets/aistudio/arham-quant-logo-white_f6397c31.png';
+const LIGHT_LOGO_PATH = '/assets/aistudio/arham-quant-logo-new-light.png';
+const DARK_LOGO_PATH = '/assets/aistudio/arham-quant-logo-new-dark.png';
 
 interface ArhamLogoProps {
   size?: 'sm' | 'md' | 'lg';
@@ -8,16 +8,16 @@ interface ArhamLogoProps {
 }
 
 const SIZE_CLASSES: Record<'sm' | 'md' | 'lg', string> = {
-  sm: 'h-6 max-w-[144px] sm:h-8 sm:max-w-none w-auto',
-  md: 'h-8 max-w-[180px] sm:h-10 sm:max-w-none w-auto',
-  lg: 'h-10 sm:h-12 w-auto',
+  sm: 'h-7 max-w-[155px] sm:h-9 sm:max-w-none w-auto',
+  md: 'h-9 max-w-[195px] sm:h-11 sm:max-w-none w-auto',
+  lg: 'h-11 sm:h-13 w-auto',
 };
 
 /**
- * Renders the official transparent-PNG ARHAM QUANT wordmark & woven mark.
- * - `surface="auto"` automatically adapts to Light and Dark theme modes.
- * - `surface="light"` forces the deep-petrol wordmark.
- * - `surface="dark"` forces the crisp-white wordmark.
+ * Renders the new official transparent-PNG ARHAM Quant woven mark & wordmark.
+ * - `surface="auto"` switches seamlessly between light and dark theme modes.
+ * - `surface="light"` forces the dark-navy wordmark.
+ * - `surface="dark"` forces the crisp-white wordmark (used in the navy footer).
  */
 export default function ArhamLogo({
   size = 'md',
@@ -31,13 +31,13 @@ export default function ArhamLogo({
       <span className={`inline-flex min-w-0 shrink items-center select-none ${className}`}>
         <img
           src={LIGHT_LOGO_PATH}
-          alt="ARHAM QUANT — Research. Clarity. Conviction."
+          alt="ARHAM Quant — Research • Clarity • Conviction"
           referrerPolicy="no-referrer"
           className={`pointer-events-none block object-contain dark:hidden ${heightCls}`}
         />
         <img
           src={DARK_LOGO_PATH}
-          alt="ARHAM QUANT — Research. Clarity. Conviction."
+          alt="ARHAM Quant — Research • Clarity • Conviction"
           referrerPolicy="no-referrer"
           className={`pointer-events-none hidden object-contain dark:block ${heightCls}`}
         />
@@ -49,7 +49,7 @@ export default function ArhamLogo({
     <span className={`inline-flex min-w-0 shrink items-center select-none ${className}`}>
       <img
         src={surface === 'dark' ? DARK_LOGO_PATH : LIGHT_LOGO_PATH}
-        alt="ARHAM QUANT — Research. Clarity. Conviction."
+        alt="ARHAM Quant — Research • Clarity • Conviction"
         referrerPolicy="no-referrer"
         className={`pointer-events-none block object-contain ${heightCls}`}
       />

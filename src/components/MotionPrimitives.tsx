@@ -5,7 +5,7 @@ export const STUDIO_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 /**
  * Masked editorial headline reveal: slides lines upward out of an overflow mask
- * on mount or scroll, delivering razor-sharp typographic choreography.
+ * on mount or scroll, delivering crisp typographic choreography.
  */
 export function TextReveal({
   children,
@@ -74,7 +74,7 @@ export function DrawRule({
 export function ScrollReveal({
   children,
   delay = 0,
-  y = 32,
+  y = 26,
   className = '',
 }: {
   children: ReactNode;
@@ -122,8 +122,8 @@ export function HeroEntrance({
 }
 
 /**
- * High-craft cursor-reactive surface that tracks pointer coordinates via
- * CSS custom properties (zero React state re-renders) for subtle specular depth.
+ * Cursor-reactive surface that tracks pointer coordinates via CSS custom properties
+ * for subtle golden/green specular depth.
  */
 export function SpotlightCard({
   children,
@@ -177,7 +177,7 @@ interface NovaButtonProps {
 }
 
 /**
- * Architectural rolling-text action button with spring press feel and dual-theme contrast.
+ * Signature rolling-text action button with smooth pill corners (non-boxy) and original dual-theme palette.
  */
 export function NovaButton({
   label,
@@ -197,17 +197,17 @@ export function NovaButton({
     primary:
       'bg-[#529E26] text-white border border-[#529E26] hover:bg-[#44861E] dark:bg-[#63B631] dark:text-[#031018] dark:border-[#63B631] dark:hover:bg-[#7CD649] shadow-[0_10px_30px_-12px_rgba(99,182,49,0.45)]',
     outline:
-      'border border-[#B6CFD9] bg-white/65 text-[#052436] backdrop-blur-sm hover:border-[#D49800] hover:text-[#966800] hover:bg-white/90 dark:border-[#265468] dark:bg-[#071D2B]/55 dark:text-[#F4F9FA] dark:hover:border-[#F5B800] dark:hover:text-[#F5B800] dark:hover:bg-[#0B2A3C]/75',
+      'border border-[#B6CFD9] bg-white/75 text-[#052436] backdrop-blur-sm hover:border-[#D49800] hover:text-[#966800] hover:bg-white dark:border-[#265468] dark:bg-[#071D2B]/65 dark:text-[#F4F9FA] dark:hover:border-[#F5B800] dark:hover:text-[#F5B800] dark:hover:bg-[#0B2A3C]/85',
     green:
       'bg-[#529E26] text-white border border-[#529E26] hover:bg-[#F5B800] hover:text-[#031018] hover:border-[#F5B800] dark:bg-[#63B631] dark:text-[#031018] dark:border-[#63B631]',
     'ghost-dark':
-      'border border-[#052436]/25 bg-white/45 text-[#052436] backdrop-blur-sm hover:border-[#D49800] hover:text-[#966800] dark:border-white/25 dark:bg-white/[0.04] dark:text-white dark:hover:border-[#F5B800] dark:hover:text-[#F5B800]',
+      'border border-[#052436]/25 bg-white/55 text-[#052436] backdrop-blur-sm hover:border-[#D49800] hover:text-[#966800] dark:border-white/25 dark:bg-white/[0.06] dark:text-white dark:hover:border-[#F5B800] dark:hover:text-[#F5B800]',
   };
 
   const sizeClasses: Record<NonNullable<NovaButtonProps['size']>, string> = {
-    sm: 'h-10 px-4 sm:px-5 text-xs',
-    md: 'h-11 px-5 sm:px-6 text-[13px]',
-    lg: 'h-[48px] sm:h-[50px] px-6 sm:px-7 text-sm',
+    sm: 'h-10 px-5 text-xs',
+    md: 'h-11 px-6 text-[13px]',
+    lg: 'h-[48px] sm:h-[50px] px-7 text-sm',
   };
 
   return (
@@ -215,8 +215,9 @@ export function NovaButton({
       type={type}
       disabled={disabled}
       onClick={onClick}
+      whileHover={disabled ? undefined : { y: -1.5 }}
       whileTap={disabled ? undefined : { scale: 0.985 }}
-      className={`group inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-sm font-sans font-semibold tracking-[-0.01em] transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-40 ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
+      className={`group inline-flex cursor-pointer items-center justify-center gap-2.5 whitespace-nowrap rounded-full font-sans font-semibold tracking-[-0.01em] transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-40 ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
     >
       <span className="nova-btn-text-wrap">
         <span className="nova-btn-text-default">{label}</span>

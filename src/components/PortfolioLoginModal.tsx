@@ -86,6 +86,9 @@ interface PortfolioLoginModalProps {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+const MODAL_INPUT_CLASS =
+  'w-full rounded-xl border border-[#C7D9E6] bg-[#F7FAFD] py-3 pr-4 pl-11 font-sans text-sm text-[#0D2236] placeholder:text-[#7A8FA3] transition-colors focus:border-[#0A3A6B] focus:bg-white focus:outline-none dark:border-[#1D4B5E] dark:bg-[#04141F] dark:text-[#F4F9FA] dark:placeholder:text-[#6D8D9B] dark:focus:border-[#F5B800] dark:focus:bg-[#061A26]';
+
 export default function PortfolioLoginModal({
   open,
   onClose,
@@ -131,9 +134,6 @@ export default function PortfolioLoginModal({
     onSignedIn(user);
   };
 
-  const inputClass =
-    'w-full rounded-sm border border-[#B9D2DC] bg-white/85 py-2.5 pr-3.5 pl-10 text-sm text-[#052436] placeholder-[#6B8896] transition-colors focus:border-[#0A3A6B] focus:outline-none dark:border-[#1E4F63] dark:bg-[#04131D]/85 dark:text-[#F4F9FA] dark:placeholder-[#6B8D9B] dark:focus:border-[#F5B800]';
-
   return (
     <AnimatePresence>
       {open && (
@@ -146,90 +146,63 @@ export default function PortfolioLoginModal({
           aria-modal="true"
           aria-labelledby="portfolio-login-title"
           onClick={onClose}
-          className="fixed inset-0 z-[80] flex items-center justify-center bg-[#031018]/70 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[80] flex items-center justify-center bg-[#042F47]/65 p-4 backdrop-blur-sm"
         >
           <motion.div
             initial={{ opacity: 0, y: 18, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.97 }}
-            transition={{ duration: 0.26, ease: STUDIO_EASE }}
+            transition={{ duration: 0.28, ease: STUDIO_EASE }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-[460px] overflow-hidden rounded-2xl border border-[#C6DCE5] bg-white/95 shadow-[0_32px_90px_-20px_rgba(3,16,24,0.55)] backdrop-blur-xl dark:border-[#225469] dark:bg-[#051824]/96 dark:shadow-[0_36px_96px_-20px_rgba(0,0,0,0.92)]"
+            className="relative w-full max-w-[460px] overflow-hidden rounded-3xl border border-[#D4E2EE] bg-white shadow-[0_28px_64px_-24px_rgba(4,47,71,0.45)] dark:border-[#1B495C] dark:bg-[#071D2B]"
           >
-            {/* Top Branded Header */}
-            <div className="bg-arham-petrol relative border-b border-[#CBE0E8] px-6 pt-6 pb-5 sm:px-7 dark:border-[#184356]">
+            {/* Top Header */}
+            <div className="relative border-b border-[#DCE6F0] bg-[#EAF1FB]/75 px-6 pt-6 pb-5 sm:px-7 dark:border-[#173D4F] dark:bg-[#0A2436]">
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close login modal"
-                className="absolute top-4 right-4 flex h-9 w-9 items-center justify-center rounded-sm border border-[#B9D2DC] bg-white/75 text-[#355666] transition-colors hover:border-[#0A3A6B] hover:text-[#052436] dark:border-[#1E4F63] dark:bg-[#061C29]/80 dark:text-[#9BB8C4] dark:hover:border-[#F5B800] dark:hover:text-white"
+                className="absolute top-4 right-4 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#C6D8E6] bg-white text-[#557585] transition-colors hover:border-[#0A3A6B] hover:text-[#0A3A6B] dark:border-[#1E4F63] dark:bg-[#061A26] dark:text-[#9BB8C4] dark:hover:border-[#F5B800] dark:hover:text-white"
               >
-                <X className="h-4 w-4" />
+                <X strokeWidth={1.8} className="h-4 w-4" />
               </button>
 
               <ArhamLogo size="sm" surface="auto" />
 
               <div className="mt-4 flex items-center gap-2">
-                <span className="inline-flex h-7 w-7 items-center justify-center rounded-sm border border-[#D49800]/45 bg-[#FFF6D6] text-[#A87600] dark:border-[#F5B800]/45 dark:bg-[#F5B800]/15 dark:text-[#F5B800]">
-                  <Gauge className="h-4 w-4" />
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#FFF6DC] text-[#9A7200] dark:bg-[#2B2410] dark:text-[#F5B800]">
+                  <Gauge strokeWidth={1.8} className="h-4 w-4" />
                 </span>
-                <span className="font-mono text-[10.5px] font-semibold tracking-[0.12em] text-[#A87600] uppercase dark:text-[#F5B800]">
+                <span className="font-mono text-[11px] font-bold tracking-[0.1em] text-[#9A7200] uppercase dark:text-[#F5B800]">
                   Member Access Required
                 </span>
               </div>
 
               <h2
                 id="portfolio-login-title"
-                className="mt-2 font-heading text-xl font-extrabold tracking-[-0.025em] text-[#052436] sm:text-2xl dark:text-white"
+                className="mt-2.5 font-heading text-xl font-extrabold text-[#0A3A6B] dark:text-white"
               >
                 Sign in for Portfolio Rating
               </h2>
-              <p className="mt-1.5 font-prose text-xs leading-relaxed text-[#456676] dark:text-[#A8C4CE]">
+              <p className="mt-1.5 font-prose text-xs leading-relaxed text-[#466275] sm:text-sm dark:text-[#A5C0CC]">
                 Log in to your ARHAM QUANT account to assess your asset mix, concentration risks,
                 and portfolio hygiene score.
               </p>
-
-              <div className="mt-4 grid grid-cols-3 gap-2 border-t border-[#CBE0E8]/80 pt-3.5 text-center dark:border-[#1B4A5D]">
-                <div className="rounded-sm bg-white/60 px-2 py-1.5 dark:bg-[#04141F]/55">
-                  <span className="block font-mono text-xs font-bold text-[#0A3A6B] dark:text-[#F5B800]">
-                    4 Pillars
-                  </span>
-                  <span className="block text-[10px] text-[#557585] dark:text-[#8EAAB7]">
-                    Diagnostic score
-                  </span>
-                </div>
-                <div className="rounded-sm bg-white/60 px-2 py-1.5 dark:bg-[#04141F]/55">
-                  <span className="block font-mono text-xs font-bold text-[#0A3A6B] dark:text-[#F5B800]">
-                    Mix Check
-                  </span>
-                  <span className="block text-[10px] text-[#557585] dark:text-[#8EAAB7]">
-                    vs. reference
-                  </span>
-                </div>
-                <div className="rounded-sm bg-white/60 px-2 py-1.5 dark:bg-[#04141F]/55">
-                  <span className="block font-mono text-xs font-bold text-[#0A3A6B] dark:text-[#F5B800]">
-                    Private
-                  </span>
-                  <span className="block text-[10px] text-[#557585] dark:text-[#8EAAB7]">
-                    Zero custody
-                  </span>
-                </div>
-              </div>
             </div>
 
             {/* Login / Create Account Form */}
-            <div className="px-6 py-5 sm:px-7 sm:py-6">
-              <div className="grid grid-cols-2 border border-[#CBE0E8] bg-[#F4F8FB] p-1 dark:border-[#184356] dark:bg-[#04131D]">
+            <div className="bg-white px-6 py-5 sm:px-7 sm:py-6 dark:bg-[#071D2B]">
+              <div className="grid grid-cols-2 rounded-full border border-[#D4E2EE] bg-[#F7FAFD] p-1 dark:border-[#1B495C] dark:bg-[#04141F]">
                 <button
                   type="button"
                   onClick={() => {
                     setMode('login');
                     setError(null);
                   }}
-                  className={`py-2 text-xs font-semibold transition-colors ${
+                  className={`h-9 cursor-pointer rounded-full font-sans text-xs font-semibold transition-colors ${
                     mode === 'login'
                       ? 'bg-[#0A3A6B] text-white dark:bg-[#F5B800] dark:text-[#031018]'
-                      : 'text-[#456676] hover:text-[#052436] dark:text-[#9BB8C4] dark:hover:text-white'
+                      : 'text-[#557585] hover:text-[#0A3A6B] dark:text-[#9BB8C4] dark:hover:text-white'
                   }`}
                 >
                   Log In
@@ -240,27 +213,30 @@ export default function PortfolioLoginModal({
                     setMode('register');
                     setError(null);
                   }}
-                  className={`py-2 text-xs font-semibold transition-colors ${
+                  className={`h-9 cursor-pointer rounded-full font-sans text-xs font-semibold transition-colors ${
                     mode === 'register'
                       ? 'bg-[#0A3A6B] text-white dark:bg-[#F5B800] dark:text-[#031018]'
-                      : 'text-[#456676] hover:text-[#052436] dark:text-[#9BB8C4] dark:hover:text-white'
+                      : 'text-[#557585] hover:text-[#0A3A6B] dark:text-[#9BB8C4] dark:hover:text-white'
                   }`}
                 >
                   Create Account
                 </button>
               </div>
 
-              <form onSubmit={handleSubmit} className="mt-4 space-y-3.5" noValidate>
+              <form onSubmit={handleSubmit} className="mt-5 space-y-4" noValidate>
                 {mode === 'register' && (
                   <div>
                     <label
                       htmlFor="portal-name"
-                      className="block text-xs font-medium text-[#2A4B5C] dark:text-[#C2D8E0]"
+                      className="mb-1.5 block font-sans text-xs font-semibold text-[#0D2236] dark:text-[#D5E6EC]"
                     >
                       Full Name
                     </label>
-                    <div className="relative mt-1">
-                      <User className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#6B8C9A]" />
+                    <div className="relative">
+                      <User
+                        strokeWidth={1.8}
+                        className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#62748A] dark:text-[#8EAAB7]"
+                      />
                       <input
                         id="portal-name"
                         type="text"
@@ -268,7 +244,7 @@ export default function PortfolioLoginModal({
                         placeholder="Your full name"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        className={inputClass}
+                        className={MODAL_INPUT_CLASS}
                       />
                     </div>
                   </div>
@@ -277,12 +253,15 @@ export default function PortfolioLoginModal({
                 <div>
                   <label
                     htmlFor="portal-email"
-                    className="block text-xs font-medium text-[#2A4B5C] dark:text-[#C2D8E0]"
+                    className="mb-1.5 block font-sans text-xs font-semibold text-[#0D2236] dark:text-[#D5E6EC]"
                   >
                     Email Address
                   </label>
-                  <div className="relative mt-1">
-                    <Mail className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#6B8C9A]" />
+                  <div className="relative">
+                    <Mail
+                      strokeWidth={1.8}
+                      className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#62748A] dark:text-[#8EAAB7]"
+                    />
                     <input
                       id="portal-email"
                       type="email"
@@ -290,7 +269,7 @@ export default function PortfolioLoginModal({
                       placeholder="name@example.com"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className={inputClass}
+                      className={MODAL_INPUT_CLASS}
                     />
                   </div>
                 </div>
@@ -298,12 +277,15 @@ export default function PortfolioLoginModal({
                 <div>
                   <label
                     htmlFor="portal-password"
-                    className="block text-xs font-medium text-[#2A4B5C] dark:text-[#C2D8E0]"
+                    className="mb-1.5 block font-sans text-xs font-semibold text-[#0D2236] dark:text-[#D5E6EC]"
                   >
                     Password
                   </label>
-                  <div className="relative mt-1">
-                    <Lock className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#6B8C9A]" />
+                  <div className="relative">
+                    <Lock
+                      strokeWidth={1.8}
+                      className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#62748A] dark:text-[#8EAAB7]"
+                    />
                     <input
                       id="portal-password"
                       type="password"
@@ -311,13 +293,13 @@ export default function PortfolioLoginModal({
                       placeholder="Enter your password"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      className={inputClass}
+                      className={MODAL_INPUT_CLASS}
                     />
                   </div>
                 </div>
 
                 {error && (
-                  <p role="alert" className="text-xs font-medium text-rose-600 dark:text-rose-400">
+                  <p role="alert" className="text-xs font-semibold text-[#CF4339] dark:text-[#F87171]">
                     {error}
                   </p>
                 )}
@@ -330,16 +312,19 @@ export default function PortfolioLoginModal({
                         ? 'Log In & Open Portfolio Rating'
                         : 'Create Account & Continue'
                     }
-                    variant="gold"
+                    variant="primary"
                     size="md"
-                    icon={<ArrowRight className="h-4 w-4" />}
+                    icon={<ArrowRight strokeWidth={1.8} className="h-4 w-4" />}
                     className="w-full"
                   />
                 </div>
               </form>
 
-              <p className="mt-4 flex items-start gap-2 border-t border-[#E2ECF4] pt-3.5 font-prose text-[11px] leading-relaxed text-[#557585] dark:border-[#153A4C] dark:text-[#7E9FAD]">
-                <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#3F8A1E] dark:text-[#63B631]" />
+              <p className="mt-4 flex items-start gap-2 border-t border-[#E2ECF4] pt-3.5 text-xs leading-relaxed text-[#557585] dark:border-[#173D4F] dark:text-[#8EAAB7]">
+                <ShieldCheck
+                  strokeWidth={1.8}
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[#2B7A34] dark:text-[#7CD649]"
+                />
                 <span>
                   ARHAM QUANT never requests broker credentials, demat logins, or fund custody.
                 </span>

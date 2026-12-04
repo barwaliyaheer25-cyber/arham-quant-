@@ -41,7 +41,7 @@ const FORT_PILLARS: {
   {
     key: 'valuationMargin',
     letter: 'T',
-    label: 'Trend / Trigger',
+    label: 'Trigger',
     barColor: '#DF5E22',
     initialColor: 'text-[#C2410C] dark:text-[#FB923C]',
   },

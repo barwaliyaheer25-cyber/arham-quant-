@@ -93,7 +93,7 @@ export default function StockScorecard({ onNavigate, compact = false }: StockSco
       },
       {
         letter: 'T',
-        label: 'Trend / Trigger',
+        label: 'Trigger',
         score: fort.fortScores.trigger,
         initialColor: 'text-[#C2410C] dark:text-[#FB923C]',
         barColor: '#DF5E22',

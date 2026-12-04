@@ -164,7 +164,7 @@ export const FORT_FRAMEWORK: FortPillarDetail[] = [
   },
   {
     letter: 'T',
-    name: 'Trend / Trigger',
+    name: 'Trigger',
     shortDesc: 'Market signals, institutional positioning, and business catalysts.',
     coreQuestion: 'What signals or events could support or change the investment view?',
     purpose:
@@ -1667,7 +1667,7 @@ export interface QuizQuestion {
 export const QUIZ_QUESTIONS: QuizQuestion[] = [
   {
     id: 'goal',
-    question: 'What primary role do you want this research strategy to serve in your portfolio?',
+    question: 'What primary role do you want this research product to serve in your portfolio?',
     options: [
       {
         label: 'Disciplined monthly long-term stock investing',
@@ -1780,7 +1780,7 @@ export const ONBOARDING = [
   {
     step: '01',
     title: 'Initial enquiry',
-    text: 'Submit an enquiry or contact our desk to discuss strategies, research scope, and fee structure.',
+    text: 'Submit an enquiry or contact our desk to discuss products, research scope, and fee structure.',
   },
   {
     step: '02',
@@ -1902,7 +1902,7 @@ export const GRIEVANCE_TIERS = [
 ];
 
 export interface FaqItem {
-  category: 'SEBI & Compliance' | 'Strategies' | 'Process';
+  category: 'SEBI & Compliance' | 'Products' | 'Process';
   q: string;
   a: string;
 }
@@ -1924,14 +1924,14 @@ export const FAQS: FaqItem[] = [
     a: 'No. Investments in the securities market are subject to market risks. Neither quantitative screening nor analyst research eliminates market risk or assures returns.',
   },
   {
-    category: 'Strategies',
+    category: 'Products',
     q: 'How do SANKALP, EDGE, and SHIFT differ from one another?',
     a: 'SANKALP follows a disciplined 36-month monthly stock-SIP approach to long-term equity investing. EDGE is a growth-based approach combining market-strength indicators with fundamental checks across up to 15 stocks. SHIFT is an ETF-focused research approach that rotates across sector ETFs as leadership changes.',
   },
   {
     category: 'Process',
     q: 'What is the FORT framework?',
-    a: 'FORT is our structured research checklist covering Fundamentals, Outlook, Risk, and Trend / Trigger. It combines quantitative metrics with qualitative analyst validation to bring consistency to how opportunities are evaluated—without acting as a mechanical shortcut or guarantee.',
+    a: 'FORT is our structured research checklist covering Fundamentals, Outlook, Risk, and Trigger. It combines quantitative metrics with qualitative analyst validation to bring consistency to how opportunities are evaluated—without acting as a mechanical shortcut or guarantee.',
   },
   {
     category: 'Process',

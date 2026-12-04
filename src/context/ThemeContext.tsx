@@ -31,11 +31,12 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     const root = document.documentElement;
     const isDark = theme === 'dark';
     root.classList.toggle('dark', isDark);
+    root.setAttribute('data-theme', theme);
     root.style.colorScheme = theme;
 
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', isDark ? '#031018' : '#F4F8FA');
+      metaTheme.setAttribute('content', isDark ? '#031018' : '#F7F9FC');
     }
 
     try {

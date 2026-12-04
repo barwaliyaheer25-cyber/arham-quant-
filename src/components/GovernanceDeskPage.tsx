@@ -28,11 +28,11 @@ import {
 } from '../data/researchData';
 import { DeskTab } from '../types/navigation';
 import {
-  DrawRule,
   HeroEntrance,
   NovaButton,
   ScrollReveal,
   SpotlightCard,
+  STUDIO_EASE,
   TextReveal,
 } from './MotionPrimitives';
 
@@ -55,6 +55,9 @@ const REG_LEDGER = [
   { label: 'Grievance Redressal Desk', value: FIRM.grievance },
 ];
 
+const INPUT_CLASS =
+  'w-full rounded-xl border border-[#C7D9E6] bg-[#F7FAFD] px-4 py-3 font-sans text-sm text-[#0D2236] placeholder:text-[#7A8FA3] transition-colors focus:border-[#0A3A6B] focus:bg-white focus:outline-none dark:border-[#1D4B5E] dark:bg-[#04141F] dark:text-[#F4F9FA] dark:placeholder:text-[#6D8D9B] dark:focus:border-[#F5B800] dark:focus:bg-[#061A26]';
+
 export default function GovernanceDeskPage({
   activeTab,
   onChangeTab,
@@ -73,7 +76,7 @@ export default function GovernanceDeskPage({
   const [copiedSummary, setCopiedSummary] = useState(false);
 
   const [copiedLedgerKey, setCopiedLedgerKey] = useState<string | null>(null);
-  const [faqCat, setFaqCat] = useState<'All' | 'SEBI & Compliance' | 'Strategies' | 'Process'>(
+  const [faqCat, setFaqCat] = useState<'All' | 'SEBI & Compliance' | 'Products' | 'Process'>(
     'All',
   );
   const [faqQuery, setFaqQuery] = useState('');
@@ -102,7 +105,7 @@ export default function GovernanceDeskPage({
     }
     setError(null);
     const refId = `AQ-${Date.now().toString().slice(-6)}`;
-    const summary = `Ref: ${refId}\nName: ${name.trim()}\nEmail: ${email.trim()}\nPhone: ${phone.trim() || 'Not provided'}\nStrategy: ${mandate}\nHorizon: ${horizon}\nNotes: ${message.trim() || 'None'}`;
+    const summary = `Ref: ${refId}\nName: ${name.trim()}\nEmail: ${email.trim()}\nPhone: ${phone.trim() || 'Not provided'}\nProduct: ${mandate}\nHorizon: ${horizon}\nNotes: ${message.trim() || 'None'}`;
     setReceipt({ refId, summary });
   };
 
@@ -121,34 +124,36 @@ export default function GovernanceDeskPage({
     });
   }, [faqCat, faqQuery]);
 
-  const inputClass =
-    'mt-1.5 w-full rounded-sm border border-[#B9D2DC] bg-white/80 px-4 py-3 text-sm text-[#052436] placeholder-[#6B8896] focus:border-[#529E26] focus:outline-none dark:border-[#1B475A] dark:bg-[#051824]/80 dark:text-[#F4F9FA] dark:placeholder-[#5F808F] dark:focus:border-[#63B631]';
-
   return (
-    <div className="min-h-[84vh] bg-transparent pb-20 text-[#052436] sm:pb-24 dark:text-[#F4F9FA]">
-      {/* Masthead */}
-      <section className="bg-arham-hero-glow border-b border-[#CBE0E8]/80 dark:border-[#143748]/80">
-        <div className="mx-auto max-w-[1360px] px-4 pt-10 pb-8 sm:px-10 sm:pt-18 sm:pb-10">
-          <HeroEntrance delay={0.04}>
-            <p className="editorial-kicker">Client Desk &amp; Statutory Governance</p>
-          </HeroEntrance>
+    <div className="min-h-[82vh] overflow-x-clip bg-transparent pb-20 text-[#0D2236] sm:pb-24 dark:text-[#F4F9FA]">
+      {/* ── HERO MASTHEAD ── */}
+      <section className="bg-arham-hero-glow border-b border-[#DCE6F0]/80 pt-10 pb-10 sm:pt-18 sm:pb-12 dark:border-[#143748]/80">
+        <div className="mx-auto max-w-[1360px] px-4 sm:px-10">
+          <div className="max-w-[50rem]">
+            <HeroEntrance delay={0.04}>
+              <span className="inline-flex items-center rounded-full border border-[#E6D08A]/75 bg-[#FFF6DC] px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.14em] text-[#9A7200] uppercase dark:border-[#F5B800]/30 dark:bg-[#2B2410] dark:text-[#F5B800]">
+                Client Desk &amp; Statutory Governance
+              </span>
+            </HeroEntrance>
 
-          <TextReveal immediate delay={0.08} className="mt-3.5">
-            <h1 className="font-heading text-[clamp(2rem,4.4vw,3.9rem)] font-extrabold leading-[1.06] tracking-[-0.035em] text-[#052436] dark:text-[#F4F9FA]">
-              Onboarding, SEBI Charter &amp; Disclosures
-            </h1>
-          </TextReveal>
+            <TextReveal immediate delay={0.08} className="mt-4">
+              <h1 className="font-heading text-[clamp(2rem,4.6vw,3.6rem)] font-extrabold leading-[1.06] tracking-[-0.035em] text-[#0A3A6B] dark:text-[#F4F9FA]">
+                Onboarding, SEBI Charter &amp; Disclosures
+              </h1>
+            </TextReveal>
 
-          <HeroEntrance delay={0.18}>
-            <p className="editorial-lead mt-4 max-w-[42rem] sm:mt-5">
-              Initiate a private research enquiry, verify SEBI &amp; BSE registrations, inspect
-              Annexure-B complaint tables, or search institutional FAQs.
-            </p>
-          </HeroEntrance>
+            <HeroEntrance delay={0.14}>
+              <p className="editorial-lead mt-4 max-w-[44rem]">
+                Initiate a private research enquiry, verify SEBI &amp; BSE registrations, inspect
+                Annexure-B complaint tables, or search institutional FAQs.
+              </p>
+            </HeroEntrance>
+          </div>
 
-          <HeroEntrance delay={0.24} className="mt-7 sm:mt-8">
+          {/* Clean Pill Tab Bar */}
+          <HeroEntrance delay={0.2} className="mt-8">
             <div
-              className="no-scrollbar -mx-4 flex overflow-x-auto border-b border-[#CBE0E8] px-4 sm:mx-0 sm:inline-flex sm:flex-wrap sm:overflow-visible sm:px-0 dark:border-[#173D4F]"
+              className="arham-glass inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-2xl border border-[#D4E2EE] p-1.5 sm:rounded-full dark:border-[#1B495C]"
               role="tablist"
             >
               {(
@@ -168,25 +173,14 @@ export default function GovernanceDeskPage({
                     role="tab"
                     aria-selected={active}
                     onClick={() => onChangeTab(t.id)}
-                    className={`relative inline-flex min-h-[44px] shrink-0 items-center gap-2 px-4 py-3 text-xs font-semibold whitespace-nowrap transition-colors sm:px-5 sm:text-[13px] ${
+                    className={`inline-flex h-10 cursor-pointer items-center gap-2 rounded-full px-4 font-sans text-[13px] font-semibold whitespace-nowrap transition-all duration-200 sm:px-5 ${
                       active
-                        ? 'text-[#052436] dark:text-white'
-                        : 'text-[#557585] hover:text-[#052436] dark:text-[#8EAAB7] dark:hover:text-white'
+                        ? 'bg-[#0A3A6B] text-white shadow-[0_8px_20px_-8px_rgba(10,58,107,0.45)] dark:bg-[#F5B800] dark:text-[#031018]'
+                        : 'text-[#355666] hover:bg-[#EAF1FB] hover:text-[#0A3A6B] dark:text-[#B4CCD5] dark:hover:bg-[#0D2B3D] dark:hover:text-white'
                     }`}
                   >
-                    <Icon
-                      className={`h-4 w-4 ${
-                        active ? 'text-[#B57E00] dark:text-[#F5B800]' : 'text-[#6B8C9A]'
-                      }`}
-                    />
+                    <Icon strokeWidth={1.8} className="h-4 w-4 shrink-0" />
                     <span>{t.label}</span>
-                    {active && (
-                      <motion.span
-                        layoutId="desk-tab-underline"
-                        transition={{ type: 'spring', stiffness: 380, damping: 34 }}
-                        className="absolute right-0 -bottom-px left-0 h-[2.5px] bg-[#D49800] dark:bg-[#F5B800]"
-                      />
-                    )}
                   </button>
                 );
               })}
@@ -195,8 +189,8 @@ export default function GovernanceDeskPage({
         </div>
       </section>
 
-      {/* Main Content */}
-      <div className="mx-auto max-w-[1360px] px-4 pt-8 sm:px-10 sm:pt-12">
+      {/* ── ACTIVE SUB-VIEW ── */}
+      <div className="mx-auto max-w-[1360px] px-4 pt-10 sm:px-10 sm:pt-12">
         <AnimatePresence mode="wait">
           {activeTab === 'enquire' && (
             <motion.div
@@ -204,55 +198,61 @@ export default function GovernanceDeskPage({
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              className="space-y-8 sm:space-y-10"
+              transition={{ duration: 0.3, ease: STUDIO_EASE }}
+              className="space-y-12"
             >
-              {/* 5-Step SEBI Client Onboarding Architectural Strip */}
-              <div className="arham-glass border border-[#C6DCE5] dark:border-[#173D4F]">
-                <div className="arham-glass-sub border-b border-[#CBE0E8] px-5 py-4 sm:px-9 sm:py-5 dark:border-[#173D4F]">
-                  <p className="font-mono text-[11px] font-medium text-[#2E7412] dark:text-[#63B631]">
+              {/* 5-Step SEBI Client Onboarding */}
+              <div>
+                <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+                  <span className="inline-flex items-center rounded-full border border-[#CBE3C8] bg-[#EAF6E8] px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.14em] text-[#2B7A34] uppercase dark:border-[#214D34] dark:bg-[#102B1D] dark:text-[#7CD649]">
                     5-Step SEBI Client Onboarding
-                  </p>
+                  </span>
                 </div>
-                <div className="grid divide-y divide-[#DCEAF0] sm:grid-cols-2 lg:grid-cols-5 lg:divide-x lg:divide-y-0 dark:divide-[#153A4C]">
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
                   {ONBOARDING.map((item, idx) => (
-                    <ScrollReveal key={item.step} delay={idx * 0.06} y={20}>
-                      <SpotlightCard className="h-full p-5 transition-colors hover:bg-white/45 sm:p-6 dark:hover:bg-[#092434]/45">
-                        <span className="font-mono text-xs font-semibold text-[#2E7412] dark:text-[#63B631]">
+                    <ScrollReveal key={item.step} delay={idx * 0.05}>
+                      <SpotlightCard className="arham-glass flex h-full flex-col rounded-2xl border border-[#D4E2EE] p-5 sm:p-6 dark:border-[#1B495C]">
+                        <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF6E8] font-mono text-xs font-bold text-[#2B7A34] tabular-nums dark:bg-[#102B1D] dark:text-[#7CD649]">
                           {item.step}
                         </span>
-                        <h2 className="mt-3 font-heading text-base font-bold tracking-[-0.02em] text-[#052436] dark:text-[#F4F9FA]">
+                        <h2 className="mt-4 font-heading text-base font-bold text-[#0A3A6B] dark:text-[#F4F9FA]">
                           {item.title}
                         </h2>
-                        <p className="editorial-note mt-2">{item.text}</p>
+                        <p className="mt-2 font-prose text-[13.5px] leading-relaxed text-[#466275] dark:text-[#A5C0CC]">
+                          {item.text}
+                        </p>
                       </SpotlightCard>
                     </ScrollReveal>
                   ))}
                 </div>
               </div>
 
-              <div className="grid gap-6 sm:gap-8 lg:grid-cols-12">
-                <div className="arham-glass border border-[#C6DCE5] p-5 sm:p-10 lg:col-span-7 dark:border-[#173D4F]">
-                  <h2 className="font-heading text-2xl font-bold tracking-[-0.025em] text-[#052436] sm:text-3xl dark:text-[#F4F9FA]">
+              {/* Enquiry Form + Contact Sidebar */}
+              <div className="grid gap-6 lg:grid-cols-12">
+                <div className="rounded-3xl border border-[#D4E2EE] bg-white/95 p-6 shadow-[0_18px_42px_-24px_rgba(10,58,107,0.16)] sm:p-9 lg:col-span-7 dark:border-[#1B495C] dark:bg-[#071D2B]/95 dark:shadow-[0_24px_56px_-24px_rgba(0,0,0,0.72)]">
+                  <span className="inline-flex items-center rounded-full border border-[#BBD4F0] bg-[#EAF1FB] px-3 py-1 font-mono text-[10.5px] font-bold tracking-[0.14em] text-[#0A3A6B] uppercase dark:border-[#1F4B6E] dark:bg-[#0E2840] dark:text-[#8CC4FF]">
+                    Direct Research Desk
+                  </span>
+                  <h2 className="mt-3.5 font-heading text-2xl font-extrabold tracking-[-0.025em] text-[#0A3A6B] sm:text-[1.85rem] dark:text-white">
                     Private Research Enquiry
                   </h2>
-                  <p className="editorial-note mt-2">
-                    Request mandate documentation, fee structure, or an analyst consultation.
+                  <p className="mt-2 font-prose text-sm leading-relaxed text-[#557585] dark:text-[#9BB8C4]">
+                    Request product documentation, fee structure, or an analyst consultation.
                   </p>
 
                   {receipt ? (
                     <motion.div
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
-                      className="arham-glass-sub mt-6 border border-[#529E26]/45 p-5 sm:p-6 dark:border-[#63B631]/45"
+                      className="mt-6 rounded-2xl border border-[#3E9B45]/35 bg-[#EAF6E8]/85 p-6 dark:border-[#7CD649]/35 dark:bg-[#0D281B]/85"
                     >
-                      <div className="flex items-center gap-2 text-[#2E7412] dark:text-[#63B631]">
-                        <CheckCircle2 className="h-5 w-5 shrink-0" />
-                        <h3 className="font-heading text-lg font-bold text-[#052436] sm:text-xl dark:text-[#F4F9FA]">
+                      <div className="flex items-center gap-2.5 text-[#2B7A34] dark:text-[#7CD649]">
+                        <CheckCircle2 strokeWidth={1.8} className="h-5 w-5 shrink-0" />
+                        <h3 className="font-heading text-lg font-bold text-[#0D2236] dark:text-white">
                           Reference Generated · {receipt.refId}
                         </h3>
                       </div>
-                      <pre className="mt-4 overflow-x-auto border border-[#CBE0E8] bg-white/80 p-4 font-mono text-xs text-[#052436] dark:border-[#173D4F] dark:bg-[#04131D]/80 dark:text-[#D8E7EC]">
+                      <pre className="mt-4 overflow-x-auto rounded-xl border border-[#D4E2EE] bg-white p-4 font-mono text-xs leading-relaxed text-[#0D2236] dark:border-[#1B495C] dark:bg-[#04141F] dark:text-[#D5E6EC]">
                         {receipt.summary}
                       </pre>
                       <div className="mt-5 flex flex-wrap items-center gap-3">
@@ -262,9 +262,9 @@ export default function GovernanceDeskPage({
                           size="sm"
                           icon={
                             copiedSummary ? (
-                              <Check className="h-3.5 w-3.5" />
+                              <Check strokeWidth={1.8} className="h-3.5 w-3.5" />
                             ) : (
-                              <Copy className="h-3.5 w-3.5" />
+                              <Copy strokeWidth={1.8} className="h-3.5 w-3.5" />
                             )
                           }
                           onClick={() => {
@@ -277,15 +277,15 @@ export default function GovernanceDeskPage({
                           href={`mailto:${FIRM.email}?subject=${encodeURIComponent(
                             `ARHAM QUANT Enquiry (${receipt.refId}) - ${mandate}`,
                           )}&body=${encodeURIComponent(receipt.summary)}`}
-                          className="inline-flex h-10 items-center gap-1.5 rounded-sm border border-[#B9D2DC] bg-white/80 px-5 text-xs font-medium text-[#052436] transition-colors hover:border-[#529E26] hover:text-[#2E7412] dark:border-[#2A586B] dark:bg-[#082130]/75 dark:text-[#F4F9FA] dark:hover:border-[#63B631] dark:hover:text-[#63B631]"
+                          className="inline-flex h-10 items-center gap-2 rounded-full border border-[#C6D8E6] bg-white px-4 font-sans text-xs font-semibold text-[#0A3A6B] transition-colors hover:border-[#0A3A6B] dark:border-[#1E4F63] dark:bg-[#061A26] dark:text-[#F4F9FA] dark:hover:border-[#F5B800]"
                         >
-                          <Mail className="h-3.5 w-3.5" />
+                          <Mail strokeWidth={1.8} className="h-4 w-4" />
                           Open Email Client
                         </a>
                         <button
                           type="button"
                           onClick={() => setReceipt(null)}
-                          className="text-xs font-medium text-[#557585] hover:text-[#052436] dark:text-[#8EAAB7] dark:hover:text-white"
+                          className="cursor-pointer font-sans text-xs font-semibold text-[#557585] hover:text-[#0A3A6B] dark:text-[#9BB8C4] dark:hover:text-white"
                         >
                           Submit Another
                         </button>
@@ -297,7 +297,7 @@ export default function GovernanceDeskPage({
                         <div>
                           <label
                             htmlFor="desk-name"
-                            className="block text-xs font-medium text-[#2A4B5C] dark:text-[#C2D8E0]"
+                            className="mb-1.5 block font-sans text-xs font-semibold text-[#0D2236] dark:text-[#D5E6EC]"
                           >
                             Full Name *
                           </label>
@@ -308,13 +308,13 @@ export default function GovernanceDeskPage({
                             value={name}
                             onChange={(e) => setName(e.target.value)}
                             placeholder="e.g. Siddharth Mehta"
-                            className={inputClass}
+                            className={INPUT_CLASS}
                           />
                         </div>
                         <div>
                           <label
                             htmlFor="desk-email"
-                            className="block text-xs font-medium text-[#2A4B5C] dark:text-[#C2D8E0]"
+                            className="mb-1.5 block font-sans text-xs font-semibold text-[#0D2236] dark:text-[#D5E6EC]"
                           >
                             Email Address *
                           </label>
@@ -325,7 +325,7 @@ export default function GovernanceDeskPage({
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
                             placeholder="name@company.com"
-                            className={inputClass}
+                            className={INPUT_CLASS}
                           />
                         </div>
                       </div>
@@ -334,7 +334,7 @@ export default function GovernanceDeskPage({
                         <div>
                           <label
                             htmlFor="desk-phone"
-                            className="block text-xs font-medium text-[#2A4B5C] dark:text-[#C2D8E0]"
+                            className="mb-1.5 block font-sans text-xs font-semibold text-[#0D2236] dark:text-[#D5E6EC]"
                           >
                             Phone
                           </label>
@@ -344,21 +344,21 @@ export default function GovernanceDeskPage({
                             value={phone}
                             onChange={(e) => setPhone(e.target.value)}
                             placeholder="+91 98XXX XXXXX"
-                            className={inputClass}
+                            className={INPUT_CLASS}
                           />
                         </div>
                         <div>
                           <label
                             htmlFor="desk-mandate"
-                            className="block text-xs font-medium text-[#2A4B5C] dark:text-[#C2D8E0]"
+                            className="mb-1.5 block font-sans text-xs font-semibold text-[#0D2236] dark:text-[#D5E6EC]"
                           >
-                            Strategy
+                            Product
                           </label>
                           <select
                             id="desk-mandate"
                             value={mandate}
                             onChange={(e) => setMandate(e.target.value)}
-                            className={inputClass}
+                            className={INPUT_CLASS}
                           >
                             <option value="SANKALP">SANKALP (Stock-SIP)</option>
                             <option value="EDGE">EDGE (Growth)</option>
@@ -369,7 +369,7 @@ export default function GovernanceDeskPage({
                         <div>
                           <label
                             htmlFor="desk-horizon"
-                            className="block text-xs font-medium text-[#2A4B5C] dark:text-[#C2D8E0]"
+                            className="mb-1.5 block font-sans text-xs font-semibold text-[#0D2236] dark:text-[#D5E6EC]"
                           >
                             Horizon
                           </label>
@@ -377,7 +377,7 @@ export default function GovernanceDeskPage({
                             id="desk-horizon"
                             value={horizon}
                             onChange={(e) => setHorizon(e.target.value)}
-                            className={inputClass}
+                            className={INPUT_CLASS}
                           >
                             <option value="1–3 Years">1–3 Years</option>
                             <option value="3–5 Years">3–5 Years</option>
@@ -389,7 +389,7 @@ export default function GovernanceDeskPage({
                       <div>
                         <label
                           htmlFor="desk-msg"
-                          className="block text-xs font-medium text-[#2A4B5C] dark:text-[#C2D8E0]"
+                          className="mb-1.5 block font-sans text-xs font-semibold text-[#0D2236] dark:text-[#D5E6EC]"
                         >
                           Notes / Questions
                         </label>
@@ -399,16 +399,16 @@ export default function GovernanceDeskPage({
                           value={message}
                           onChange={(e) => setMessage(e.target.value)}
                           placeholder="Share your research questions or fee schedule request..."
-                          className={inputClass}
+                          className={`${INPUT_CLASS} resize-y`}
                         />
                       </div>
 
-                      <label className="flex items-start gap-2.5 text-xs text-[#456676] dark:text-[#9BB8C4]">
+                      <label className="flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-[#557585] dark:text-[#9BB8C4]">
                         <input
                           type="checkbox"
                           checked={consent}
                           onChange={(e) => setConsent(e.target.checked)}
-                          className="mt-0.5 h-4 w-4 accent-[#63B631]"
+                          className="mt-0.5 h-4 w-4 rounded accent-[#2B7A34]"
                         />
                         <span>
                           I acknowledge that ARHAM QUANT provides independent SEBI-registered
@@ -417,7 +417,7 @@ export default function GovernanceDeskPage({
                       </label>
 
                       {error && (
-                        <p className="text-xs font-medium text-rose-600 dark:text-red-400">
+                        <p className="text-xs font-semibold text-[#CF4339] dark:text-[#F87171]">
                           {error}
                         </p>
                       )}
@@ -427,47 +427,57 @@ export default function GovernanceDeskPage({
                         label="Generate Enquiry Reference"
                         variant="primary"
                         size="md"
-                        icon={<Send className="h-3.5 w-3.5" />}
+                        icon={<Send strokeWidth={1.8} className="h-4 w-4" />}
                         className="w-full sm:w-auto"
                       />
                     </form>
                   )}
                 </div>
 
+                {/* Direct Desk Sidebar */}
                 <aside className="space-y-6 lg:col-span-5">
-                  <div className="bg-arham-petrol border border-[#B9D2DC] p-6 text-[#052436] sm:p-9 dark:border-[#1E4F61] dark:text-white">
-                    <p className="font-mono text-[11px] font-medium text-[#2E7412] dark:text-[#63B631]">
+                  <div className="rounded-3xl border border-[#0A3A6B]/20 bg-gradient-to-br from-[#0A3A6B] via-[#063154] to-[#042F47] p-7 text-white shadow-[0_22px_50px_-24px_rgba(4,47,71,0.5)] sm:p-8 dark:border-[#1E4F66]">
+                    <p className="font-mono text-[11px] font-bold tracking-[0.14em] text-[#F5C533] uppercase">
                       Direct Desk Contact
                     </p>
-                    <h3 className="mt-2 font-heading text-2xl font-bold tracking-[-0.025em] text-[#052436] sm:text-3xl dark:text-white">
+                    <h3 className="mt-2 font-heading text-2xl font-extrabold text-white">
                       {FIRM.brand} Research Desk
                     </h3>
-                    <div className="mt-6 space-y-4 font-prose text-sm font-normal text-[#2C4C5B] dark:text-[#D8E7EC]">
+                    <div className="mt-6 space-y-4 text-sm text-[#D4E4EF]">
                       <p className="flex items-start gap-3">
-                        <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#3F8A1E] dark:text-[#63B631]" />
-                        <span className="break-all">{FIRM.email}</span>
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/12 text-[#A9CF38]">
+                          <Mail strokeWidth={1.8} className="h-4 w-4" />
+                        </span>
+                        <span className="pt-1.5 break-all">{FIRM.email}</span>
                       </p>
                       <p className="flex items-start gap-3">
-                        <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#3F8A1E] dark:text-[#63B631]" />
-                        <span>
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/12 text-[#A9CF38]">
+                          <Phone strokeWidth={1.8} className="h-4 w-4" />
+                        </span>
+                        <span className="pt-1.5">
                           {FIRM.phone} · {FIRM.hours}
                         </span>
                       </p>
                       <p className="flex items-start gap-3">
-                        <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#3F8A1E] dark:text-[#63B631]" />
-                        <span>{FIRM.office}</span>
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/12 text-[#A9CF38]">
+                          <MapPin strokeWidth={1.8} className="h-4 w-4" />
+                        </span>
+                        <span className="pt-1.5">{FIRM.office}</span>
                       </p>
                     </div>
                   </div>
 
-                  <div className="arham-glass border border-[#C6DCE5] p-6 text-xs text-[#355666] sm:p-7 dark:border-[#173D4F] dark:text-[#B4CCD5]">
-                    <p className="font-mono text-[11px] font-medium text-[#2E7412] dark:text-[#63B631]">
-                      Clear Regulatory Boundaries
-                    </p>
-                    <ul className="mt-4 space-y-2.5 font-prose text-[13px] font-normal leading-[1.72]">
+                  <div className="arham-glass rounded-3xl border border-[#D4E2EE] p-6 sm:p-7 dark:border-[#1B495C]">
+                    <span className="inline-flex items-center rounded-full border border-[#F5CACA] bg-[#FEF2F2] px-3 py-1 font-mono text-[10.5px] font-bold tracking-[0.14em] text-[#B91C1C] uppercase dark:border-[#5C242B] dark:bg-[#2A1216] dark:text-[#FCA5A5]">
+                      Regulatory Boundaries
+                    </span>
+                    <ul className="mt-5 space-y-3 text-sm leading-relaxed text-[#2A3D4F] dark:text-[#C3D8E0]">
                       {EXPECT.cannot.slice(0, 3).map((item) => (
                         <li key={item} className="flex items-start gap-2.5">
-                          <XCircle className="mt-1 h-4 w-4 shrink-0 text-rose-600 dark:text-red-400" />
+                          <XCircle
+                            strokeWidth={1.8}
+                            className="mt-0.5 h-4 w-4 shrink-0 text-[#CF4339] dark:text-[#F87171]"
+                          />
                           <span>{item}</span>
                         </li>
                       ))}
@@ -476,41 +486,45 @@ export default function GovernanceDeskPage({
                 </aside>
               </div>
 
-              {/* Complete Expectations Ledger */}
-              <ScrollReveal y={22}>
-                <div className="arham-glass border border-[#C6DCE5] dark:border-[#173D4F]">
-                  <div className="arham-glass-sub border-b border-[#CBE0E8] px-5 py-5 sm:px-9 sm:py-6 dark:border-[#173D4F]">
-                    <p className="font-mono text-[11px] font-medium text-[#2E7412] dark:text-[#63B631]">
-                      Transparent Research Boundaries
-                    </p>
-                    <h3 className="mt-1.5 font-heading text-xl font-bold tracking-[-0.025em] text-[#052436] sm:text-3xl dark:text-[#F4F9FA]">
-                      What You Can Expect — And What We Never Offer
-                    </h3>
-                  </div>
+              {/* Complete Expectations Comparison */}
+              <ScrollReveal>
+                <div className="arham-glass rounded-3xl border border-[#D4E2EE] p-6 sm:p-9 dark:border-[#1B495C]">
+                  <span className="inline-flex items-center rounded-full border border-[#E6D08A]/75 bg-[#FFF6DC] px-3 py-1 font-mono text-[10.5px] font-bold tracking-[0.14em] text-[#9A7200] uppercase dark:border-[#F5B800]/30 dark:bg-[#2B2410] dark:text-[#F5B800]">
+                    Transparent Research Boundaries
+                  </span>
+                  <h2 className="mt-3.5 font-heading text-2xl font-extrabold tracking-[-0.025em] text-[#0A3A6B] sm:text-3xl dark:text-white">
+                    What you can expect — and what we never offer
+                  </h2>
 
-                  <div className="grid divide-y divide-[#CBE0E8] lg:grid-cols-2 lg:divide-x lg:divide-y-0 dark:divide-[#173D4F]">
-                    <div className="p-6 sm:p-9">
-                      <p className="font-mono text-[11px] font-semibold tracking-[0.14em] text-[#2E7412] uppercase dark:text-[#63B631]">
+                  <div className="mt-7 grid gap-6 lg:grid-cols-2">
+                    <div className="rounded-2xl border border-[#C4E1C1] bg-[#EAF6E8]/75 p-6 sm:p-7 dark:border-[#1E4A32] dark:bg-[#0C2419]/80">
+                      <p className="font-mono text-xs font-bold tracking-[0.1em] text-[#2B7A34] uppercase dark:text-[#7CD649]">
                         What You Can Expect
                       </p>
-                      <ul className="mt-5 space-y-3.5 font-prose text-[13.5px] font-normal leading-[1.75] text-[#2C4C5B] sm:text-[14px] dark:text-[#C8DCE3]">
+                      <ul className="mt-5 space-y-3.5 text-sm leading-relaxed text-[#2A3D4F] dark:text-[#D5E6EC]">
                         {EXPECT.can.map((item) => (
                           <li key={item} className="flex items-start gap-3">
-                            <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[#3F8A1E] dark:text-[#63B631]" />
+                            <CheckCircle2
+                              strokeWidth={1.8}
+                              className="mt-0.5 h-4 w-4 shrink-0 text-[#2B7A34] dark:text-[#7CD649]"
+                            />
                             <span>{item}</span>
                           </li>
                         ))}
                       </ul>
                     </div>
 
-                    <div className="arham-glass-sub p-6 sm:p-9">
-                      <p className="font-mono text-[11px] font-semibold tracking-[0.14em] text-rose-600 uppercase dark:text-red-400">
+                    <div className="rounded-2xl border border-[#F3CACA] bg-[#FEF2F2]/80 p-6 sm:p-7 dark:border-[#5C242B] dark:bg-[#261115]/80">
+                      <p className="font-mono text-xs font-bold tracking-[0.1em] text-[#B91C1C] uppercase dark:text-[#FCA5A5]">
                         What We Do Not Offer
                       </p>
-                      <ul className="mt-5 space-y-3.5 font-prose text-[13.5px] font-normal leading-[1.75] text-[#456676] sm:text-[14px] dark:text-[#A8C4CE]">
+                      <ul className="mt-5 space-y-3.5 text-sm leading-relaxed text-[#2A3D4F] dark:text-[#D5E6EC]">
                         {EXPECT.cannot.map((item) => (
                           <li key={item} className="flex items-start gap-3">
-                            <XCircle className="mt-1 h-4 w-4 shrink-0 text-rose-600 dark:text-red-400" />
+                            <XCircle
+                              strokeWidth={1.8}
+                              className="mt-0.5 h-4 w-4 shrink-0 text-[#CF4339] dark:text-[#F87171]"
+                            />
                             <span>{item}</span>
                           </li>
                         ))}
@@ -528,56 +542,64 @@ export default function GovernanceDeskPage({
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              className="grid gap-6 sm:gap-8 lg:grid-cols-12"
+              transition={{ duration: 0.3, ease: STUDIO_EASE }}
+              className="grid gap-6 lg:grid-cols-12"
             >
-              <div className="arham-glass space-y-6 border border-[#C6DCE5] p-5 sm:p-10 lg:col-span-7 dark:border-[#173D4F]">
-                <p className="font-mono text-[11px] font-medium text-[#2E7412] dark:text-[#63B631]">
+              <div className="arham-glass space-y-6 rounded-3xl border border-[#D4E2EE] p-6 sm:p-9 lg:col-span-7 dark:border-[#1B495C]">
+                <span className="inline-flex items-center rounded-full border border-[#BBD4F0] bg-[#EAF1FB] px-3 py-1 font-mono text-[10.5px] font-bold tracking-[0.14em] text-[#0A3A6B] uppercase dark:border-[#1F4B6E] dark:bg-[#0E2840] dark:text-[#8CC4FF]">
                   SEBI Annexure-A · Investor Charter
-                </p>
-                <h2 className="font-heading text-xl font-bold tracking-[-0.025em] text-[#052436] sm:text-3xl dark:text-[#F4F9FA]">
+                </span>
+                <h2 className="font-heading text-2xl font-extrabold tracking-[-0.025em] text-[#0A3A6B] sm:text-3xl dark:text-white">
                   Vision: {INVESTOR_CHARTER.vision}
                 </h2>
                 <p className="editorial-body">{INVESTOR_CHARTER.mission}</p>
 
-                <DrawRule className="bg-[#CBE0E8] dark:bg-[#173D4F]" />
-
-                <div>
-                  <h3 className="font-sans text-sm font-semibold text-[#052436] dark:text-[#F4F9FA]">
+                <div className="border-t border-[#DCE6F0] pt-6 dark:border-[#173D4F]">
+                  <h3 className="font-heading text-base font-bold text-[#0A3A6B] dark:text-white">
                     Business Transacted by the Research Analyst
                   </h3>
-                  <ul className="mt-3.5 space-y-2.5 text-sm text-[#355666] dark:text-[#B4CCD5]">
+                  <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-[#2A3D4F] dark:text-[#C3D8E0]">
                     {INVESTOR_CHARTER.businessTransacted.map((item) => (
                       <li key={item} className="flex items-start gap-2.5">
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#3F8A1E] dark:text-[#63B631]" />
+                        <CheckCircle2
+                          strokeWidth={1.8}
+                          className="mt-0.5 h-4 w-4 shrink-0 text-[#2B7A34] dark:text-[#7CD649]"
+                        />
                         <span>{item}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="grid divide-y divide-[#CBE0E8] border border-[#CBE0E8] sm:grid-cols-2 sm:divide-x sm:divide-y-0 dark:divide-[#173D4F] dark:border-[#173D4F]">
-                  <div className="arham-glass-sub p-5">
-                    <h4 className="font-mono text-[11px] font-medium text-[#2E7412] dark:text-[#63B631]">
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="rounded-2xl border border-[#C4E1C1] bg-[#EAF6E8]/75 p-5 dark:border-[#1E4A32] dark:bg-[#0C2419]/80">
+                    <h4 className="font-mono text-xs font-bold tracking-[0.08em] text-[#2B7A34] uppercase dark:text-[#7CD649]">
                       Investor Do&apos;s
                     </h4>
-                    <ul className="mt-3 space-y-2 text-xs leading-relaxed text-[#355666] dark:text-[#B4CCD5]">
+                    <ul className="mt-3 space-y-2.5 text-[13px] leading-relaxed text-[#2A3D4F] dark:text-[#D5E6EC]">
                       {INVESTOR_CHARTER.dos.map((d) => (
                         <li key={d} className="flex items-start gap-2">
-                          <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#3F8A1E] dark:text-[#63B631]" />
+                          <CheckCircle2
+                            strokeWidth={1.8}
+                            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#2B7A34] dark:text-[#7CD649]"
+                          />
                           <span>{d}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
-                  <div className="arham-glass-sub p-5">
-                    <h4 className="font-mono text-[11px] font-medium text-rose-600 dark:text-red-400">
+
+                  <div className="rounded-2xl border border-[#F3CACA] bg-[#FEF2F2]/80 p-5 dark:border-[#5C242B] dark:bg-[#261115]/80">
+                    <h4 className="font-mono text-xs font-bold tracking-[0.08em] text-[#B91C1C] uppercase dark:text-[#FCA5A5]">
                       Investor Don&apos;ts
                     </h4>
-                    <ul className="mt-3 space-y-2 text-xs leading-relaxed text-[#355666] dark:text-[#B4CCD5]">
+                    <ul className="mt-3 space-y-2.5 text-[13px] leading-relaxed text-[#2A3D4F] dark:text-[#D5E6EC]">
                       {INVESTOR_CHARTER.donts.map((d) => (
                         <li key={d} className="flex items-start gap-2">
-                          <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-rose-600 dark:text-red-400" />
+                          <XCircle
+                            strokeWidth={1.8}
+                            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#CF4339] dark:text-[#F87171]"
+                          />
                           <span>{d}</span>
                         </li>
                       ))}
@@ -586,42 +608,45 @@ export default function GovernanceDeskPage({
                 </div>
               </div>
 
-              <div className="arham-glass border border-[#C6DCE5] p-5 sm:p-9 lg:col-span-5 dark:border-[#173D4F]">
-                <p className="font-mono text-[11px] font-medium text-[#2E7412] dark:text-[#63B631]">
+              <div className="rounded-3xl border border-[#D4E2EE] bg-white/95 p-6 shadow-[0_18px_42px_-24px_rgba(10,58,107,0.16)] sm:p-8 lg:col-span-5 dark:border-[#1B495C] dark:bg-[#071D2B]/95">
+                <span className="inline-flex items-center rounded-full border border-[#E6D08A]/75 bg-[#FFF6DC] px-3 py-1 font-mono text-[10.5px] font-bold tracking-[0.14em] text-[#9A7200] uppercase dark:border-[#F5B800]/30 dark:bg-[#2B2410] dark:text-[#F5B800]">
                   Statutory Identification
-                </p>
-                <h2 className="mt-1.5 font-heading text-xl font-bold tracking-[-0.025em] text-[#052436] sm:text-3xl dark:text-[#F4F9FA]">
+                </span>
+                <h2 className="mt-3.5 font-heading text-2xl font-extrabold tracking-[-0.025em] text-[#0A3A6B] dark:text-white">
                   Copyable Regulatory Ledger
                 </h2>
-                <dl className="mt-6 divide-y divide-[#DCEAF0] border-y border-[#CBE0E8] dark:divide-[#153A4C] dark:border-[#173D4F]">
+                <dl className="mt-6 divide-y divide-[#E2ECF4] dark:divide-[#173D4F]">
                   {REG_LEDGER.map((item) => {
                     const copied = copiedLedgerKey === item.label;
                     return (
                       <div
                         key={item.label}
-                        className="flex items-center justify-between gap-3 py-3.5 text-xs"
+                        className="flex items-center justify-between gap-3 py-3.5"
                       >
                         <div className="min-w-0">
-                          <dt className="font-mono text-[10px] text-[#557585] dark:text-[#7E9FAD]">
+                          <dt className="font-mono text-[11px] font-semibold text-[#62748A] dark:text-[#8EAAB7]">
                             {item.label}
                           </dt>
-                          <dd className="mt-0.5 truncate font-medium text-[#052436] dark:text-[#F4F9FA]">
+                          <dd className="mt-0.5 truncate font-sans text-sm font-bold text-[#0D2236] dark:text-[#F4F9FA]">
                             {item.value}
                           </dd>
                         </div>
                         <button
                           type="button"
                           onClick={() => handleCopyLedger(item.label, item.value)}
-                          className="inline-flex min-h-[34px] shrink-0 items-center gap-1 rounded-sm border border-[#C4DBE4] bg-white/75 px-3 py-1 font-mono text-[10px] font-medium text-[#355666] transition-colors hover:border-[#529E26] hover:text-[#052436] dark:border-[#1E4B5E] dark:bg-[#051824]/75 dark:text-[#B4CCD5] dark:hover:border-[#63B631] dark:hover:text-white"
+                          className="inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-[#C6D8E6] bg-[#F7FAFD] px-3 font-sans text-xs font-semibold text-[#355666] transition-colors hover:border-[#2B7A34] hover:text-[#2B7A34] dark:border-[#1E4F63] dark:bg-[#04141F] dark:text-[#B4CCD5] dark:hover:border-[#F5B800] dark:hover:text-[#F5B800]"
                         >
                           {copied ? (
                             <>
-                              <Check className="h-3 w-3 text-[#3F8A1E] dark:text-[#63B631]" />
+                              <Check
+                                strokeWidth={1.8}
+                                className="h-3.5 w-3.5 text-[#2B7A34] dark:text-[#7CD649]"
+                              />
                               Copied
                             </>
                           ) : (
                             <>
-                              <Copy className="h-3 w-3" />
+                              <Copy strokeWidth={1.8} className="h-3.5 w-3.5" />
                               Copy
                             </>
                           )}
@@ -640,52 +665,63 @@ export default function GovernanceDeskPage({
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              className="space-y-6 sm:space-y-8"
+              transition={{ duration: 0.3, ease: STUDIO_EASE }}
+              className="space-y-8"
             >
-              <div className="arham-glass border border-[#C6DCE5] dark:border-[#173D4F]">
-                <div className="arham-glass-sub border-b border-[#CBE0E8] p-5 sm:p-8 dark:border-[#173D4F]">
-                  <p className="font-mono text-[11px] font-medium text-[#2E7412] dark:text-[#63B631]">
+              {/* Monthly Disclosure Table */}
+              <div className="overflow-hidden rounded-3xl border border-[#D4E2EE] bg-white/95 shadow-[0_18px_42px_-24px_rgba(10,58,107,0.16)] dark:border-[#1B495C] dark:bg-[#071D2B]/95">
+                <div className="border-b border-[#E2ECF4] p-6 sm:p-8 dark:border-[#173D4F]">
+                  <span className="inline-flex items-center rounded-full border border-[#BBD4F0] bg-[#EAF1FB] px-3 py-1 font-mono text-[10.5px] font-bold tracking-[0.14em] text-[#0A3A6B] uppercase dark:border-[#1F4B6E] dark:bg-[#0E2840] dark:text-[#8CC4FF]">
                     SEBI Annexure-B · Monthly Disclosure
-                  </p>
-                  <h2 className="mt-1.5 font-heading text-xl font-bold tracking-[-0.025em] text-[#052436] sm:text-3xl dark:text-[#F4F9FA]">
+                  </span>
+                  <h2 className="mt-3 font-heading text-xl font-extrabold tracking-[-0.025em] text-[#0A3A6B] sm:text-2xl dark:text-white">
                     Monthly Investor Complaint Status [EDIT Month/Year]
                   </h2>
                 </div>
                 <div className="overflow-x-auto">
-                  <table className="w-full min-w-[640px] text-left text-xs sm:text-sm">
+                  <table className="w-full min-w-[640px] text-left text-sm">
                     <thead>
-                      <tr className="arham-glass-sub border-b border-[#CBE0E8] font-mono text-[10px] text-[#557585] dark:border-[#173D4F] dark:text-[#8EAAB7]">
-                        <th className="px-5 py-4 font-medium sm:px-6">Received From</th>
-                        <th className="px-4 py-4 text-right font-medium">Pending Start</th>
-                        <th className="px-4 py-4 text-right font-medium">Received</th>
-                        <th className="px-4 py-4 text-right font-medium">Resolved</th>
-                        <th className="px-4 py-4 text-right font-medium">Pending</th>
-                        <th className="px-4 py-4 text-right font-medium">&gt;3 Months</th>
-                        <th className="px-5 py-4 text-right font-medium sm:px-6">Avg Days</th>
+                      <tr className="border-b border-[#DCE6F0] bg-[#EAF1FB]/75 font-mono text-[11px] font-bold text-[#466275] uppercase dark:border-[#173D4F] dark:bg-[#0A2538] dark:text-[#9BB8C4]">
+                        <th className="px-6 py-4">Received From</th>
+                        <th className="px-4 py-4 text-right">Pending Start</th>
+                        <th className="px-4 py-4 text-right">Received</th>
+                        <th className="px-4 py-4 text-right">Resolved</th>
+                        <th className="px-4 py-4 text-right">Pending</th>
+                        <th className="px-4 py-4 text-right">&gt;3 Months</th>
+                        <th className="px-6 py-4 text-right">Avg Days</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#DCEAF0] font-mono text-[#2C4C5B] tabular-nums dark:divide-[#153A4C] dark:text-[#D8E7EC]">
+                    <tbody className="divide-y divide-[#E2ECF4] font-mono tabular-nums dark:divide-[#163B4D]">
                       {COMPLAINT_MONTHLY.map((row) => (
                         <tr
                           key={row.source}
                           className={
                             row.source === 'Grand Total'
-                              ? 'bg-[#E6F1F6]/70 font-semibold dark:bg-[#0C2F41]/60'
-                              : 'hover:bg-white/45 dark:hover:bg-[#0B2A3C]/45'
+                              ? 'bg-[#EAF1FB]/55 font-bold dark:bg-[#0B273A]/70'
+                              : 'hover:bg-[#F7FAFD] dark:hover:bg-[#092333]/60'
                           }
                         >
-                          <td className="px-5 py-4 font-sans font-medium text-[#052436] sm:px-6 dark:text-[#F4F9FA]">
+                          <td className="px-6 py-4 font-sans font-semibold text-[#0D2236] dark:text-white">
                             {row.source}
                           </td>
-                          <td className="px-4 py-4 text-right">{row.pendingStart}</td>
-                          <td className="px-4 py-4 text-right">{row.received}</td>
-                          <td className="px-4 py-4 text-right font-semibold text-[#2E7412] dark:text-[#63B631]">
+                          <td className="px-4 py-4 text-right text-[#355666] dark:text-[#C3D8E0]">
+                            {row.pendingStart}
+                          </td>
+                          <td className="px-4 py-4 text-right text-[#355666] dark:text-[#C3D8E0]">
+                            {row.received}
+                          </td>
+                          <td className="px-4 py-4 text-right font-bold text-[#2B7A34] dark:text-[#7CD649]">
                             {row.resolved}
                           </td>
-                          <td className="px-4 py-4 text-right">{row.totalPending}</td>
-                          <td className="px-4 py-4 text-right">{row.pendingOver3Months}</td>
-                          <td className="px-5 py-4 text-right sm:px-6">{row.avgResolutionDays}</td>
+                          <td className="px-4 py-4 text-right text-[#355666] dark:text-[#C3D8E0]">
+                            {row.totalPending}
+                          </td>
+                          <td className="px-4 py-4 text-right text-[#355666] dark:text-[#C3D8E0]">
+                            {row.pendingOver3Months}
+                          </td>
+                          <td className="px-6 py-4 text-right text-[#355666] dark:text-[#C3D8E0]">
+                            {row.avgResolutionDays}
+                          </td>
                         </tr>
                       ))}
                     </tbody>
@@ -693,38 +729,45 @@ export default function GovernanceDeskPage({
                 </div>
               </div>
 
-              <div className="arham-glass border border-[#C6DCE5] dark:border-[#173D4F]">
-                <div className="arham-glass-sub border-b border-[#CBE0E8] p-5 sm:p-8 dark:border-[#173D4F]">
-                  <h2 className="font-heading text-xl font-bold tracking-[-0.025em] text-[#052436] sm:text-3xl dark:text-[#F4F9FA]">
+              {/* Annual Disposal Table */}
+              <div className="arham-glass overflow-hidden rounded-3xl border border-[#D4E2EE] dark:border-[#1B495C]">
+                <div className="border-b border-[#E2ECF4] p-6 sm:p-8 dark:border-[#173D4F]">
+                  <h2 className="font-heading text-xl font-extrabold tracking-[-0.025em] text-[#0A3A6B] sm:text-2xl dark:text-white">
                     Annual Disposal of Investor Complaints
                   </h2>
                 </div>
                 <div className="overflow-x-auto">
-                  <table className="w-full min-w-[540px] text-left text-xs sm:text-sm">
+                  <table className="w-full min-w-[540px] text-left text-sm">
                     <thead>
-                      <tr className="arham-glass-sub border-b border-[#CBE0E8] font-mono text-[10px] text-[#557585] dark:border-[#173D4F] dark:text-[#8EAAB7]">
-                        <th className="px-5 py-4 font-medium sm:px-6">Financial Year</th>
-                        <th className="px-4 py-4 text-right font-medium">Carried Forward</th>
-                        <th className="px-4 py-4 text-right font-medium">Received</th>
-                        <th className="px-4 py-4 text-right font-medium">Resolved</th>
-                        <th className="px-5 py-4 text-right font-medium sm:px-6">Pending</th>
+                      <tr className="border-b border-[#DCE6F0] bg-[#EAF1FB]/75 font-mono text-[11px] font-bold text-[#466275] uppercase dark:border-[#173D4F] dark:bg-[#0A2538] dark:text-[#9BB8C4]">
+                        <th className="px-6 py-4">Financial Year</th>
+                        <th className="px-4 py-4 text-right">Carried Forward</th>
+                        <th className="px-4 py-4 text-right">Received</th>
+                        <th className="px-4 py-4 text-right">Resolved</th>
+                        <th className="px-6 py-4 text-right">Pending</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#DCEAF0] font-mono text-[#2C4C5B] tabular-nums dark:divide-[#153A4C] dark:text-[#D8E7EC]">
+                    <tbody className="divide-y divide-[#E2ECF4] font-mono tabular-nums dark:divide-[#163B4D]">
                       {COMPLAINT_ANNUAL.map((row) => (
                         <tr
                           key={row.year}
-                          className="hover:bg-white/45 dark:hover:bg-[#0B2A3C]/45"
+                          className="hover:bg-[#F7FAFD] dark:hover:bg-[#092333]/60"
                         >
-                          <td className="px-5 py-4 font-sans font-medium text-[#052436] sm:px-6 dark:text-[#F4F9FA]">
+                          <td className="px-6 py-4 font-sans font-semibold text-[#0D2236] dark:text-white">
                             {row.year}
                           </td>
-                          <td className="px-4 py-4 text-right">{row.carriedForward}</td>
-                          <td className="px-4 py-4 text-right">{row.received}</td>
-                          <td className="px-4 py-4 text-right font-semibold text-[#2E7412] dark:text-[#63B631]">
+                          <td className="px-4 py-4 text-right text-[#355666] dark:text-[#C3D8E0]">
+                            {row.carriedForward}
+                          </td>
+                          <td className="px-4 py-4 text-right text-[#355666] dark:text-[#C3D8E0]">
+                            {row.received}
+                          </td>
+                          <td className="px-4 py-4 text-right font-bold text-[#2B7A34] dark:text-[#7CD649]">
                             {row.resolved}
                           </td>
-                          <td className="px-5 py-4 text-right sm:px-6">{row.pending}</td>
+                          <td className="px-6 py-4 text-right text-[#355666] dark:text-[#C3D8E0]">
+                            {row.pending}
+                          </td>
                         </tr>
                       ))}
                     </tbody>
@@ -732,40 +775,46 @@ export default function GovernanceDeskPage({
                 </div>
               </div>
 
-              <div className="arham-glass grid divide-y divide-[#CBE0E8] border border-[#C6DCE5] lg:grid-cols-3 lg:divide-x lg:divide-y-0 dark:divide-[#173D4F] dark:border-[#173D4F]">
+              {/* 3-Tier Grievance Escalation Cards */}
+              <div className="grid gap-6 lg:grid-cols-3">
                 {GRIEVANCE_TIERS.map((g) => (
-                  <div key={g.tier} className="flex flex-col justify-between p-6 sm:p-8">
+                  <SpotlightCard
+                    key={g.tier}
+                    className="arham-glass flex flex-col justify-between rounded-3xl border border-[#D4E2EE] p-7 dark:border-[#1B495C]"
+                  >
                     <div>
-                      <span className="font-mono text-[11px] font-medium text-[#2E7412] dark:text-[#63B631]">
+                      <span className="inline-flex items-center rounded-full border border-[#E6D08A]/75 bg-[#FFF6DC] px-3 py-1 font-mono text-[10.5px] font-bold tracking-[0.12em] text-[#9A7200] uppercase dark:border-[#F5B800]/30 dark:bg-[#2B2410] dark:text-[#F5B800]">
                         {g.tier}
                       </span>
-                      <h3 className="mt-3 font-heading text-xl font-bold tracking-[-0.02em] text-[#052436] sm:text-2xl dark:text-[#F4F9FA]">
+                      <h3 className="mt-4 font-heading text-lg font-bold text-[#0A3A6B] dark:text-white">
                         {g.title}
                       </h3>
-                      <p className="editorial-note mt-2.5">{g.text}</p>
+                      <p className="mt-2.5 font-prose text-sm leading-relaxed text-[#466275] dark:text-[#A5C0CC]">
+                        {g.text}
+                      </p>
                     </div>
-                    <div className="mt-6 border-t border-[#D5E6ED] pt-4 dark:border-[#153A4C]">
+                    <div className="mt-6 border-t border-[#E2ECF4] pt-4 dark:border-[#173D4F]">
                       {g.external ? (
                         <a
                           href={g.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex min-h-[36px] items-center gap-1.5 font-mono text-xs font-medium text-[#052436] hover:text-[#2E7412] dark:text-[#F4F9FA] dark:hover:text-[#63B631]"
+                          className="inline-flex items-center gap-1.5 font-sans text-sm font-bold text-[#0A3A6B] transition-colors hover:text-[#2B7A34] dark:text-[#8CC4FF] dark:hover:text-[#F5B800]"
                         >
                           {g.cta}
-                          <ExternalLink className="h-3.5 w-3.5" />
+                          <ExternalLink strokeWidth={1.8} className="h-4 w-4" />
                         </a>
                       ) : (
                         <button
                           type="button"
                           onClick={() => onChangeTab('enquire')}
-                          className="min-h-[36px] font-mono text-xs font-medium text-[#2E7412] hover:underline dark:text-[#63B631]"
+                          className="cursor-pointer font-sans text-sm font-bold text-[#2B7A34] hover:underline dark:text-[#F5B800]"
                         >
                           Open Enquiry Desk →
                         </button>
                       )}
                     </div>
-                  </div>
+                  </SpotlightCard>
                 ))}
               </div>
             </motion.div>
@@ -777,39 +826,43 @@ export default function GovernanceDeskPage({
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              className="arham-glass border border-[#C6DCE5] p-5 sm:p-10 dark:border-[#173D4F]"
+              transition={{ duration: 0.3, ease: STUDIO_EASE }}
+              className="arham-glass rounded-3xl border border-[#D4E2EE] p-6 sm:p-9 dark:border-[#1B495C]"
             >
-              <div className="flex flex-col gap-4 border-b border-[#D5E6ED] pb-6 sm:flex-row sm:items-center sm:justify-between dark:border-[#173D4F]">
-                <div className="arham-glass-sub inline-flex flex-wrap gap-1 border border-[#CBE0E8] p-1 dark:border-[#173D4F]">
-                  {(['All', 'SEBI & Compliance', 'Strategies', 'Process'] as const).map((cat) => (
+              <div className="flex flex-col gap-4 border-b border-[#E2ECF4] pb-6 sm:flex-row sm:items-center sm:justify-between dark:border-[#173D4F]">
+                <div className="inline-flex flex-wrap gap-1.5 rounded-2xl border border-[#D4E2EE] bg-[#F7FAFD] p-1 sm:rounded-full dark:border-[#1B495C] dark:bg-[#04141F]">
+                  {(['All', 'SEBI & Compliance', 'Products', 'Process'] as const).map((cat) => (
                     <button
                       key={cat}
                       type="button"
                       onClick={() => setFaqCat(cat)}
-                      className={`min-h-[36px] px-3 py-1.5 text-xs font-medium transition-colors sm:px-3.5 ${
+                      className={`h-9 cursor-pointer rounded-full px-4 font-sans text-xs font-semibold transition-all ${
                         faqCat === cat
-                          ? 'bg-[#529E26] text-white dark:bg-[#63B631] dark:text-[#04131D]'
-                          : 'text-[#456676] hover:text-[#052436] dark:text-[#9BB8C4] dark:hover:text-white'
+                          ? 'bg-[#2B7A34] text-white dark:bg-[#F5B800] dark:text-[#031018]'
+                          : 'text-[#557585] hover:text-[#0A3A6B] dark:text-[#9BB8C4] dark:hover:text-white'
                       }`}
                     >
                       {cat}
                     </button>
                   ))}
                 </div>
+
                 <div className="relative w-full sm:w-72">
-                  <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#6B8C9A]" />
+                  <Search
+                    strokeWidth={1.8}
+                    className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#62748A] dark:text-[#8EAAB7]"
+                  />
                   <input
                     type="search"
                     value={faqQuery}
                     onChange={(e) => setFaqQuery(e.target.value)}
                     placeholder="Search FAQs..."
-                    className="w-full rounded-sm border border-[#B9D2DC] bg-white/80 py-2.5 pr-4 pl-10 text-xs text-[#052436] placeholder-[#6B8896] focus:border-[#529E26] focus:outline-none dark:border-[#1B475A] dark:bg-[#051824]/80 dark:text-[#F4F9FA] dark:placeholder-[#5F808F] dark:focus:border-[#63B631]"
+                    className={`${INPUT_CLASS} !rounded-full !py-2.5 !pl-10`}
                   />
                 </div>
               </div>
 
-              <div className="divide-y divide-[#DCEAF0] dark:divide-[#153A4C]">
+              <div className="divide-y divide-[#E2ECF4] dark:divide-[#173D4F]">
                 {filteredFaqs.map((faq) => {
                   const isOpen = openFaq === faq.q;
                   return (
@@ -818,24 +871,25 @@ export default function GovernanceDeskPage({
                         type="button"
                         onClick={() => setOpenFaq(isOpen ? null : faq.q)}
                         aria-expanded={isOpen}
-                        className="flex min-h-[44px] w-full items-center justify-between gap-4 text-left"
+                        className="flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-4 text-left"
                       >
                         <div>
-                          <span className="font-mono text-[10px] font-medium text-[#2E7412] dark:text-[#63B631]">
+                          <span className="font-mono text-[11px] font-bold tracking-[0.08em] text-[#2B7A34] uppercase dark:text-[#7CD649]">
                             {faq.category}
                           </span>
-                          <h3 className="mt-1 font-heading text-sm font-bold tracking-[-0.015em] text-[#052436] sm:text-base dark:text-[#F4F9FA]">
+                          <h3 className="mt-1 font-heading text-base font-bold text-[#0D2236] sm:text-lg dark:text-white">
                             {faq.q}
                           </h3>
                         </div>
                         <span
-                          className={`flex h-9 w-9 shrink-0 items-center justify-center border transition-colors ${
+                          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-colors ${
                             isOpen
-                              ? 'border-[#529E26] bg-[#529E26] text-white dark:border-[#63B631] dark:bg-[#63B631] dark:text-[#04131D]'
-                              : 'border-[#C4DBE4] bg-white/75 text-[#456676] dark:border-[#1E4B5E] dark:bg-[#051824]/75 dark:text-[#9BB8C4]'
+                              ? 'border-[#2B7A34] bg-[#2B7A34] text-white dark:border-[#F5B800] dark:bg-[#F5B800] dark:text-[#031018]'
+                              : 'border-[#D4E2EE] bg-[#F7FAFD] text-[#557585] dark:border-[#1B495C] dark:bg-[#04141F] dark:text-[#9BB8C4]'
                           }`}
                         >
                           <ChevronDown
+                            strokeWidth={1.8}
                             className={`h-4 w-4 transition-transform duration-200 ${
                               isOpen ? 'rotate-180' : ''
                             }`}
@@ -849,10 +903,12 @@ export default function GovernanceDeskPage({
                             initial={{ height: 0, opacity: 0 }}
                             animate={{ height: 'auto', opacity: 1 }}
                             exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                            transition={{ duration: 0.24, ease: STUDIO_EASE }}
                             className="overflow-hidden"
                           >
-                            <p className="editorial-body max-w-[68ch] pt-4">{faq.a}</p>
+                            <p className="max-w-[68ch] pt-3.5 font-prose text-sm leading-relaxed text-[#466275] sm:text-[15px] dark:text-[#B4CCD5]">
+                              {faq.a}
+                            </p>
                           </motion.div>
                         )}
                       </AnimatePresence>

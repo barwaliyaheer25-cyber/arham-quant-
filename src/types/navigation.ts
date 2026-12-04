@@ -1,4 +1,4 @@
-export type PageId = 'home' | 'process' | 'analytics' | 'mandates' | 'desk' | 'portfolio';
+export type PageId = 'home' | 'about' | 'process' | 'analytics' | 'mandates' | 'desk' | 'portfolio';
 export type AnalyticsTab = 'scorecard' | 'report' | 'predictor';
 export type MandatesTab = 'services' | 'matcher';
 export type DeskTab = 'enquire' | 'charter' | 'disclosures' | 'faqs';
