@@ -122,7 +122,7 @@ export default function PortfolioReviewTool({ onNavigate }: PortfolioReviewToolP
     } else {
       findings.push({
         type: 'strength',
-        text: 'Cash-flow verification habit aligns directly with Stage 01 financial screening.',
+        text: 'Cash-flow verification habit aligns directly with fundamental financial screening.',
       });
     }
 
@@ -378,13 +378,13 @@ export default function PortfolioReviewTool({ onNavigate }: PortfolioReviewToolP
                   }`}
                 >
                   <span
-                    className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full font-mono text-[10px] font-bold ${
+                    className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
                       active
                         ? 'bg-[#2B7A34] text-white dark:bg-[#7CD649] dark:text-[#031018]'
-                        : 'border border-[#C6D8E6] bg-white text-[#62748A] dark:border-[#1E4F63] dark:bg-[#071D2B] dark:text-[#8EAAB7]'
+                        : 'border border-[#C6D8E6] bg-white dark:border-[#1E4F63] dark:bg-[#071D2B]'
                     }`}
                   >
-                    {active ? <Check strokeWidth={2.2} className="h-3 w-3" /> : item.step}
+                    {active && <Check strokeWidth={2.2} className="h-3 w-3" />}
                   </span>
                   <span className="leading-snug">{item.label}</span>
                 </button>

@@ -16,6 +16,7 @@ import {
   SpotlightCard,
   TextReveal,
 } from './MotionPrimitives';
+import NextPageTransition from './NextPageTransition';
 
 interface MandatesPageProps {
   activeTab: MandatesTab;
@@ -56,7 +57,7 @@ export default function MandatesPage({
   }, [answers, quizComplete]);
 
   return (
-    <div className="min-h-[84vh] bg-transparent pb-20 text-[#052436] sm:pb-24 dark:text-[#F4F9FA]">
+    <div className="min-h-[84vh] bg-transparent text-[#052436] dark:text-[#F4F9FA]">
       {/* Masthead */}
       <section className="bg-arham-hero-glow border-b border-[#CBE0E8]/80 dark:border-[#143748]/80">
         <div className="mx-auto max-w-[1360px] px-4 pt-10 pb-8 sm:px-10 sm:pt-18 sm:pb-10">
@@ -119,7 +120,7 @@ export default function MandatesPage({
       </section>
 
       {/* Active Sub-View */}
-      <div className="mx-auto max-w-[1360px] px-4 pt-8 sm:px-10 sm:pt-12">
+      <div className="mx-auto max-w-[1360px] px-4 pt-8 pb-14 sm:px-10 sm:pt-12 sm:pb-20">
         <AnimatePresence mode="wait">
           {activeTab === 'services' && (
             <motion.div
@@ -145,10 +146,7 @@ export default function MandatesPage({
                       className={`arham-glass flex h-full flex-col justify-between rounded-3xl border border-[#D4E2EE] border-t-4 p-6 transition-transform duration-300 hover:-translate-y-1 sm:p-8 dark:border-[#1B495C] ${accentTop}`}
                     >
                       <div>
-                        <div className="flex items-baseline justify-between gap-2 border-b border-[#E2ECF4] pb-4 font-mono text-xs dark:border-[#153A4C]">
-                          <span className="font-bold text-[#2B7A34] dark:text-[#7CD649]">
-                            {svc.number}
-                          </span>
+                        <div className="flex items-center justify-end gap-2 border-b border-[#E2ECF4] pb-4 font-mono text-xs dark:border-[#153A4C]">
                           <span className="rounded-full bg-[#EAF1FB] px-3 py-0.5 text-[11px] font-semibold text-[#0A3A6B] dark:bg-[#0D2C3E] dark:text-[#8CC4FF]">
                             Risk: {svc.riskLevel}
                           </span>
@@ -257,15 +255,12 @@ export default function MandatesPage({
                   </div>
 
                   <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                    {activeProduct.process.map((step, sIdx) => (
+                    {activeProduct.process.map((step) => (
                       <div
                         key={step.t}
                         className="arham-glass-sub rounded-2xl border border-[#DCEAF0]/80 p-5 sm:p-6 dark:border-[#153A4C]/80"
                       >
-                        <span className="font-mono text-xs font-bold text-[#A87600] dark:text-[#F5B800]">
-                          0{sIdx + 1}
-                        </span>
-                        <h4 className="mt-3 font-heading text-base font-bold text-[#052436] dark:text-[#F4F9FA]">
+                        <h4 className="font-heading text-base font-bold text-[#052436] dark:text-[#F4F9FA]">
                           {step.t}
                         </h4>
                         <p className="editorial-note mt-2">{step.d}</p>
@@ -275,7 +270,7 @@ export default function MandatesPage({
                 </div>
               </ScrollReveal>
 
-              {/* 5 Client Deliverables */}
+              {/* Client Deliverables */}
               <ScrollReveal y={24}>
                 <div className="space-y-6">
                   <div className="flex flex-wrap items-end justify-between gap-4">
@@ -298,10 +293,7 @@ export default function MandatesPage({
                       <ScrollReveal key={item.number} delay={idx * 0.05} y={16}>
                         <SpotlightCard className="arham-glass flex h-full flex-col justify-between rounded-2xl border border-[#C6DCE5]/85 p-6 transition-transform duration-300 hover:-translate-y-1 dark:border-[#173D4F]/85">
                           <div>
-                            <span className="font-mono text-xs font-semibold text-[#2E7412] dark:text-[#63B631]">
-                              {item.number}
-                            </span>
-                            <h4 className="mt-3.5 font-heading text-base font-bold tracking-[-0.02em] text-[#052436] dark:text-[#F4F9FA]">
+                            <h4 className="font-heading text-base font-bold tracking-[-0.02em] text-[#052436] dark:text-[#F4F9FA]">
                               {item.title}
                             </h4>
                             <p className="editorial-note mt-2.5">{item.text}</p>
@@ -415,15 +407,12 @@ export default function MandatesPage({
               </div>
 
               <div className="mt-7 grid gap-5 lg:grid-cols-3">
-                {QUIZ_QUESTIONS.map((q, qIdx) => (
+                {QUIZ_QUESTIONS.map((q) => (
                   <div
                     key={q.id}
                     className="arham-glass-sub rounded-2xl border border-[#CBE0E8]/80 p-5 sm:p-6 dark:border-[#173D4F]/80"
                   >
-                    <p className="font-mono text-[11px] font-medium text-[#2E7412] dark:text-[#63B631]">
-                      Question 0{qIdx + 1}
-                    </p>
-                    <h3 className="mt-2 font-heading text-base font-bold leading-snug tracking-[-0.02em] text-[#052436] sm:text-lg dark:text-[#F4F9FA]">
+                    <h3 className="font-heading text-base font-bold leading-snug tracking-[-0.02em] text-[#052436] sm:text-lg dark:text-[#F4F9FA]">
                       {q.question}
                     </h3>
                     <div className="mt-5 space-y-2.5">
@@ -500,6 +489,85 @@ export default function MandatesPage({
           )}
         </AnimatePresence>
       </div>
+
+      {/* Sub-Category & Next-Page Continuation Portal */}
+      {activeTab === 'services' ? (
+        <NextPageTransition
+          key="mandates-services-to-matcher"
+          nextSectionLabel="Up Next · Research Products"
+          nextPageTitle="Product Matcher Quiz"
+          nextPageSubtitle="Answer three quick questions on portfolio role, volatility comfort, and capital deployment cadence to identify which research product fits your preferences."
+          primaryCtaLabel="Open Product Matcher Quiz"
+          onNext={() => {
+            onChangeTab('matcher');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+          previewItems={[
+            {
+              title: 'Portfolio Role Alignment',
+              subtitle: 'Choose between monthly stock-SIP, focused growth, or ETF sector rotation.',
+              dotClass: 'bg-[#2B7A34] dark:bg-[#7CD649]',
+              onClick: () => {
+                onChangeTab('matcher');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              },
+            },
+            {
+              title: 'Volatility & Drawdown Comfort',
+              subtitle: 'Calibrate between diversified sector ETFs and concentrated equity conviction.',
+              dotClass: 'bg-[#0A3A6B] dark:bg-[#8CC4FF]',
+              onClick: () => {
+                onChangeTab('matcher');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              },
+            },
+            {
+              title: 'Capital Deployment Cadence',
+              subtitle: 'Match fixed monthly accumulation, gradual tranches, or periodic rotation.',
+              dotClass: 'bg-[#D39B12] dark:bg-[#F5B800]',
+              onClick: () => {
+                onChangeTab('matcher');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              },
+            },
+          ]}
+        />
+      ) : (
+        <NextPageTransition
+          key="mandates-matcher-to-desk"
+          nextSectionLabel="Up Next · Governance & Desk"
+          nextPageTitle="Onboarding & Enquiry"
+          nextPageSubtitle="Review our SEBI client onboarding process, transparent research boundaries, and submit a private research enquiry directly to our desk."
+          primaryCtaLabel="Continue to Onboarding & Enquiry"
+          onNext={() => onNavigate('desk', { deskTab: 'enquire' })}
+          previewItems={[
+            {
+              title: 'Onboarding & Enquiry',
+              subtitle: 'SEBI client onboarding steps and private research enquiry desk.',
+              dotClass: 'bg-[#2B7A34] dark:bg-[#7CD649]',
+              onClick: () => onNavigate('desk', { deskTab: 'enquire' }),
+            },
+            {
+              title: 'SEBI Charter & MITC',
+              subtitle: 'Investor charter, regulatory ledger, and Most Important Terms & Conditions.',
+              dotClass: 'bg-[#0A3A6B] dark:bg-[#8CC4FF]',
+              onClick: () => onNavigate('desk', { deskTab: 'charter' }),
+            },
+            {
+              title: 'Disclosures & Grievances',
+              subtitle: 'AI & conflict disclosures, complaint tables, SCORES 2.0, and SmartODR.',
+              dotClass: 'bg-[#D39B12] dark:bg-[#F5B800]',
+              onClick: () => onNavigate('desk', { deskTab: 'disclosures' }),
+            },
+            {
+              title: 'Research FAQs',
+              subtitle: 'Searchable answers on SEBI compliance, products, and FORT methodology.',
+              dotClass: 'bg-[#0F766E] dark:bg-[#5EEAD4]',
+              onClick: () => onNavigate('desk', { deskTab: 'faqs' }),
+            },
+          ]}
+        />
+      )}
     </div>
   );
 }

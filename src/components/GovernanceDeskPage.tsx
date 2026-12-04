@@ -30,7 +30,7 @@ import {
   INVESTOR_CHARTER,
   ONBOARDING,
 } from '../data/researchData';
-import { DeskTab } from '../types/navigation';
+import { DeskTab, NavigateFn } from '../types/navigation';
 import {
   HeroEntrance,
   NovaButton,
@@ -39,10 +39,12 @@ import {
   STUDIO_EASE,
   TextReveal,
 } from './MotionPrimitives';
+import NextPageTransition from './NextPageTransition';
 
 interface GovernanceDeskPageProps {
   activeTab: DeskTab;
   onChangeTab: (tab: DeskTab) => void;
+  onNavigate: NavigateFn;
   preselectedMandate?: string;
   prefilledNotes?: string;
 }
@@ -108,6 +110,7 @@ const INPUT_CLASS =
 export default function GovernanceDeskPage({
   activeTab,
   onChangeTab,
+  onNavigate,
   preselectedMandate,
   prefilledNotes,
 }: GovernanceDeskPageProps) {
@@ -180,8 +183,13 @@ export default function GovernanceDeskPage({
     });
   }, [faqCat, faqQuery]);
 
+  const goToDeskTab = (tab: DeskTab) => {
+    onChangeTab(tab);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
-    <div className="min-h-[82vh] overflow-x-clip bg-transparent pb-20 text-[#0D2236] sm:pb-24 dark:text-[#F4F9FA]">
+    <div className="min-h-[82vh] overflow-x-clip bg-transparent text-[#0D2236] dark:text-[#F4F9FA]">
       {/* ── HERO MASTHEAD ── */}
       <section className="bg-arham-hero-glow border-b border-[#DCE6F0]/80 pt-10 pb-10 sm:pt-18 sm:pb-12 dark:border-[#143748]/80">
         <div className="mx-auto max-w-[1360px] px-4 sm:px-10">
@@ -246,7 +254,7 @@ export default function GovernanceDeskPage({
       </section>
 
       {/* ── ACTIVE SUB-VIEW ── */}
-      <div className="mx-auto max-w-[1360px] px-4 pt-10 sm:px-10 sm:pt-12">
+      <div className="mx-auto max-w-[1360px] px-4 pt-10 pb-14 sm:px-10 sm:pt-12 sm:pb-20">
         <AnimatePresence mode="wait">
           {activeTab === 'enquire' && (
             <motion.div
@@ -257,21 +265,18 @@ export default function GovernanceDeskPage({
               transition={{ duration: 0.3, ease: STUDIO_EASE }}
               className="space-y-12"
             >
-              {/* 5-Step SEBI Client Onboarding */}
+              {/* SEBI Client Onboarding */}
               <div>
                 <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
                   <span className="inline-flex items-center rounded-full border border-[#CBE3C8] bg-[#EAF6E8] px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.14em] text-[#2B7A34] uppercase dark:border-[#214D34] dark:bg-[#102B1D] dark:text-[#7CD649]">
-                    5-Step SEBI Client Onboarding
+                    SEBI Client Onboarding
                   </span>
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
                   {ONBOARDING.map((item, idx) => (
                     <ScrollReveal key={item.step} delay={idx * 0.05}>
                       <SpotlightCard className="arham-glass flex h-full flex-col rounded-2xl border border-[#D4E2EE] p-5 sm:p-6 dark:border-[#1B495C]">
-                        <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF6E8] font-mono text-xs font-bold text-[#2B7A34] tabular-nums dark:bg-[#102B1D] dark:text-[#7CD649]">
-                          {item.step}
-                        </span>
-                        <h2 className="mt-4 font-heading text-base font-bold text-[#0A3A6B] dark:text-[#F4F9FA]">
+                        <h2 className="font-heading text-base font-bold text-[#0A3A6B] dark:text-[#F4F9FA]">
                           {item.title}
                         </h2>
                         <p className="mt-2 font-prose text-[13.5px] leading-relaxed text-[#466275] dark:text-[#A5C0CC]">
@@ -758,15 +763,10 @@ export default function GovernanceDeskPage({
                           className="flex w-full cursor-pointer items-start justify-between gap-4 p-5 text-left"
                         >
                           <div className="min-w-0">
-                            <span
-                              className={`inline-flex items-center rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-bold tracking-[0.12em] uppercase tabular-nums ${clause.badgeClass}`}
-                            >
-                              Clause {clause.code}
-                            </span>
-                            <h3 className="mt-2.5 font-heading text-base font-extrabold text-[#0A3A6B] sm:text-[1.05rem] dark:text-white">
+                            <h3 className="font-heading text-base font-extrabold text-[#0A3A6B] sm:text-[1.05rem] dark:text-white">
                               {clause.title}
                             </h3>
-                            <p className="mt-1 font-prose text-xs leading-relaxed text-[#557585] dark:text-[#9BB8C4]">
+                            <p className="mt-1.5 font-prose text-xs leading-relaxed text-[#557585] dark:text-[#9BB8C4]">
                               {clause.summary}
                             </p>
                           </div>
@@ -1014,7 +1014,7 @@ export default function GovernanceDeskPage({
                   <SpotlightCard className="arham-glass flex flex-col justify-between rounded-3xl border border-[#D4E2EE] p-7 dark:border-[#1B495C]">
                     <div>
                       <span className="inline-flex items-center rounded-full border border-[#CBE3C8] bg-[#EAF6E8] px-3 py-1 font-mono text-[10.5px] font-bold tracking-[0.12em] text-[#2B7A34] uppercase dark:border-[#214D34] dark:bg-[#102B1D] dark:text-[#7CD649]">
-                        Level 1 · Internal Redressal
+                        Internal Redressal
                       </span>
                       <h3 className="mt-4 font-heading text-lg font-extrabold text-[#0A3A6B] dark:text-white">
                         Internal Grievance / Compliance Officer
@@ -1072,13 +1072,13 @@ export default function GovernanceDeskPage({
                   <SpotlightCard className="arham-glass flex flex-col justify-between rounded-3xl border border-[#D4E2EE] p-7 dark:border-[#1B495C]">
                     <div>
                       <span className="inline-flex items-center rounded-full border border-[#BBD4F0] bg-[#EAF1FB] px-3 py-1 font-mono text-[10.5px] font-bold tracking-[0.12em] text-[#0A3A6B] uppercase dark:border-[#1F4B6E] dark:bg-[#0E2840] dark:text-[#8CC4FF]">
-                        Level 2 · SEBI SCORES 2.0
+                        SEBI SCORES 2.0
                       </span>
                       <h3 className="mt-4 font-heading text-lg font-extrabold text-[#0A3A6B] dark:text-white">
                         SEBI SCORES 2.0 Portal
                       </h3>
                       <p className="mt-2.5 font-prose text-[13.5px] leading-relaxed text-[#466275] dark:text-[#A5C0CC]">
-                        If your concern remains unresolved after Level 1 review, you may lodge a
+                        If your concern remains unresolved after internal review, you may lodge a
                         formal complaint on SEBI&apos;s centralized web-based grievance redressal
                         system (SCORES 2.0).
                       </p>
@@ -1110,7 +1110,7 @@ export default function GovernanceDeskPage({
                   <SpotlightCard className="arham-glass flex flex-col justify-between rounded-3xl border border-[#D4E2EE] p-7 dark:border-[#1B495C]">
                     <div>
                       <span className="inline-flex items-center rounded-full border border-[#E6D08A]/75 bg-[#FFF6DC] px-3 py-1 font-mono text-[10.5px] font-bold tracking-[0.12em] text-[#9A7200] uppercase dark:border-[#F5B800]/30 dark:bg-[#2B2410] dark:text-[#F5B800]">
-                        Level 3 · SmartODR
+                        SmartODR
                       </span>
                       <h3 className="mt-4 font-heading text-lg font-extrabold text-[#0A3A6B] dark:text-white">
                         Online Dispute Resolution (SmartODR)
@@ -1265,6 +1265,137 @@ export default function GovernanceDeskPage({
           )}
         </AnimatePresence>
       </div>
+
+      {/* Sub-Category Continuation Portal Across All Governance Tabs */}
+      {activeTab === 'enquire' && (
+        <NextPageTransition
+          key="desk-enquire-to-charter"
+          nextSectionLabel="Up Next · Governance"
+          nextPageTitle="SEBI Charter & Ledger"
+          nextPageSubtitle="Inspect the SEBI Annexure-A Investor Charter, copy verified registration identifiers, and review the Most Important Terms & Conditions (MITC)."
+          primaryCtaLabel="Open SEBI Charter & Ledger"
+          onNext={() => goToDeskTab('charter')}
+          previewItems={[
+            {
+              title: 'SEBI Investor Charter',
+              subtitle: 'Vision, mission, research scope, and Investor Do’s & Don’ts.',
+              dotClass: 'bg-[#0A3A6B] dark:bg-[#8CC4FF]',
+              onClick: () => goToDeskTab('charter'),
+            },
+            {
+              title: 'Copyable Regulatory Ledger',
+              subtitle: 'SEBI registration, BSE enlistment, office address, and compliance desk.',
+              dotClass: 'bg-[#D39B12] dark:bg-[#F5B800]',
+              onClick: () => goToDeskTab('charter'),
+            },
+            {
+              title: 'Most Important Terms & Conditions (MITC)',
+              subtitle: 'Scope of service, fee rules, market risk clause, and mandatory KYC.',
+              dotClass: 'bg-[#2B7A34] dark:bg-[#7CD649]',
+              onClick: () => goToDeskTab('charter'),
+            },
+          ]}
+        />
+      )}
+
+      {activeTab === 'charter' && (
+        <NextPageTransition
+          key="desk-charter-to-disclosures"
+          nextSectionLabel="Up Next · Governance"
+          nextPageTitle="Disclosures & Grievances"
+          nextPageSubtitle="Review AI & quantitative tool disclosures, conflict-of-interest standards, Annexure-B complaint status tables, and SCORES 2.0 / SmartODR escalation channels."
+          primaryCtaLabel="Open Disclosures & Grievances"
+          onNext={() => goToDeskTab('disclosures')}
+          previewItems={[
+            {
+              title: 'AI & Quantitative Tool Usage',
+              subtitle: 'Proprietary screening disclosure, human oversight, and confidentiality.',
+              dotClass: 'bg-[#0A3A6B] dark:bg-[#8CC4FF]',
+              onClick: () => goToDeskTab('disclosures'),
+            },
+            {
+              title: 'Conflict of Interest & Complaint Tables',
+              subtitle: 'Editorial independence plus monthly and annual Annexure-B ledgers.',
+              dotClass: 'bg-[#D39B12] dark:bg-[#F5B800]',
+              onClick: () => goToDeskTab('disclosures'),
+            },
+            {
+              title: 'Escalation Matrix (SCORES 2.0 & SmartODR)',
+              subtitle: 'Internal redressal timeline, SEBI helpline, and online dispute resolution.',
+              dotClass: 'bg-[#2B7A34] dark:bg-[#7CD649]',
+              onClick: () => goToDeskTab('disclosures'),
+            },
+          ]}
+        />
+      )}
+
+      {activeTab === 'disclosures' && (
+        <NextPageTransition
+          key="desk-disclosures-to-faqs"
+          nextSectionLabel="Up Next · Governance"
+          nextPageTitle="Research FAQs"
+          nextPageSubtitle="Find concise, searchable answers covering SEBI registration, SANKALP, EDGE & SHIFT comparisons, the FORT framework, and grievance redressal."
+          primaryCtaLabel="Explore Research FAQs"
+          onNext={() => goToDeskTab('faqs')}
+          previewItems={[
+            {
+              title: 'SEBI & Compliance Answers',
+              subtitle: 'Registration scope, zero fund custody, and risk disclosures.',
+              dotClass: 'bg-[#2B7A34] dark:bg-[#7CD649]',
+              onClick: () => goToDeskTab('faqs'),
+            },
+            {
+              title: 'Products & Strategy Comparisons',
+              subtitle: 'How SANKALP, EDGE, and SHIFT differ across portfolio roles.',
+              dotClass: 'bg-[#0A3A6B] dark:bg-[#8CC4FF]',
+              onClick: () => goToDeskTab('faqs'),
+            },
+            {
+              title: 'FORT Methodology & Delivery',
+              subtitle: 'How our research framework operates and how reports are delivered.',
+              dotClass: 'bg-[#D39B12] dark:bg-[#F5B800]',
+              onClick: () => goToDeskTab('faqs'),
+            },
+          ]}
+        />
+      )}
+
+      {activeTab === 'faqs' && (
+        <NextPageTransition
+          key="desk-faqs-to-products"
+          nextSectionLabel="Continue Exploring"
+          nextPageTitle="Research Products & Home"
+          nextPageSubtitle="Ready to explore our research strategies or start a conversation with the ARHAM QUANT research desk? Jump directly to any section."
+          primaryCtaLabel="Explore Strategies"
+          onNext={() => onNavigate('mandates', { mandatesTab: 'services' })}
+          previewItems={[
+            {
+              title: 'SANKALP, EDGE & SHIFT',
+              subtitle: 'Compare all three research products and client deliverables.',
+              dotClass: 'bg-[#2B7A34] dark:bg-[#7CD649]',
+              onClick: () => onNavigate('mandates', { mandatesTab: 'services' }),
+            },
+            {
+              title: 'Product Matcher Quiz',
+              subtitle: 'Identify which research product aligns with your investing preferences.',
+              dotClass: 'bg-[#0A3A6B] dark:bg-[#8CC4FF]',
+              onClick: () => onNavigate('mandates', { mandatesTab: 'matcher' }),
+            },
+            {
+              title: 'Private Research Enquiry',
+              subtitle: 'Request fee schedules, product documentation, or an analyst call.',
+              dotClass: 'bg-[#D39B12] dark:bg-[#F5B800]',
+              onClick: () => goToDeskTab('enquire'),
+            },
+            {
+              title: 'Back to Home',
+              subtitle: 'Return to our Research Approach, Research Journey, and FORT framework.',
+              dotClass: 'bg-[#0F766E] dark:bg-[#5EEAD4]',
+              onClick: () => onNavigate('home'),
+            },
+          ]}
+        />
+      )}
     </div>
   );
 }

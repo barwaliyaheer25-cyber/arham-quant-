@@ -107,6 +107,7 @@ export default function App() {
               <GovernanceDeskPage
                 activeTab={deskTab}
                 onChangeTab={setDeskTab}
+                onNavigate={navigate}
                 preselectedMandate={preselectedMandate}
                 prefilledNotes={prefilledNotes}
               />

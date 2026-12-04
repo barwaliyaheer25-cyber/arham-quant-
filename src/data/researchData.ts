@@ -1490,7 +1490,7 @@ export const SERVICES: ResearchService[] = [
     subtitle: 'Structured 36-month monthly stock accumulation with valuation discipline and capital recycling',
     intendedRole:
       'Designed as a steady, recurring direct-equity core for investors who prefer systematic monthly investing over lump-sum timing.',
-    riskLevel: 'Moderate',
+    riskLevel: 'Moderate – High',
     horizon: '36-month commitment',
     deployment: 'Monthly stock-SIP accumulation',
     text: 'SANKALP applies fundamental business research to a concentrated portfolio of conviction stocks accumulated on a monthly schedule over a 36-month horizon. Cost averaging and valuation discipline guide entries, while partial exits at predefined targets recycle capital even as profits remain invested for long-term compounding.',
@@ -1624,7 +1624,7 @@ export const COMPARISON_ROWS = [
   },
   {
     metric: 'Risk Profile',
-    sankalp: 'Moderate (long-term direct equity)',
+    sankalp: 'Moderate to High (long-term direct equity)',
     edge: 'High (focused growth & higher volatility)',
     shift: 'Low to Moderate (diversified sector ETFs)',
   },
@@ -1932,11 +1932,6 @@ export const FAQS: FaqItem[] = [
     category: 'Process',
     q: 'What is the FORT framework?',
     a: 'FORT is our structured research checklist covering Fundamentals, Outlook, Risk, and Trigger. It combines quantitative metrics with qualitative analyst validation to bring consistency to how opportunities are evaluated—without acting as a mechanical shortcut or guarantee.',
-  },
-  {
-    category: 'Process',
-    q: 'How is the NSE Stock Score tool intended to be used?',
-    a: 'The NSE Stock Score rates companies from 0 to 100 across five measurable factors using reported financials and price data, and displays the result in our FORT layout. It is a starting research screen for educational evaluation, not a buy or sell recommendation.',
   },
   {
     category: 'Process',

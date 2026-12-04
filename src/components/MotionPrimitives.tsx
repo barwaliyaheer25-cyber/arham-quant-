@@ -18,6 +18,9 @@ export function TextReveal({
   immediate?: boolean;
   className?: string;
 }) {
+  const wrapperRef = useRef<HTMLDivElement | null>(null);
+  const inView = useInView(wrapperRef, { once: true, amount: 'some' });
+
   if (immediate) {
     return (
       <div className={`overflow-hidden ${className}`}>
@@ -33,11 +36,10 @@ export function TextReveal({
   }
 
   return (
-    <div className={`overflow-hidden ${className}`}>
+    <div ref={wrapperRef} className={`overflow-hidden ${className}`}>
       <motion.div
-        initial={{ y: '108%', opacity: 0 }}
-        whileInView={{ y: '0%', opacity: 1 }}
-        viewport={{ once: true, amount: 'some' }}
+        initial={{ y: '100%', opacity: 0 }}
+        animate={inView ? { y: '0%', opacity: 1 } : { y: '100%', opacity: 0 }}
         transition={{ duration: 0.82, delay, ease: STUDIO_EASE }}
       >
         {children}

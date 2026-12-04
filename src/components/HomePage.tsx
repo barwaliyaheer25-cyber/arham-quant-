@@ -10,6 +10,7 @@ import {
   SpotlightCard,
   TextReveal,
 } from './MotionPrimitives';
+import NextPageTransition from './NextPageTransition';
 
 interface HomePageProps {
   onNavigate: NavigateFn;
@@ -326,7 +327,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
             <TextReveal immediate delay={0.1}>
               <h1 className="max-w-[16ch] font-heading text-[clamp(2.25rem,6vw,5rem)] font-extrabold leading-[1.04] tracking-[-0.04em] text-[#0A3A6B] dark:text-[#F4F9FA]">
                 Beyond the numbers.{' '}
-                <span className="inline-block bg-gradient-to-r from-[#2B7A34] via-[#3E9B45] to-[#79B51F] bg-clip-text text-transparent dark:from-[#F5B800] dark:via-[#FACC15] dark:to-[#A9CF38]">
+                <span className="inline-block text-[#2B7A34] dark:text-[#F5B800]">
                   Into the business.
                 </span>
               </h1>
@@ -441,25 +442,20 @@ export default function HomePage({ onNavigate }: HomePageProps) {
         className="border-b border-[#DCE6F0]/80 bg-white/90 py-14 sm:py-20 dark:border-[#143748]/80 dark:bg-[#04131E]"
       >
         <div className="mx-auto max-w-[1360px] px-4 sm:px-10">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div className="max-w-[46rem]">
-              <ScrollReveal y={14}>
-                <span className="inline-flex items-center rounded-full border border-[#BBD4F0] bg-[#EAF1FB] px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.14em] text-[#0A3A6B] uppercase dark:border-[#1F4B6E] dark:bg-[#0E2840] dark:text-[#8CC4FF]">
-                  Research Journey
-                </span>
-              </ScrollReveal>
-              <TextReveal delay={0.08} className="mt-4">
-                <h2 className="font-heading text-[clamp(1.75rem,3.2vw,2.65rem)] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#0A3A6B] dark:text-[#F4F9FA]">
-                  Five ordered stages from screening to ongoing review.
-                </h2>
-              </TextReveal>
-            </div>
-            <p className="font-mono text-[11px] font-semibold tracking-[0.12em] text-[#62748A] uppercase dark:text-[#8EAAB7]">
-              Stages 01 — 05
-            </p>
+          <div className="max-w-[46rem]">
+            <ScrollReveal y={14}>
+              <span className="inline-flex items-center rounded-full border border-[#BBD4F0] bg-[#EAF1FB] px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.14em] text-[#0A3A6B] uppercase dark:border-[#1F4B6E] dark:bg-[#0E2840] dark:text-[#8CC4FF]">
+                Research Journey
+              </span>
+            </ScrollReveal>
+            <TextReveal delay={0.08} className="mt-4">
+              <h2 className="font-heading text-[clamp(1.75rem,3.2vw,2.65rem)] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#0A3A6B] dark:text-[#F4F9FA]">
+                Five ordered stages from screening to ongoing review.
+              </h2>
+            </TextReveal>
           </div>
 
-          <ol
+          <ul
             className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5"
             aria-label="Research journey stages"
           >
@@ -469,12 +465,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
                   className={`flex h-full flex-col justify-between rounded-2xl border border-[#D4E2EE] border-t-[3px] bg-white p-5 shadow-[0_12px_28px_-20px_rgba(10,58,107,0.14)] transition-transform duration-300 hover:-translate-y-1 sm:p-6 dark:border-[#1A4356] dark:bg-[#071D2B] ${stage.topBorderClass}`}
                 >
                   <div>
-                    <span
-                      className={`inline-flex rounded-full px-2.5 py-0.5 font-mono text-[11px] font-bold tracking-[0.08em] tabular-nums ${stage.chipClass}`}
-                    >
-                      {stage.step}
-                    </span>
-                    <h3 className="mt-3.5 font-heading text-base font-extrabold leading-snug tracking-[-0.015em] text-[#0A3A6B] dark:text-[#F4F9FA]">
+                    <h3 className="font-heading text-base font-extrabold leading-snug tracking-[-0.015em] text-[#0A3A6B] dark:text-[#F4F9FA]">
                       {stage.title}
                     </h3>
                     <p className="mt-2.5 font-prose text-[13.5px] leading-relaxed text-[#355666] dark:text-[#B4CCD5]">
@@ -484,7 +475,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
                 </li>
               </ScrollReveal>
             ))}
-          </ol>
+          </ul>
 
           <ScrollReveal delay={0.14} y={12}>
             <div className="mt-6 rounded-2xl border border-[#E7D49A] bg-[#FFF6DC] px-6 py-4 dark:border-[#F5B800]/35 dark:bg-[#241E0E]/85">
@@ -692,12 +683,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
                 <SpotlightCard
                   className={`flex h-full flex-col rounded-2xl border p-6 shadow-[0_12px_30px_-20px_rgba(10,58,107,0.12)] transition-transform duration-300 hover:-translate-y-0.5 sm:p-7 ${point.cardTint}`}
                 >
-                  <span
-                    className={`inline-flex h-9 w-9 items-center justify-center rounded-lg font-mono text-xs font-bold ${point.numTint}`}
-                  >
-                    {point.step}
-                  </span>
-                  <h3 className="mt-4 font-heading text-lg font-extrabold tracking-[-0.02em] text-[#0A3A6B] dark:text-[#F4F9FA]">
+                  <h3 className="font-heading text-lg font-extrabold tracking-[-0.02em] text-[#0A3A6B] dark:text-[#F4F9FA]">
                     {point.title}
                   </h3>
                   <p className="editorial-note mt-2.5">{point.body}</p>
@@ -708,52 +694,46 @@ export default function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* ── SECTION 7: CLOSING BAND (Original ARHAM Petrol Atmospheric Band) ── */}
-      <section className="bg-arham-petrol text-[#0D2236] dark:text-white">
-        <div className="mx-auto max-w-[1360px] px-4 py-14 sm:px-10 sm:py-20">
-          <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end lg:gap-10">
-            <div className="max-w-[44rem]">
-              <ScrollReveal y={14}>
-                <p className="font-mono text-xs font-semibold tracking-[0.12em] text-[#0A3A6B] uppercase dark:text-[#F5B800]">
-                  {FIRM.brand}
-                </p>
-              </ScrollReveal>
-              <TextReveal delay={0.1} className="mt-3">
-                <h2 className="font-heading text-[clamp(2rem,4.4vw,3.75rem)] font-extrabold leading-[1.06] tracking-[-0.035em] text-[#0A3A6B] dark:text-white">
-                  Research. Clarity. Conviction.
-                </h2>
-              </TextReveal>
-              <ScrollReveal delay={0.14} y={12}>
-                <p className="editorial-note mt-4 max-w-[60ch]">
-                  Our objective is to make research structured, consistent, and evidence-led. FORT
-                  helps structure questions, challenge assumptions, and reduce avoidable research
-                  errors. It does not eliminate risk or assure investment outcomes.
-                </p>
-              </ScrollReveal>
-            </div>
-
-            <ScrollReveal delay={0.16} y={14} className="w-full sm:w-auto">
-              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-3.5">
-                <NovaButton
-                  label="Explore Strategies"
-                  variant="gold"
-                  size="lg"
-                  icon={<ArrowRight className="h-4 w-4" />}
-                  onClick={() => onNavigate('mandates', { mandatesTab: 'services' })}
-                  className="w-full sm:w-auto"
-                />
-                <NovaButton
-                  label="Make an Enquiry"
-                  variant="ghost-dark"
-                  size="lg"
-                  onClick={() => onNavigate('desk', { deskTab: 'enquire' })}
-                  className="w-full sm:w-auto"
-                />
-              </div>
-            </ScrollReveal>
-          </div>
-        </div>
-      </section>
+      {/* ── SECTION 7: CLOSING & SMOOTH NEXT-PAGE PORTAL (Home → Products & Matrix) ── */}
+      <NextPageTransition
+        key="home-to-products"
+        currentEyebrow={FIRM.brand}
+        currentHeadline="Research. Clarity. Conviction."
+        currentSummary="Our objective is to make research structured, consistent, and evidence-led. FORT helps structure questions, challenge assumptions, and reduce avoidable research errors. It does not eliminate risk or assure investment outcomes."
+        secondaryCtaLabel="Make an Enquiry"
+        onSecondary={() => onNavigate('desk', { deskTab: 'enquire' })}
+        nextSectionLabel="Up Next · Research Products"
+        nextPageTitle="SANKALP, EDGE & SHIFT"
+        nextPageSubtitle="Explore our three structured research products side by side, review client deliverables, and take the interactive Product Matcher Quiz."
+        primaryCtaLabel="Explore Strategies"
+        onNext={() => onNavigate('mandates', { mandatesTab: 'services' })}
+        previewItems={[
+          {
+            title: 'SANKALP · Stock-SIP',
+            subtitle: 'Disciplined 36-month direct equity investing with capital recycling.',
+            dotClass: 'bg-[#2B7A34] dark:bg-[#7CD649]',
+            onClick: () => onNavigate('mandates', { mandatesTab: 'services' }),
+          },
+          {
+            title: 'EDGE · Focused Growth',
+            subtitle: 'Up to 15 growth businesses validated by fundamentals and market strength.',
+            dotClass: 'bg-[#0A3A6B] dark:bg-[#8CC4FF]',
+            onClick: () => onNavigate('mandates', { mandatesTab: 'services' }),
+          },
+          {
+            title: 'SHIFT · Sector ETF Rotation',
+            subtitle: 'Data-driven rotation across liquid sector ETFs as leadership evolves.',
+            dotClass: 'bg-[#D39B12] dark:bg-[#F5B800]',
+            onClick: () => onNavigate('mandates', { mandatesTab: 'services' }),
+          },
+          {
+            title: 'Product Matcher Quiz',
+            subtitle: 'Match your investing horizon, risk comfort, and capital cadence.',
+            dotClass: 'bg-[#0F766E] dark:bg-[#5EEAD4]',
+            onClick: () => onNavigate('mandates', { mandatesTab: 'matcher' }),
+          },
+        ]}
+      />
     </div>
   );
 }
