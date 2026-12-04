@@ -1,12 +1,16 @@
 import { FormEvent, useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
+  Building2,
   Check,
   CheckCircle2,
   ChevronDown,
+  Clock,
   Copy,
+  Cpu,
   ExternalLink,
   FileCheck2,
+  FileText,
   HelpCircle,
   Mail,
   MapPin,
@@ -14,6 +18,7 @@ import {
   Scale,
   Search,
   Send,
+  ShieldCheck,
   XCircle,
 } from 'lucide-react';
 import {
@@ -22,7 +27,6 @@ import {
   EXPECT,
   FAQS,
   FIRM,
-  GRIEVANCE_TIERS,
   INVESTOR_CHARTER,
   ONBOARDING,
 } from '../data/researchData';
@@ -55,6 +59,49 @@ const REG_LEDGER = [
   { label: 'Grievance Redressal Desk', value: FIRM.grievance },
 ];
 
+const MITC_CLAUSES = [
+  {
+    id: 'scope',
+    code: '01',
+    title: 'Scope of Service',
+    summary: 'Independent equity and ETF research only — zero execution or custody.',
+    detail:
+      'ARHAM QUANT provides purely independent equity and ETF research and recommendations. We do not undertake trade execution, discretionary or non-discretionary portfolio management, fund handling, or custody of client funds, demat accounts, or securities.',
+    badgeClass:
+      'border-[#BBD4F0] bg-[#EAF1FB] text-[#0A3A6B] dark:border-[#1F4B6E] dark:bg-[#0E2840] dark:text-[#8CC4FF]',
+  },
+  {
+    id: 'fees',
+    code: '02',
+    title: 'Fee & Payment Rules',
+    summary: 'SEBI-regulated fee structure via traceable banking channels only.',
+    detail:
+      'Research fees are charged strictly in accordance with SEBI Research Analyst regulations (including applicable statutory fee caps for individual and HUF clients). Payments are accepted solely through official, traceable banking channels (NEFT / IMPS / RTGS / UPI / Cheque) and are never accepted in cash or into personal accounts.',
+    badgeClass:
+      'border-[#CBE3C8] bg-[#EAF6E8] text-[#2B7A34] dark:border-[#214D34] dark:bg-[#102B1D] dark:text-[#7CD649]',
+  },
+  {
+    id: 'risk',
+    code: '03',
+    title: 'Risk & No-Guarantee Clause',
+    summary: 'Market investments carry risk; registration does not guarantee returns.',
+    detail:
+      'Investments in the securities market are subject to market risks, including potential loss of principal. Registration granted by SEBI, enlistment with BSE, and certification from NISM in no way guarantee the performance of the Research Analyst or provide any assurance of returns to investors.',
+    badgeClass:
+      'border-[#E6D08A]/75 bg-[#FFF6DC] text-[#9A7200] dark:border-[#F5B800]/30 dark:bg-[#2B2410] dark:text-[#F5B800]',
+  },
+  {
+    id: 'kyc',
+    code: '04',
+    title: 'Client Consent & KYC',
+    summary: 'Mandatory KYC verification and explicit MITC acceptance before onboarding.',
+    detail:
+      'Completion of mandatory KYC verification (PAN, identity, and contact verification) and explicit written or electronic consent to the Most Important Terms & Conditions (MITC) and client agreement are required prior to paid onboarding and delivery of research services.',
+    badgeClass:
+      'border-[#BFE2DE] bg-[#E5F4F2] text-[#0F6E6A] dark:border-[#1A4B4F] dark:bg-[#0C2B30] dark:text-[#5EEAD4]',
+  },
+] as const;
+
 const INPUT_CLASS =
   'w-full rounded-xl border border-[#C7D9E6] bg-[#F7FAFD] px-4 py-3 font-sans text-sm text-[#0D2236] placeholder:text-[#7A8FA3] transition-colors focus:border-[#0A3A6B] focus:bg-white focus:outline-none dark:border-[#1D4B5E] dark:bg-[#04141F] dark:text-[#F4F9FA] dark:placeholder:text-[#6D8D9B] dark:focus:border-[#F5B800] dark:focus:bg-[#061A26]';
 
@@ -76,11 +123,20 @@ export default function GovernanceDeskPage({
   const [copiedSummary, setCopiedSummary] = useState(false);
 
   const [copiedLedgerKey, setCopiedLedgerKey] = useState<string | null>(null);
+  const [openMitcIds, setOpenMitcIds] = useState<string[]>(MITC_CLAUSES.map((c) => c.id));
   const [faqCat, setFaqCat] = useState<'All' | 'SEBI & Compliance' | 'Products' | 'Process'>(
     'All',
   );
   const [faqQuery, setFaqQuery] = useState('');
   const [openFaq, setOpenFaq] = useState<string | null>(FAQS[0]?.q ?? null);
+
+  const toggleMitcClause = (id: string) => {
+    setOpenMitcIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
+    );
+  };
+
+  const allMitcOpen = openMitcIds.length === MITC_CLAUSES.length;
 
   useEffect(() => {
     if (preselectedMandate) setMandate(preselectedMandate);
@@ -543,118 +599,206 @@ export default function GovernanceDeskPage({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.3, ease: STUDIO_EASE }}
-              className="grid gap-6 lg:grid-cols-12"
+              className="space-y-8"
             >
-              <div className="arham-glass space-y-6 rounded-3xl border border-[#D4E2EE] p-6 sm:p-9 lg:col-span-7 dark:border-[#1B495C]">
-                <span className="inline-flex items-center rounded-full border border-[#BBD4F0] bg-[#EAF1FB] px-3 py-1 font-mono text-[10.5px] font-bold tracking-[0.14em] text-[#0A3A6B] uppercase dark:border-[#1F4B6E] dark:bg-[#0E2840] dark:text-[#8CC4FF]">
-                  SEBI Annexure-A · Investor Charter
-                </span>
-                <h2 className="font-heading text-2xl font-extrabold tracking-[-0.025em] text-[#0A3A6B] sm:text-3xl dark:text-white">
-                  Vision: {INVESTOR_CHARTER.vision}
-                </h2>
-                <p className="editorial-body">{INVESTOR_CHARTER.mission}</p>
+              <div className="grid gap-6 lg:grid-cols-12">
+                <div className="arham-glass space-y-6 rounded-3xl border border-[#D4E2EE] p-6 sm:p-9 lg:col-span-7 dark:border-[#1B495C]">
+                  <span className="inline-flex items-center rounded-full border border-[#BBD4F0] bg-[#EAF1FB] px-3 py-1 font-mono text-[10.5px] font-bold tracking-[0.14em] text-[#0A3A6B] uppercase dark:border-[#1F4B6E] dark:bg-[#0E2840] dark:text-[#8CC4FF]">
+                    SEBI Annexure-A · Investor Charter
+                  </span>
+                  <h2 className="font-heading text-2xl font-extrabold tracking-[-0.025em] text-[#0A3A6B] sm:text-3xl dark:text-white">
+                    Vision: {INVESTOR_CHARTER.vision}
+                  </h2>
+                  <p className="editorial-body">{INVESTOR_CHARTER.mission}</p>
 
-                <div className="border-t border-[#DCE6F0] pt-6 dark:border-[#173D4F]">
-                  <h3 className="font-heading text-base font-bold text-[#0A3A6B] dark:text-white">
-                    Business Transacted by the Research Analyst
-                  </h3>
-                  <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-[#2A3D4F] dark:text-[#C3D8E0]">
-                    {INVESTOR_CHARTER.businessTransacted.map((item) => (
-                      <li key={item} className="flex items-start gap-2.5">
-                        <CheckCircle2
-                          strokeWidth={1.8}
-                          className="mt-0.5 h-4 w-4 shrink-0 text-[#2B7A34] dark:text-[#7CD649]"
-                        />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div className="rounded-2xl border border-[#C4E1C1] bg-[#EAF6E8]/75 p-5 dark:border-[#1E4A32] dark:bg-[#0C2419]/80">
-                    <h4 className="font-mono text-xs font-bold tracking-[0.08em] text-[#2B7A34] uppercase dark:text-[#7CD649]">
-                      Investor Do&apos;s
-                    </h4>
-                    <ul className="mt-3 space-y-2.5 text-[13px] leading-relaxed text-[#2A3D4F] dark:text-[#D5E6EC]">
-                      {INVESTOR_CHARTER.dos.map((d) => (
-                        <li key={d} className="flex items-start gap-2">
+                  <div className="border-t border-[#DCE6F0] pt-6 dark:border-[#173D4F]">
+                    <h3 className="font-heading text-base font-bold text-[#0A3A6B] dark:text-white">
+                      Business Transacted by the Research Analyst
+                    </h3>
+                    <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-[#2A3D4F] dark:text-[#C3D8E0]">
+                      {INVESTOR_CHARTER.businessTransacted.map((item) => (
+                        <li key={item} className="flex items-start gap-2.5">
                           <CheckCircle2
                             strokeWidth={1.8}
-                            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#2B7A34] dark:text-[#7CD649]"
+                            className="mt-0.5 h-4 w-4 shrink-0 text-[#2B7A34] dark:text-[#7CD649]"
                           />
-                          <span>{d}</span>
+                          <span>{item}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
 
-                  <div className="rounded-2xl border border-[#F3CACA] bg-[#FEF2F2]/80 p-5 dark:border-[#5C242B] dark:bg-[#261115]/80">
-                    <h4 className="font-mono text-xs font-bold tracking-[0.08em] text-[#B91C1C] uppercase dark:text-[#FCA5A5]">
-                      Investor Don&apos;ts
-                    </h4>
-                    <ul className="mt-3 space-y-2.5 text-[13px] leading-relaxed text-[#2A3D4F] dark:text-[#D5E6EC]">
-                      {INVESTOR_CHARTER.donts.map((d) => (
-                        <li key={d} className="flex items-start gap-2">
-                          <XCircle
-                            strokeWidth={1.8}
-                            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#CF4339] dark:text-[#F87171]"
-                          />
-                          <span>{d}</span>
-                        </li>
-                      ))}
-                    </ul>
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <div className="rounded-2xl border border-[#C4E1C1] bg-[#EAF6E8]/75 p-5 dark:border-[#1E4A32] dark:bg-[#0C2419]/80">
+                      <h4 className="font-mono text-xs font-bold tracking-[0.08em] text-[#2B7A34] uppercase dark:text-[#7CD649]">
+                        Investor Do&apos;s
+                      </h4>
+                      <ul className="mt-3 space-y-2.5 text-[13px] leading-relaxed text-[#2A3D4F] dark:text-[#D5E6EC]">
+                        {INVESTOR_CHARTER.dos.map((d) => (
+                          <li key={d} className="flex items-start gap-2">
+                            <CheckCircle2
+                              strokeWidth={1.8}
+                              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#2B7A34] dark:text-[#7CD649]"
+                            />
+                            <span>{d}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="rounded-2xl border border-[#F3CACA] bg-[#FEF2F2]/80 p-5 dark:border-[#5C242B] dark:bg-[#261115]/80">
+                      <h4 className="font-mono text-xs font-bold tracking-[0.08em] text-[#B91C1C] uppercase dark:text-[#FCA5A5]">
+                        Investor Don&apos;ts
+                      </h4>
+                      <ul className="mt-3 space-y-2.5 text-[13px] leading-relaxed text-[#2A3D4F] dark:text-[#D5E6EC]">
+                        {INVESTOR_CHARTER.donts.map((d) => (
+                          <li key={d} className="flex items-start gap-2">
+                            <XCircle
+                              strokeWidth={1.8}
+                              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#CF4339] dark:text-[#F87171]"
+                            />
+                            <span>{d}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </div>
+                </div>
+
+                <div className="rounded-3xl border border-[#D4E2EE] bg-white/95 p-6 shadow-[0_18px_42px_-24px_rgba(10,58,107,0.16)] sm:p-8 lg:col-span-5 dark:border-[#1B495C] dark:bg-[#071D2B]/95">
+                  <span className="inline-flex items-center rounded-full border border-[#E6D08A]/75 bg-[#FFF6DC] px-3 py-1 font-mono text-[10.5px] font-bold tracking-[0.14em] text-[#9A7200] uppercase dark:border-[#F5B800]/30 dark:bg-[#2B2410] dark:text-[#F5B800]">
+                    Statutory Identification
+                  </span>
+                  <h2 className="mt-3.5 font-heading text-2xl font-extrabold tracking-[-0.025em] text-[#0A3A6B] dark:text-white">
+                    Copyable Regulatory Ledger
+                  </h2>
+                  <dl className="mt-6 divide-y divide-[#E2ECF4] dark:divide-[#173D4F]">
+                    {REG_LEDGER.map((item) => {
+                      const copied = copiedLedgerKey === item.label;
+                      return (
+                        <div
+                          key={item.label}
+                          className="flex items-center justify-between gap-3 py-3.5"
+                        >
+                          <div className="min-w-0">
+                            <dt className="font-mono text-[11px] font-semibold text-[#62748A] dark:text-[#8EAAB7]">
+                              {item.label}
+                            </dt>
+                            <dd className="mt-0.5 truncate font-sans text-sm font-bold text-[#0D2236] dark:text-[#F4F9FA]">
+                              {item.value}
+                            </dd>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => handleCopyLedger(item.label, item.value)}
+                            className="inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-[#C6D8E6] bg-[#F7FAFD] px-3 font-sans text-xs font-semibold text-[#355666] transition-colors hover:border-[#2B7A34] hover:text-[#2B7A34] dark:border-[#1E4F63] dark:bg-[#04141F] dark:text-[#B4CCD5] dark:hover:border-[#F5B800] dark:hover:text-[#F5B800]"
+                          >
+                            {copied ? (
+                              <>
+                                <Check
+                                  strokeWidth={1.8}
+                                  className="h-3.5 w-3.5 text-[#2B7A34] dark:text-[#7CD649]"
+                                />
+                                Copied
+                              </>
+                            ) : (
+                              <>
+                                <Copy strokeWidth={1.8} className="h-3.5 w-3.5" />
+                                Copy
+                              </>
+                            )}
+                          </button>
+                        </div>
+                      );
+                    })}
+                  </dl>
                 </div>
               </div>
 
-              <div className="rounded-3xl border border-[#D4E2EE] bg-white/95 p-6 shadow-[0_18px_42px_-24px_rgba(10,58,107,0.16)] sm:p-8 lg:col-span-5 dark:border-[#1B495C] dark:bg-[#071D2B]/95">
-                <span className="inline-flex items-center rounded-full border border-[#E6D08A]/75 bg-[#FFF6DC] px-3 py-1 font-mono text-[10.5px] font-bold tracking-[0.14em] text-[#9A7200] uppercase dark:border-[#F5B800]/30 dark:bg-[#2B2410] dark:text-[#F5B800]">
-                  Statutory Identification
-                </span>
-                <h2 className="mt-3.5 font-heading text-2xl font-extrabold tracking-[-0.025em] text-[#0A3A6B] dark:text-white">
-                  Copyable Regulatory Ledger
-                </h2>
-                <dl className="mt-6 divide-y divide-[#E2ECF4] dark:divide-[#173D4F]">
-                  {REG_LEDGER.map((item) => {
-                    const copied = copiedLedgerKey === item.label;
+              {/* ── MOST IMPORTANT TERMS & CONDITIONS (MITC) ACCORDION CARD ── */}
+              <div className="rounded-3xl border border-[#D4E2EE] bg-white/95 p-6 shadow-[0_18px_42px_-24px_rgba(10,58,107,0.16)] sm:p-9 dark:border-[#1B495C] dark:bg-[#071D2B]/95">
+                <div className="flex flex-col gap-4 border-b border-[#E2ECF4] pb-6 sm:flex-row sm:items-end sm:justify-between dark:border-[#173D4F]">
+                  <div className="max-w-[46rem]">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#CBE3C8] bg-[#EAF6E8] px-3 py-1 font-mono text-[10.5px] font-bold tracking-[0.14em] text-[#2B7A34] uppercase dark:border-[#214D34] dark:bg-[#102B1D] dark:text-[#7CD649]">
+                      <FileText strokeWidth={1.8} className="h-3.5 w-3.5" />
+                      SEBI Mandatory Client Terms · MITC
+                    </span>
+                    <h2 className="mt-3.5 font-heading text-2xl font-extrabold tracking-[-0.025em] text-[#0A3A6B] sm:text-[1.85rem] dark:text-white">
+                      Most Important Terms &amp; Conditions (MITC)
+                    </h2>
+                    <p className="mt-2 font-prose text-sm leading-relaxed text-[#557585] dark:text-[#9BB8C4]">
+                      Mandatory terms governing independent Research Analyst services, statutory
+                      fee compliance, market risk acknowledgement, and KYC onboarding.
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setOpenMitcIds(allMitcOpen ? [] : MITC_CLAUSES.map((clause) => clause.id))
+                    }
+                    className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 self-start rounded-full border border-[#C6D8E6] bg-[#F7FAFD] px-4 font-sans text-xs font-semibold text-[#0A3A6B] transition-colors hover:border-[#0A3A6B] sm:self-auto dark:border-[#1E4F63] dark:bg-[#04141F] dark:text-[#D5E6EC] dark:hover:border-[#F5B800] dark:hover:text-[#F5B800]"
+                  >
+                    {allMitcOpen ? 'Collapse All' : 'Expand All'}
+                  </button>
+                </div>
+
+                <div className="mt-6 grid gap-4 md:grid-cols-2">
+                  {MITC_CLAUSES.map((clause) => {
+                    const isOpen = openMitcIds.includes(clause.id);
                     return (
                       <div
-                        key={item.label}
-                        className="flex items-center justify-between gap-3 py-3.5"
+                        key={clause.id}
+                        className="rounded-2xl border border-[#DCE6F0] bg-[#F7FAFD]/80 transition-colors dark:border-[#173D4F] dark:bg-[#051622]/80"
                       >
-                        <div className="min-w-0">
-                          <dt className="font-mono text-[11px] font-semibold text-[#62748A] dark:text-[#8EAAB7]">
-                            {item.label}
-                          </dt>
-                          <dd className="mt-0.5 truncate font-sans text-sm font-bold text-[#0D2236] dark:text-[#F4F9FA]">
-                            {item.value}
-                          </dd>
-                        </div>
                         <button
                           type="button"
-                          onClick={() => handleCopyLedger(item.label, item.value)}
-                          className="inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-[#C6D8E6] bg-[#F7FAFD] px-3 font-sans text-xs font-semibold text-[#355666] transition-colors hover:border-[#2B7A34] hover:text-[#2B7A34] dark:border-[#1E4F63] dark:bg-[#04141F] dark:text-[#B4CCD5] dark:hover:border-[#F5B800] dark:hover:text-[#F5B800]"
+                          onClick={() => toggleMitcClause(clause.id)}
+                          aria-expanded={isOpen}
+                          className="flex w-full cursor-pointer items-start justify-between gap-4 p-5 text-left"
                         >
-                          {copied ? (
-                            <>
-                              <Check
-                                strokeWidth={1.8}
-                                className="h-3.5 w-3.5 text-[#2B7A34] dark:text-[#7CD649]"
-                              />
-                              Copied
-                            </>
-                          ) : (
-                            <>
-                              <Copy strokeWidth={1.8} className="h-3.5 w-3.5" />
-                              Copy
-                            </>
-                          )}
+                          <div className="min-w-0">
+                            <span
+                              className={`inline-flex items-center rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-bold tracking-[0.12em] uppercase tabular-nums ${clause.badgeClass}`}
+                            >
+                              Clause {clause.code}
+                            </span>
+                            <h3 className="mt-2.5 font-heading text-base font-extrabold text-[#0A3A6B] sm:text-[1.05rem] dark:text-white">
+                              {clause.title}
+                            </h3>
+                            <p className="mt-1 font-prose text-xs leading-relaxed text-[#557585] dark:text-[#9BB8C4]">
+                              {clause.summary}
+                            </p>
+                          </div>
+                          <ChevronDown
+                            strokeWidth={1.8}
+                            className={`mt-1 h-4 w-4 shrink-0 text-[#557585] transition-transform duration-200 dark:text-[#9BB8C4] ${
+                              isOpen ? 'rotate-180 text-[#0A3A6B] dark:text-[#F5B800]' : ''
+                            }`}
+                          />
                         </button>
+
+                        <AnimatePresence initial={false}>
+                          {isOpen && (
+                            <motion.div
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: 'auto', opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={{ duration: 0.22, ease: STUDIO_EASE }}
+                              className="overflow-hidden"
+                            >
+                              <div className="border-t border-[#E2ECF4] px-5 pt-3.5 pb-5 dark:border-[#163B4D]">
+                                <p className="font-prose text-[13.5px] leading-[1.75] text-[#2A3D4F] dark:text-[#C7DCE5]">
+                                  {clause.detail}
+                                </p>
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
                       </div>
                     );
                   })}
-                </dl>
+                </div>
               </div>
             </motion.div>
           )}
@@ -668,6 +812,85 @@ export default function GovernanceDeskPage({
               transition={{ duration: 0.3, ease: STUDIO_EASE }}
               className="space-y-8"
             >
+              {/* ── AI & QUANTITATIVE TOOL USAGE + STANDARD CONFLICT OF INTEREST DISCLOSURES ── */}
+              <div className="grid gap-6 lg:grid-cols-2">
+                {/* AI & Quantitative Tool Usage Disclosure */}
+                <div className="rounded-3xl border border-[#D4E2EE] bg-white/95 p-6 shadow-[0_18px_42px_-24px_rgba(10,58,107,0.16)] sm:p-8 dark:border-[#1B495C] dark:bg-[#071D2B]/95">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#BBD4F0] bg-[#EAF1FB] px-3 py-1 font-mono text-[10.5px] font-bold tracking-[0.14em] text-[#0A3A6B] uppercase dark:border-[#1F4B6E] dark:bg-[#0E2840] dark:text-[#8CC4FF]">
+                    <Cpu strokeWidth={1.8} className="h-3.5 w-3.5" />
+                    SEBI RA · Technology &amp; Tool Disclosure
+                  </span>
+                  <h2 className="mt-3.5 font-heading text-xl font-extrabold tracking-[-0.025em] text-[#0A3A6B] sm:text-2xl dark:text-white">
+                    AI &amp; Quantitative Tool Usage Disclosure
+                  </h2>
+
+                  <div className="mt-5 space-y-4">
+                    <div className="rounded-2xl border border-[#D4E3F3] bg-[#F4F8FD] p-5 dark:border-[#173E56] dark:bg-[#0B2233]/85">
+                      <p className="font-mono text-[11px] font-bold tracking-[0.12em] text-[#0A3A6B] uppercase dark:text-[#8CC4FF]">
+                        Proprietary Quantitative Screening &amp; Human Validation
+                      </p>
+                      <p className="mt-2 font-prose text-[13.5px] leading-[1.75] text-[#2A3D4F] dark:text-[#C7DCE5]">
+                        ARHAM QUANT utilizes proprietary quantitative screening models and
+                        data-processing tools to filter and rank equities and ETFs across
+                        fundamental, valuation, risk, and market-signal parameters, paired with
+                        structured human analyst validation.
+                      </p>
+                    </div>
+
+                    <div className="rounded-2xl border border-[#DCEAD9] bg-[#F5FAF4] p-5 dark:border-[#19402B] dark:bg-[#0B231A]/85">
+                      <p className="font-mono text-[11px] font-bold tracking-[0.12em] text-[#2B7A34] uppercase dark:text-[#7CD649]">
+                        Scope, Oversight &amp; Data Confidentiality
+                      </p>
+                      <p className="mt-2 font-prose text-[13.5px] leading-[1.75] text-[#2A3D4F] dark:text-[#C7DCE5]">
+                        Automated and AI-assisted tools are used strictly for data aggregation and
+                        quantitative scoring. All final research views and recommendations remain
+                        subject to market risk and dedicated human analyst oversight, with full
+                        client and research data confidentiality maintained at all times.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Standard Conflict of Interest Disclosure */}
+                <div className="rounded-3xl border border-[#D4E2EE] bg-white/95 p-6 shadow-[0_18px_42px_-24px_rgba(10,58,107,0.16)] sm:p-8 dark:border-[#1B495C] dark:bg-[#071D2B]/95">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E6D08A]/75 bg-[#FFF6DC] px-3 py-1 font-mono text-[10.5px] font-bold tracking-[0.14em] text-[#9A7200] uppercase dark:border-[#F5B800]/30 dark:bg-[#2B2410] dark:text-[#F5B800]">
+                    <ShieldCheck strokeWidth={1.8} className="h-3.5 w-3.5" />
+                    SEBI RA · Standard Disclosures
+                  </span>
+                  <h2 className="mt-3.5 font-heading text-xl font-extrabold tracking-[-0.025em] text-[#0A3A6B] sm:text-2xl dark:text-white">
+                    Standard Conflict of Interest Disclosure
+                  </h2>
+
+                  <div className="mt-5 space-y-4">
+                    <div className="rounded-2xl border border-[#E7D49A] bg-[#FFF6DC]/65 p-5 dark:border-[#4A3B14] dark:bg-[#241E0E]/80">
+                      <p className="font-mono text-[11px] font-bold tracking-[0.12em] text-[#9A7200] uppercase dark:text-[#F5B800]">
+                        Ownership &amp; Holdings
+                      </p>
+                      <p className="mt-2 font-prose text-[13.5px] leading-[1.75] text-[#2A3D4F] dark:text-[#C7DCE5]">
+                        The Research Analyst, registered entity, or its associates may or may not
+                        hold financial interests or positions in covered securities. Specific
+                        report-level ownership and financial-interest disclosures are stated
+                        prominently in every published research report in accordance with SEBI RA
+                        regulations.
+                      </p>
+                    </div>
+
+                    <div className="rounded-2xl border border-[#D4E2EE] bg-[#F7FAFD] p-5 dark:border-[#173D4F] dark:bg-[#051622]/85">
+                      <p className="font-mono text-[11px] font-bold tracking-[0.12em] text-[#0A3A6B] uppercase dark:text-[#8CC4FF]">
+                        Compensation &amp; Editorial Independence
+                      </p>
+                      <p className="mt-2 font-prose text-[13.5px] leading-[1.75] text-[#2A3D4F] dark:text-[#C7DCE5]">
+                        ARHAM QUANT confirms that it has received no compensation from any subject
+                        company covered in its research over the past 12 months, maintains no
+                        investment banking, merchant banking, or brokerage distribution
+                        relationship with subject companies, and operates with complete editorial
+                        independence.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
               {/* Monthly Disclosure Table */}
               <div className="overflow-hidden rounded-3xl border border-[#D4E2EE] bg-white/95 shadow-[0_18px_42px_-24px_rgba(10,58,107,0.16)] dark:border-[#1B495C] dark:bg-[#071D2B]/95">
                 <div className="border-b border-[#E2ECF4] p-6 sm:p-8 dark:border-[#173D4F]">
@@ -775,47 +998,169 @@ export default function GovernanceDeskPage({
                 </div>
               </div>
 
-              {/* 3-Tier Grievance Escalation Cards */}
-              <div className="grid gap-6 lg:grid-cols-3">
-                {GRIEVANCE_TIERS.map((g) => (
-                  <SpotlightCard
-                    key={g.tier}
-                    className="arham-glass flex flex-col justify-between rounded-3xl border border-[#D4E2EE] p-7 dark:border-[#1B495C]"
-                  >
+              {/* ── 3-TIER ESCALATION MATRIX & REDRESSAL DETAILS (SCORES 2.0 & SMARTODR) ── */}
+              <div className="space-y-6">
+                <div className="max-w-[46rem]">
+                  <span className="inline-flex items-center rounded-full border border-[#E6D08A]/75 bg-[#FFF6DC] px-3.5 py-1 font-mono text-[10.5px] font-bold tracking-[0.14em] text-[#9A7200] uppercase dark:border-[#F5B800]/30 dark:bg-[#2B2410] dark:text-[#F5B800]">
+                    Grievance Redressal · Escalation Matrix
+                  </span>
+                  <h2 className="mt-3 font-heading text-2xl font-extrabold tracking-[-0.025em] text-[#0A3A6B] sm:text-[1.85rem] dark:text-white">
+                    Escalation Matrix &amp; Redressal Details (SCORES 2.0 &amp; SmartODR)
+                  </h2>
+                </div>
+
+                <div className="grid gap-6 lg:grid-cols-3">
+                  {/* Level 1 — Internal Grievance / Compliance Officer */}
+                  <SpotlightCard className="arham-glass flex flex-col justify-between rounded-3xl border border-[#D4E2EE] p-7 dark:border-[#1B495C]">
                     <div>
-                      <span className="inline-flex items-center rounded-full border border-[#E6D08A]/75 bg-[#FFF6DC] px-3 py-1 font-mono text-[10.5px] font-bold tracking-[0.12em] text-[#9A7200] uppercase dark:border-[#F5B800]/30 dark:bg-[#2B2410] dark:text-[#F5B800]">
-                        {g.tier}
+                      <span className="inline-flex items-center rounded-full border border-[#CBE3C8] bg-[#EAF6E8] px-3 py-1 font-mono text-[10.5px] font-bold tracking-[0.12em] text-[#2B7A34] uppercase dark:border-[#214D34] dark:bg-[#102B1D] dark:text-[#7CD649]">
+                        Level 1 · Internal Redressal
                       </span>
-                      <h3 className="mt-4 font-heading text-lg font-bold text-[#0A3A6B] dark:text-white">
-                        {g.title}
+                      <h3 className="mt-4 font-heading text-lg font-extrabold text-[#0A3A6B] dark:text-white">
+                        Internal Grievance / Compliance Officer
                       </h3>
-                      <p className="mt-2.5 font-prose text-sm leading-relaxed text-[#466275] dark:text-[#A5C0CC]">
-                        {g.text}
+                      <p className="mt-2 font-prose text-[13.5px] leading-relaxed text-[#466275] dark:text-[#A5C0CC]">
+                        Submit your grievance directly to our designated Compliance &amp; Grievance
+                        Officer for tracked internal review.
                       </p>
+
+                      <dl className="mt-4 space-y-2 rounded-2xl border border-[#DCE6F0] bg-[#F7FAFD] p-4 text-xs dark:border-[#173D4F] dark:bg-[#051622]/85">
+                        <div className="flex items-baseline justify-between gap-2">
+                          <dt className="font-mono font-semibold text-[#62748A] dark:text-[#8EAAB7]">
+                            Officer
+                          </dt>
+                          <dd className="text-right font-sans font-bold text-[#0D2236] dark:text-[#F4F9FA]">
+                            [Compliance Officer Name]
+                          </dd>
+                        </div>
+                        <div className="flex items-baseline justify-between gap-2 border-t border-[#E6EFF5] pt-2 dark:border-[#143748]">
+                          <dt className="font-mono font-semibold text-[#62748A] dark:text-[#8EAAB7]">
+                            Email
+                          </dt>
+                          <dd className="text-right font-mono font-semibold text-[#0A3A6B] dark:text-[#8CC4FF]">
+                            [Compliance Email]
+                          </dd>
+                        </div>
+                        <div className="flex items-baseline justify-between gap-2 border-t border-[#E6EFF5] pt-2 dark:border-[#143748]">
+                          <dt className="font-mono font-semibold text-[#62748A] dark:text-[#8EAAB7]">
+                            Phone
+                          </dt>
+                          <dd className="text-right font-mono font-semibold text-[#0D2236] dark:text-[#F4F9FA]">
+                            [Compliance Phone]
+                          </dd>
+                        </div>
+                      </dl>
+
+                      <div className="mt-3.5 inline-flex items-center gap-2 rounded-xl border border-[#CBE3C8] bg-[#EAF6E8]/75 px-3.5 py-2 font-mono text-[11px] font-bold text-[#2B7A34] dark:border-[#214D34] dark:bg-[#102B1D]/80 dark:text-[#7CD649]">
+                        <Clock strokeWidth={1.8} className="h-3.5 w-3.5 shrink-0" />
+                        Standard resolution timeline: 21 calendar days
+                      </div>
                     </div>
+
                     <div className="mt-6 border-t border-[#E2ECF4] pt-4 dark:border-[#173D4F]">
-                      {g.external ? (
-                        <a
-                          href={g.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 font-sans text-sm font-bold text-[#0A3A6B] transition-colors hover:text-[#2B7A34] dark:text-[#8CC4FF] dark:hover:text-[#F5B800]"
-                        >
-                          {g.cta}
-                          <ExternalLink strokeWidth={1.8} className="h-4 w-4" />
-                        </a>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() => onChangeTab('enquire')}
-                          className="cursor-pointer font-sans text-sm font-bold text-[#2B7A34] hover:underline dark:text-[#F5B800]"
-                        >
-                          Open Enquiry Desk →
-                        </button>
-                      )}
+                      <button
+                        type="button"
+                        onClick={() => onChangeTab('enquire')}
+                        className="cursor-pointer font-sans text-sm font-bold text-[#2B7A34] hover:underline dark:text-[#F5B800]"
+                      >
+                        Open Enquiry Desk →
+                      </button>
                     </div>
                   </SpotlightCard>
-                ))}
+
+                  {/* Level 2 — SEBI SCORES 2.0 Portal */}
+                  <SpotlightCard className="arham-glass flex flex-col justify-between rounded-3xl border border-[#D4E2EE] p-7 dark:border-[#1B495C]">
+                    <div>
+                      <span className="inline-flex items-center rounded-full border border-[#BBD4F0] bg-[#EAF1FB] px-3 py-1 font-mono text-[10.5px] font-bold tracking-[0.12em] text-[#0A3A6B] uppercase dark:border-[#1F4B6E] dark:bg-[#0E2840] dark:text-[#8CC4FF]">
+                        Level 2 · SEBI SCORES 2.0
+                      </span>
+                      <h3 className="mt-4 font-heading text-lg font-extrabold text-[#0A3A6B] dark:text-white">
+                        SEBI SCORES 2.0 Portal
+                      </h3>
+                      <p className="mt-2.5 font-prose text-[13.5px] leading-relaxed text-[#466275] dark:text-[#A5C0CC]">
+                        If your concern remains unresolved after Level 1 review, you may lodge a
+                        formal complaint on SEBI&apos;s centralized web-based grievance redressal
+                        system (SCORES 2.0).
+                      </p>
+
+                      <div className="mt-4 rounded-2xl border border-[#D4E3F3] bg-[#F4F8FD] p-4 dark:border-[#173E56] dark:bg-[#0B2233]/85">
+                        <p className="font-mono text-[10.5px] font-bold tracking-[0.1em] text-[#0A3A6B] uppercase dark:text-[#8CC4FF]">
+                          SEBI Toll-Free Helpline
+                        </p>
+                        <p className="mt-1 font-mono text-sm font-bold text-[#0D2236] tabular-nums dark:text-white">
+                          1800 22 7575 / 1800 266 7575
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="mt-6 border-t border-[#E2ECF4] pt-4 dark:border-[#173D4F]">
+                      <a
+                        href="https://scores.sebi.gov.in"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 font-sans text-sm font-bold text-[#0A3A6B] transition-colors hover:text-[#2B7A34] dark:text-[#8CC4FF] dark:hover:text-[#F5B800]"
+                      >
+                        scores.sebi.gov.in
+                        <ExternalLink strokeWidth={1.8} className="h-4 w-4" />
+                      </a>
+                    </div>
+                  </SpotlightCard>
+
+                  {/* Level 3 — Online Dispute Resolution (SmartODR) */}
+                  <SpotlightCard className="arham-glass flex flex-col justify-between rounded-3xl border border-[#D4E2EE] p-7 dark:border-[#1B495C]">
+                    <div>
+                      <span className="inline-flex items-center rounded-full border border-[#E6D08A]/75 bg-[#FFF6DC] px-3 py-1 font-mono text-[10.5px] font-bold tracking-[0.12em] text-[#9A7200] uppercase dark:border-[#F5B800]/30 dark:bg-[#2B2410] dark:text-[#F5B800]">
+                        Level 3 · SmartODR
+                      </span>
+                      <h3 className="mt-4 font-heading text-lg font-extrabold text-[#0A3A6B] dark:text-white">
+                        Online Dispute Resolution (SmartODR)
+                      </h3>
+                      <p className="mt-2.5 font-prose text-[13.5px] leading-relaxed text-[#466275] dark:text-[#A5C0CC]">
+                        If still unsatisfied after SEBI SCORES review, investors can initiate
+                        online conciliation and arbitration transparently through the SEBI-mandated
+                        SmartODR portal.
+                      </p>
+
+                      <div className="mt-4 rounded-2xl border border-[#E7D49A] bg-[#FFF6DC]/65 p-4 dark:border-[#4A3B14] dark:bg-[#241E0E]/80">
+                        <p className="font-mono text-[10.5px] font-bold tracking-[0.1em] text-[#9A7200] uppercase dark:text-[#F5B800]">
+                          Dispute Mechanism
+                        </p>
+                        <p className="mt-1 font-prose text-xs leading-relaxed text-[#2A3D4F] dark:text-[#D5E6EC]">
+                          Independent online conciliation followed by binding arbitration under
+                          SEBI ODR guidelines.
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="mt-6 border-t border-[#E2ECF4] pt-4 dark:border-[#173D4F]">
+                      <a
+                        href="https://smartodr.in"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 font-sans text-sm font-bold text-[#0A3A6B] transition-colors hover:text-[#2B7A34] dark:text-[#8CC4FF] dark:hover:text-[#F5B800]"
+                      >
+                        smartodr.in
+                        <ExternalLink strokeWidth={1.8} className="h-4 w-4" />
+                      </a>
+                    </div>
+                  </SpotlightCard>
+                </div>
+
+                {/* Subtle SEBI Regional / Local Office Reference Footnote */}
+                <div className="flex items-start gap-3 rounded-2xl border border-[#DCE6F0] bg-[#F7FAFD]/85 px-5 py-4 dark:border-[#173D4F] dark:bg-[#051622]/85">
+                  <Building2
+                    strokeWidth={1.8}
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[#557585] dark:text-[#8EAAB7]"
+                  />
+                  <p className="font-prose text-xs leading-relaxed text-[#557585] dark:text-[#9BB8C4]">
+                    <strong className="font-sans font-semibold text-[#0A3A6B] dark:text-[#D5E6EC]">
+                      SEBI Regional / Local Office Reference:
+                    </strong>{' '}
+                    Investors may also write to the SEBI Western Regional / Local Office — SEBI
+                    Bhavan, Plot No. C4-A, &lsquo;G&rsquo; Block, Bandra-Kurla Complex, Bandra
+                    (East), Mumbai – 400051 / Ahmedabad Local Office.
+                  </p>
+                </div>
               </div>
             </motion.div>
           )}
