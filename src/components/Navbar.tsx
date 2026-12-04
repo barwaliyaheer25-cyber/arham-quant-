@@ -140,18 +140,14 @@ export default function Navbar({ currentPage, onNavigate }: NavbarProps) {
   return (
     <header
       ref={navRef}
-      className={`sticky top-0 z-50 border-b backdrop-blur-xl transition-all duration-300 ${
+      className={`sticky top-0 z-50 border-b transition-shadow duration-300 ${
         scrolled
-          ? 'border-[#D5E3F0] bg-[#F7F9FC]/94 shadow-[0_12px_36px_-22px_rgba(10,58,107,0.22)] dark:border-[#1A4356] dark:bg-[#031018]/92 dark:shadow-[0_14px_38px_-20px_rgba(0,0,0,0.75)]'
-          : 'border-[#E6ECF3] bg-[#F7F9FC]/86 dark:border-[#143748]/80 dark:bg-[#031018]/84'
+          ? 'border-[#D5E3F0] bg-white shadow-[0_12px_32px_-22px_rgba(10,58,107,0.2)] dark:border-[#1A4356] dark:bg-[#031018] dark:shadow-[0_14px_38px_-20px_rgba(0,0,0,0.75)]'
+          : 'border-[#E6ECF3] bg-white dark:border-[#143748] dark:bg-[#031018]'
       }`}
     >
       {/* Primary Top Bar */}
-      <div
-        className={`mx-auto flex max-w-[1360px] items-center justify-between gap-3 px-4 transition-all duration-300 sm:gap-8 sm:px-10 ${
-          scrolled ? 'h-[64px] sm:h-[68px]' : 'h-[64px] sm:h-[74px]'
-        }`}
-      >
+      <div className="mx-auto flex h-[72px] max-w-[1360px] items-center justify-between gap-3 px-5 sm:gap-8 sm:px-8 lg:px-12">
         {/* Zone 1: Brand Wordmark */}
         <button
           type="button"

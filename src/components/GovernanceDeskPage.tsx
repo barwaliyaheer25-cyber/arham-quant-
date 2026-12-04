@@ -52,7 +52,9 @@ interface GovernanceDeskPageProps {
 const REG_LEDGER = [
   { label: 'Brand / Trade Name', value: FIRM.brand },
   { label: 'Registered Entity Name', value: FIRM.registeredName },
+  { label: 'Corporate Identity Number (CIN)', value: FIRM.cin },
   { label: 'SEBI Registration No.', value: FIRM.sebiReg },
+  { label: 'SEBI Registration Status', value: FIRM.registrationStatus },
   { label: 'BSE Enlistment No.', value: FIRM.bseEnlistment },
   { label: 'Registered Office', value: FIRM.office },
   { label: 'Research Desk Email', value: FIRM.email },
@@ -191,8 +193,8 @@ export default function GovernanceDeskPage({
   return (
     <div className="min-h-[82vh] overflow-x-clip bg-transparent text-[#0D2236] dark:text-[#F4F9FA]">
       {/* ── HERO MASTHEAD ── */}
-      <section className="bg-arham-hero-glow border-b border-[#DCE6F0]/80 pt-10 pb-10 sm:pt-18 sm:pb-12 dark:border-[#143748]/80">
-        <div className="mx-auto max-w-[1360px] px-4 sm:px-10">
+      <section className="border-b border-[#D8E5F0] bg-white pt-12 pb-10 sm:pt-16 sm:pb-12 dark:border-[#143748] dark:bg-[#04131E]">
+        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
           <div className="max-w-[50rem]">
             <HeroEntrance delay={0.04}>
               <span className="inline-flex items-center rounded-full border border-[#E6D08A]/75 bg-[#FFF6DC] px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.14em] text-[#9A7200] uppercase dark:border-[#F5B800]/30 dark:bg-[#2B2410] dark:text-[#F5B800]">
@@ -254,7 +256,7 @@ export default function GovernanceDeskPage({
       </section>
 
       {/* ── ACTIVE SUB-VIEW ── */}
-      <div className="mx-auto max-w-[1360px] px-4 pt-10 pb-14 sm:px-10 sm:pt-12 sm:pb-20">
+      <div className="mx-auto max-w-[1360px] px-5 pt-12 pb-16 sm:px-8 sm:pt-16 sm:pb-20 lg:px-12">
         <AnimatePresence mode="wait">
           {activeTab === 'enquire' && (
             <motion.div
@@ -272,9 +274,9 @@ export default function GovernanceDeskPage({
                     SEBI Client Onboarding
                   </span>
                 </div>
-                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+                <div className="grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-5">
                   {ONBOARDING.map((item, idx) => (
-                    <ScrollReveal key={item.step} delay={idx * 0.05}>
+                    <ScrollReveal key={item.step} delay={idx * 0.05} className="h-full">
                       <SpotlightCard className="arham-glass flex h-full flex-col rounded-2xl border border-[#D4E2EE] p-5 sm:p-6 dark:border-[#1B495C]">
                         <h2 className="font-heading text-base font-bold text-[#0A3A6B] dark:text-[#F4F9FA]">
                           {item.title}
@@ -497,13 +499,16 @@ export default function GovernanceDeskPage({
 
                 {/* Direct Desk Sidebar */}
                 <aside className="space-y-6 lg:col-span-5">
-                  <div className="rounded-3xl border border-[#0A3A6B]/20 bg-gradient-to-br from-[#0A3A6B] via-[#063154] to-[#042F47] p-7 text-white shadow-[0_22px_50px_-24px_rgba(4,47,71,0.5)] sm:p-8 dark:border-[#1E4F66]">
+                  <div className="rounded-3xl border border-[#0A3A6B]/20 bg-[#072C4C] p-7 text-white shadow-[0_22px_50px_-24px_rgba(4,47,71,0.5)] sm:p-8 dark:border-[#1E4F66]">
                     <p className="font-mono text-[11px] font-bold tracking-[0.14em] text-[#F5C533] uppercase">
                       Direct Desk Contact
                     </p>
                     <h3 className="mt-2 font-heading text-2xl font-extrabold text-white">
                       {FIRM.brand} Research Desk
                     </h3>
+                    <p className="mt-1.5 font-mono text-[11px] text-[#A9CF38]">
+                      SEBI RA: {FIRM.sebiReg}
+                    </p>
                     <div className="mt-6 space-y-4 text-sm text-[#D4E4EF]">
                       <p className="flex items-start gap-3">
                         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/12 text-[#A9CF38]">
@@ -523,7 +528,15 @@ export default function GovernanceDeskPage({
                         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/12 text-[#A9CF38]">
                           <MapPin strokeWidth={1.8} className="h-4 w-4" />
                         </span>
-                        <span className="pt-1.5">{FIRM.office}</span>
+                        <span className="pt-1 leading-relaxed">
+                          <strong className="block font-semibold text-white">
+                            {FIRM.registeredName}
+                          </strong>
+                          {FIRM.office}
+                          <span className="mt-1 block font-mono text-[11px] text-[#9EC0D6]">
+                            CIN: {FIRM.cin}
+                          </span>
+                        </span>
                       </p>
                     </div>
                   </div>
@@ -827,11 +840,11 @@ export default function GovernanceDeskPage({
                   <div className="mt-5 space-y-4">
                     <div className="rounded-2xl border border-[#D4E3F3] bg-[#F4F8FD] p-5 dark:border-[#173E56] dark:bg-[#0B2233]/85">
                       <p className="font-mono text-[11px] font-bold tracking-[0.12em] text-[#0A3A6B] uppercase dark:text-[#8CC4FF]">
-                        Proprietary Quantitative Screening &amp; Human Validation
+                        Proprietary Quantitative Research Models &amp; Human Validation
                       </p>
                       <p className="mt-2 font-prose text-[13.5px] leading-[1.75] text-[#2A3D4F] dark:text-[#C7DCE5]">
-                        ARHAM QUANT utilizes proprietary quantitative screening models and
-                        data-processing tools to filter and rank equities and ETFs across
+                        ARHAM QUANT utilizes proprietary quantitative research models and
+                        data-processing tools to evaluate and rank equities and ETFs across
                         fundamental, valuation, risk, and market-signal parameters, paired with
                         structured human analyst validation.
                       </p>
@@ -1309,7 +1322,7 @@ export default function GovernanceDeskPage({
           previewItems={[
             {
               title: 'AI & Quantitative Tool Usage',
-              subtitle: 'Proprietary screening disclosure, human oversight, and confidentiality.',
+              subtitle: 'Proprietary quantitative models, human oversight, and confidentiality.',
               dotClass: 'bg-[#0A3A6B] dark:bg-[#8CC4FF]',
               onClick: () => goToDeskTab('disclosures'),
             },
@@ -1389,7 +1402,7 @@ export default function GovernanceDeskPage({
             },
             {
               title: 'Back to Home',
-              subtitle: 'Return to our Research Approach, Research Journey, and FORT framework.',
+              subtitle: 'Return to our Research Approach, Research Process, and FORT framework.',
               dotClass: 'bg-[#0F766E] dark:bg-[#5EEAD4]',
               onClick: () => onNavigate('home'),
             },

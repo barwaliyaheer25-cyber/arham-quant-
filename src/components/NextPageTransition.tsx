@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowDown, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { NovaButton, STUDIO_EASE } from './MotionPrimitives';
 
 export interface NextPagePreviewItem {
@@ -225,7 +225,7 @@ export default function NextPageTransition({
   return (
     <>
       <section className={`relative text-[#0D2236] dark:text-white ${sectionClassName}`}>
-        <div className="mx-auto max-w-[1360px] px-4 py-14 sm:px-10 sm:py-20">
+        <div className="mx-auto max-w-[1360px] px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
           {/* Optional Editorial Closing Summary Row */}
           {(currentEyebrow || currentHeadline || currentSummary) && (
             <div className="flex flex-col items-start justify-between gap-6 border-b border-[#CADBEB]/85 pb-10 lg:flex-row lg:items-end lg:gap-10 dark:border-[#194356]/85">
@@ -263,40 +263,15 @@ export default function NextPageTransition({
           <div
             className={`${currentHeadline || currentSummary ? 'mt-8 sm:mt-10' : ''} group/portal relative overflow-hidden rounded-3xl border border-[#C6D9EA] bg-white/95 shadow-[0_24px_56px_-26px_rgba(10,58,107,0.18)] transition-colors duration-300 hover:border-[#2B7A34]/45 dark:border-[#1B4A5F] dark:bg-[#071D2B]/95 dark:shadow-[0_28px_64px_-28px_rgba(0,0,0,0.75)] dark:hover:border-[#F5B800]/45`}
           >
-            {/* Top Metadata Strip (Clean Unboxed Typography, Zero Numbering) */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E0EBF4] px-6 py-4 sm:px-9 dark:border-[#153C4E]">
-              <div className="flex flex-wrap items-center gap-2.5 font-mono text-[11px] font-semibold text-[#557585] dark:text-[#93B3C0]">
-                <span className="text-[#2B7A34] dark:text-[#7CD649]">{nextSectionLabel}</span>
-                <span aria-hidden="true">·</span>
-                <span>
-                  {entering
-                    ? `Opening ${nextPageTitle}…`
-                    : overscrollProgress > 0
-                      ? 'Keep scrolling to continue'
-                      : atBottom
-                        ? 'Keep scrolling down or click to continue'
-                        : 'Scroll to the end of the page or click to continue'}
-                </span>
-              </div>
-
-              <div className="flex items-center gap-2 font-mono text-[11px] font-semibold text-[#0A3A6B] tabular-nums dark:text-[#F5B800]">
-                {overscrollProgress > 0 ? (
-                  <span>{pctDisplay}%</span>
-                ) : (
-                  <span className="inline-flex items-center gap-1.5 text-[#557585] dark:text-[#93B3C0]">
-                    <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Continue reading</span>
-                  </span>
-                )}
-              </div>
-            </div>
-
             {/* Main 2-Column Asymmetric Content Split */}
             <div className="grid items-stretch lg:grid-cols-12">
               {/* Left: Primary Next-Section Invitation */}
               <div className="flex flex-col justify-between p-6 sm:p-9 lg:col-span-7 lg:border-r lg:border-[#E0EBF4] dark:lg:border-[#153C4E]">
                 <div>
-                  <h3 className="font-heading text-[clamp(1.65rem,3vw,2.6rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-[#0A3A6B] dark:text-white">
+                  <p className="font-mono text-[11px] font-bold tracking-[0.14em] text-[#2B7A34] uppercase dark:text-[#7CD649]">
+                    {nextSectionLabel}
+                  </p>
+                  <h3 className="mt-3 font-heading text-[clamp(1.65rem,3vw,2.6rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-[#0A3A6B] dark:text-white">
                     {nextPageTitle}
                   </h3>
                   <p className="editorial-body mt-3.5 max-w-[52ch]">{nextPageSubtitle}</p>
@@ -311,9 +286,6 @@ export default function NextPageTransition({
                     onClick={triggerNext}
                     className="w-full sm:w-auto"
                   />
-                  <span className="font-prose text-xs text-[#5B7187] dark:text-[#8EAAB7]">
-                    Scroll past the bottom to advance automatically.
-                  </span>
                 </div>
               </div>
 
@@ -358,7 +330,7 @@ export default function NextPageTransition({
                   transform: `scaleX(${visualProgress})`,
                   transformOrigin: 'left center',
                 }}
-                className="h-full w-full bg-gradient-to-r from-[#F5B800] via-[#3E9B45] to-[#0A3A6B] transition-transform duration-150 ease-out dark:from-[#F5B800] dark:via-[#7CD649] dark:to-[#5EEAD4]"
+                className="h-full w-full bg-[#2B7A34] transition-transform duration-150 ease-out dark:bg-[#F5B800]"
               />
             </div>
           </div>
@@ -396,7 +368,7 @@ export default function NextPageTransition({
                     transform: `scaleX(${Math.max(0.04, overscrollProgress)})`,
                     transformOrigin: 'left center',
                   }}
-                  className="h-full w-full bg-gradient-to-r from-[#F5B800] via-[#3E9B45] to-[#0A3A6B] transition-transform duration-100 ease-out dark:from-[#F5B800] dark:via-[#7CD649] dark:to-[#5EEAD4]"
+                  className="h-full w-full bg-[#2B7A34] transition-transform duration-100 ease-out dark:bg-[#F5B800]"
                 />
               </div>
             </div>

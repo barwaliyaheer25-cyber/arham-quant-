@@ -807,7 +807,7 @@ export default function MonteCarloSimulator() {
               <div className="mt-3">
                 <div className="h-2 w-full overflow-hidden rounded-full bg-[#DCE7EE] dark:bg-[#102E3D]">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#0A3A6B] to-[#3E9B45] transition-all duration-150 dark:from-[#F5B800] dark:to-[#7CD649]"
+                    className="h-full rounded-full bg-[#0A3A6B] transition-all duration-150 dark:bg-[#F5B800]"
                     style={{ width: `${progressPct}%` }}
                   />
                 </div>

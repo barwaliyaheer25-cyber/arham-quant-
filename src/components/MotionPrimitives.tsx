@@ -161,7 +161,7 @@ export function ScrollProgressBar() {
   return (
     <motion.div
       style={{ scaleX, transformOrigin: '0% 50%' }}
-      className="pointer-events-none absolute right-0 bottom-0 left-0 h-[2px] bg-gradient-to-r from-[#F5B800] via-[#63B631] to-[#2DD4BF]"
+      className="pointer-events-none absolute right-0 bottom-0 left-0 h-[2px] bg-[#2B7A34] dark:bg-[#F5B800]"
       aria-hidden="true"
     />
   );

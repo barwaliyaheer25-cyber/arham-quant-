@@ -115,8 +115,8 @@ export default function App() {
 
             {page === 'portfolio' && (
               <div className="min-h-[84vh] bg-transparent pb-20 text-[#052436] sm:pb-24 dark:text-[#F4F9FA]">
-                <section className="bg-arham-hero-glow border-b border-[#CBE0E8]/80 dark:border-[#143748]/80">
-                  <div className="mx-auto max-w-[1360px] px-4 pt-10 pb-8 sm:px-10 sm:pt-18 sm:pb-10">
+                <section className="border-b border-[#D8E5F0] bg-white dark:border-[#143748] dark:bg-[#04131E]">
+                  <div className="mx-auto max-w-[1360px] px-5 pt-12 pb-10 sm:px-8 sm:pt-16 sm:pb-12 lg:px-12">
                     <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                       <div>
                         <HeroEntrance delay={0.04}>
@@ -155,7 +155,7 @@ export default function App() {
                   </div>
                 </section>
 
-                <div className="mx-auto max-w-[1360px] px-4 pt-8 sm:px-10 sm:pt-12">
+                <div className="mx-auto max-w-[1360px] px-5 pt-10 sm:px-8 sm:pt-14 lg:px-12">
                   {user ? (
                     <PortfolioReviewTool onNavigate={navigate} />
                   ) : (
@@ -234,9 +234,9 @@ export default function App() {
         }}
       />
 
-      {/* Institutional Navy-Gradient Footer */}
-      <footer className="relative z-10 rounded-t-[28px] border-t border-white/10 bg-gradient-to-br from-[#0A3A6B] via-[#062D4E] to-[#042138] text-white shadow-[0_-18px_48px_-28px_rgba(4,47,71,0.4)] sm:rounded-t-[36px]">
-        <div className="mx-auto max-w-[1360px] px-4 pt-12 pb-24 sm:px-10 sm:pt-16 sm:pb-20">
+      {/* Institutional Navy Footer */}
+      <footer className="relative z-10 rounded-t-[28px] border-t border-white/10 bg-[#062845] text-white shadow-[0_-18px_48px_-28px_rgba(4,47,71,0.4)] sm:rounded-t-[36px]">
+        <div className="mx-auto max-w-[1360px] px-5 pt-14 pb-24 sm:px-8 sm:pt-18 sm:pb-20 lg:px-12">
           <div className="grid gap-10 lg:grid-cols-12">
             <div className="lg:col-span-4">
               <ArhamLogo size="md" surface="dark" />
@@ -244,13 +244,18 @@ export default function App() {
                 {FIRM.tagline}
               </p>
               <p className="mt-3 max-w-sm font-prose text-[13.5px] font-normal leading-[1.8] text-[#C6DAE8]">
-                Independent SEBI-registered equity and ETF research combining quantitative
-                screening with analyst-led qualitative validation. Research only—no fund custody or
+                Independent SEBI-registered equity and ETF research combining quantitative research
+                and models with analyst-led qualitative validation. Research only—no fund custody or
                 trade execution.
               </p>
               <p className="mt-4 inline-flex flex-wrap items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 font-mono text-[11px] font-medium text-[#A9CF38]">
                 SEBI RA: {FIRM.sebiReg} · BSE: {FIRM.bseEnlistment}
               </p>
+              <div className="mt-4 space-y-1 font-prose text-[12px] leading-relaxed text-[#A8C4D8]">
+                <p className="font-semibold text-[#E4EFF7]">{FIRM.registeredName}</p>
+                <p>{FIRM.office}</p>
+                <p className="font-mono text-[10.5px] text-[#8FAEC4]">CIN: {FIRM.cin}</p>
+              </div>
             </div>
 
             <div className="grid grid-cols-2 gap-8 text-xs sm:grid-cols-3 lg:col-span-8">

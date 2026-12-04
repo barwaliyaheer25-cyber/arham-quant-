@@ -1,6 +1,5 @@
 import type { CSSProperties } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { FIRM } from '../data/researchData';
 import { NavigateFn } from '../types/navigation';
 import {
   DrawRule,
@@ -60,7 +59,8 @@ const JOURNEY_STAGES: JourneyStage[] = [
   {
     step: '01',
     title: 'Define & Scan',
-    description: 'Establish the investible universe and apply quantitative filters.',
+    description:
+      'Define the investible universe and use initial quantitative filters to identify companies worth researching.',
     chipClass: 'bg-[#EAF1FB] text-[#0A3A6B] dark:bg-[#122A45] dark:text-[#8CC4FF]',
     topBorderClass: 'border-t-[#0A3A6B] dark:border-t-[#8CC4FF]',
   },
@@ -68,7 +68,7 @@ const JOURNEY_STAGES: JourneyStage[] = [
     step: '02',
     title: 'Quantitative Research',
     description:
-      'Measure relevant FORT indicators to compare companies, filter the universe, and shortlist opportunities.',
+      'Evaluate shortlisted companies using FORT indicators to measure their fundamentals, outlook, risk, and triggers.',
     chipClass: 'bg-[#EAF6E8] text-[#2B7A34] dark:bg-[#12301F] dark:text-[#7CD649]',
     topBorderClass: 'border-t-[#3E9B45] dark:border-t-[#7CD649]',
   },
@@ -206,16 +206,15 @@ const FORT_CATEGORIES: FortCategory[] = [
     qualLabelClass: 'text-[#9E2B2B] dark:text-[#FCA5A5]',
     qualDotClass: 'bg-[#B98A00] dark:bg-[#F5B800]',
     listTextClass: 'text-[#3A2B30] dark:text-[#DFCFD3]',
-    coreBoxClass: '',
-    coreLabelClass: '',
-    coreTextClass: '',
-    noteBoxClass:
-      'border-[#EED2D2] bg-white/80 dark:border-[#4A2630] dark:bg-[#190D11]/75',
-    noteTextClass: 'text-[#5A3D42] dark:text-[#CFAEB5]',
+    coreBoxClass:
+      'border-[#E7BABA] bg-white/90 dark:border-[#6A3240] dark:bg-[#190D11]/85',
+    coreLabelClass: 'text-[#9E2B2B] dark:text-[#FCA5A5]',
+    coreTextClass: 'text-[#0D2236] dark:text-[#F4F9FA]',
+    noteBoxClass: '',
+    noteTextClass: '',
     quantitative: [
       'Beta and standard deviation',
       'Maximum drawdown and downside deviation',
-      'Sharpe and Sortino',
       'P/E, P/B, and EV/EBITDA relative to history and peers',
       'PEG and valuation-implied growth',
     ],
@@ -225,8 +224,8 @@ const FORT_CATEGORIES: FortCategory[] = [
       'Multiple-compression and downside risk',
       'Margin of safety',
     ],
-    additionalNote:
-      'Business, financial, and governance risks are also considered under Fundamentals.',
+    coreQuestion:
+      'Is the current market price justified by the company’s growth prospects, and what downside risk could investors face if expectations are not met?',
   },
   {
     id: 'fort-investment-trigger',
@@ -309,14 +308,11 @@ export default function HomePage({ onNavigate }: HomePageProps) {
 
   return (
     <div className="overflow-x-clip bg-transparent text-[#0D2236] dark:text-[#F4F9FA]">
-      {/* ── SECTION 1: HOMEPAGE HERO (Original ARHAM QUANT Hero Glow, Typography & Proportions) ── */}
-      <section className="bg-arham-hero-glow relative border-b border-[#DCE6F0]/80 pt-10 pb-16 sm:pt-20 sm:pb-22 dark:border-[#143748]/80">
-        <div className="relative z-10 mx-auto max-w-[1360px] px-4 sm:px-10">
+      {/* ── SECTION 1: HOMEPAGE HERO ── */}
+      <section className="relative border-b border-[#D8E5F0] bg-white py-12 sm:py-16 lg:flex lg:min-h-[calc(100vh-72px)] lg:items-center lg:py-20 dark:border-[#143748] dark:bg-[#031018]">
+        <div className="relative z-10 mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-12">
           <HeroEntrance delay={0.04}>
-            <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-4">
-              <span className="inline-flex items-center rounded-full border border-[#E6D08A]/75 bg-[#FFF6DC] px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.14em] text-[#9A7200] uppercase dark:border-[#F5B800]/30 dark:bg-[#2B2410] dark:text-[#F5B800]">
-                {FIRM.brand} · {FIRM.tagline}
-              </span>
+            <div className="flex flex-wrap items-center justify-end gap-2 sm:gap-4">
               <span className="font-mono text-[10.5px] font-medium tracking-[0.06em] text-[#62748A] uppercase sm:text-[11px] dark:text-[#95B4C2]">
                 SEBI Registered Research Analyst · BSE Enlisted
               </span>
@@ -325,10 +321,10 @@ export default function HomePage({ onNavigate }: HomePageProps) {
 
           <div className="mt-6 sm:mt-8">
             <TextReveal immediate delay={0.1}>
-              <h1 className="max-w-[16ch] font-heading text-[clamp(2.25rem,6vw,5rem)] font-extrabold leading-[1.04] tracking-[-0.04em] text-[#0A3A6B] dark:text-[#F4F9FA]">
-                Beyond the numbers.{' '}
+              <h1 className="max-w-[18ch] font-heading text-[clamp(2.25rem,6vw,5rem)] font-extrabold leading-[1.04] tracking-[-0.04em] text-[#0A3A6B] dark:text-[#F4F9FA]">
+                Research. Clarity.{' '}
                 <span className="inline-block text-[#2B7A34] dark:text-[#F5B800]">
-                  Into the business.
+                  Conviction.
                 </span>
               </h1>
             </TextReveal>
@@ -338,11 +334,19 @@ export default function HomePage({ onNavigate }: HomePageProps) {
 
           <div className="mt-7 max-w-[46rem] space-y-6 sm:mt-9 sm:space-y-7">
             <HeroEntrance delay={0.26}>
-              <p className="editorial-lead">
-                ARHAM QUANT combines quantitative screening with analyst-led research to evaluate
-                investment opportunities through business fundamentals, growth prospects, valuation,
-                and market signals.
-              </p>
+              <div className="space-y-4">
+                <p className="editorial-lead">
+                  Markets move on numbers, narratives, and expectations. We look beyond the noise.
+                </p>
+                <p className="editorial-body">
+                  At Arham Quant, quantitative precision meets fundamental research to uncover
+                  opportunities, assess risks, and identify what the market may be overlooking.
+                </p>
+                <p className="editorial-body">
+                  Our systematic, independent, evidence-led process turns complexity into
+                  clarity—and clarity into conviction.
+                </p>
+              </div>
             </HeroEntrance>
 
             <HeroEntrance delay={0.32}>
@@ -367,24 +371,23 @@ export default function HomePage({ onNavigate }: HomePageProps) {
 
             <HeroEntrance delay={0.38}>
               <p className="font-mono text-[11px] leading-relaxed text-[#557585] dark:text-[#8EAAB7]">
-                Independent research only. No fund custody, no trade execution, and no assured
-                returns.
+                Independent research. Evidence-led insights. Disciplined investment decisions.
               </p>
             </HeroEntrance>
           </div>
         </div>
       </section>
 
-      {/* ── SECTION 2: ABOUT ARHAM QUANT & RESEARCH APPROACH (Soft Sky Contrast Band) ── */}
+      {/* ── SECTION 2: ABOUT ARHAM QUANT & RESEARCH APPROACH ── */}
       <section
         id="how-we-research"
-        className="border-b border-[#D5E3F1] bg-[#EAF1FB]/65 py-14 sm:py-20 dark:border-[#143748]/80 dark:bg-[#061A28]/80"
+        className="border-b border-[#D5E3F1] bg-[#F2F6FA] py-16 sm:py-20 lg:py-24 dark:border-[#143748] dark:bg-[#061A28]"
       >
-        <div className="mx-auto max-w-[1360px] px-4 sm:px-10">
+        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
           <div className="max-w-[50rem]">
             <ScrollReveal y={14}>
               <span className="inline-flex items-center rounded-full border border-[#E6D08A]/75 bg-[#FFF6DC] px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.14em] text-[#9A7200] uppercase dark:border-[#F5B800]/30 dark:bg-[#2B2410] dark:text-[#F5B800]">
-                About ARHAM QUANT · How We Research
+                How We Research
               </span>
             </ScrollReveal>
             <TextReveal delay={0.08} className="mt-4">
@@ -394,9 +397,9 @@ export default function HomePage({ onNavigate }: HomePageProps) {
             </TextReveal>
             <ScrollReveal delay={0.14} y={12}>
               <p className="editorial-lead mt-4">
-                ARHAM QUANT brings together quantitative screening and qualitative fundamental
-                research to evaluate businesses, understand their prospects, and identify the
-                factors that may influence an investment view.
+                ARHAM QUANT brings together quantitative research and models with qualitative
+                fundamental research to evaluate businesses, understand their prospects, and
+                identify the factors that may influence an investment view.
               </p>
             </ScrollReveal>
           </div>
@@ -407,7 +410,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
             <div className="lg:col-span-5">
               <ScrollReveal y={14}>
                 <p className="font-mono text-[11px] font-bold tracking-[0.14em] text-[#2B7A34] uppercase dark:text-[#7CD649]">
-                  Research Approach
+                  Our Approach
                 </p>
                 <h3 className="mt-3 font-heading text-[clamp(1.5rem,2.6vw,2.2rem)] font-extrabold leading-[1.12] tracking-[-0.025em] text-[#0A3A6B] dark:text-[#F4F9FA]">
                   Screen with data. Validate with understanding.
@@ -436,31 +439,36 @@ export default function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* ── SECTION 3: RESEARCH JOURNEY — FIVE HORIZONTAL CARDS ── */}
+      {/* ── SECTION 3: RESEARCH PROCESS — FIVE HORIZONTAL CARDS ── */}
       <section
         id="research-journey"
-        className="border-b border-[#DCE6F0]/80 bg-white/90 py-14 sm:py-20 dark:border-[#143748]/80 dark:bg-[#04131E]"
+        className="border-b border-[#D8E5F0] bg-white py-16 sm:py-20 lg:py-24 dark:border-[#143748] dark:bg-[#04131E]"
       >
-        <div className="mx-auto max-w-[1360px] px-4 sm:px-10">
+        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
           <div className="max-w-[46rem]">
             <ScrollReveal y={14}>
               <span className="inline-flex items-center rounded-full border border-[#BBD4F0] bg-[#EAF1FB] px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.14em] text-[#0A3A6B] uppercase dark:border-[#1F4B6E] dark:bg-[#0E2840] dark:text-[#8CC4FF]">
-                Research Journey
+                Research Process
               </span>
             </ScrollReveal>
             <TextReveal delay={0.08} className="mt-4">
               <h2 className="font-heading text-[clamp(1.75rem,3.2vw,2.65rem)] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#0A3A6B] dark:text-[#F4F9FA]">
-                Five ordered stages from screening to ongoing review.
+                From Screening to Conviction.
               </h2>
             </TextReveal>
+            <ScrollReveal delay={0.14} y={12}>
+              <p className="editorial-lead mt-3">
+                Five stages. One disciplined research process. FORT at every step.
+              </p>
+            </ScrollReveal>
           </div>
 
           <ul
-            className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5"
-            aria-label="Research journey stages"
+            className="mt-8 grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-5"
+            aria-label="Research process stages"
           >
             {JOURNEY_STAGES.map((stage, idx) => (
-              <ScrollReveal key={stage.step} delay={idx * 0.05} y={16}>
+              <ScrollReveal key={stage.step} delay={idx * 0.05} y={16} className="h-full">
                 <li
                   className={`flex h-full flex-col justify-between rounded-2xl border border-[#D4E2EE] border-t-[3px] bg-white p-5 shadow-[0_12px_28px_-20px_rgba(10,58,107,0.14)] transition-transform duration-300 hover:-translate-y-1 sm:p-6 dark:border-[#1A4356] dark:bg-[#071D2B] ${stage.topBorderClass}`}
                 >
@@ -480,22 +488,22 @@ export default function HomePage({ onNavigate }: HomePageProps) {
           <ScrollReveal delay={0.14} y={12}>
             <div className="mt-6 rounded-2xl border border-[#E7D49A] bg-[#FFF6DC] px-6 py-4 dark:border-[#F5B800]/35 dark:bg-[#241E0E]/85">
               <p className="font-heading text-sm font-bold tracking-[-0.01em] text-[#8E6900] sm:text-base dark:text-[#F5B800]">
-                FORT is applied throughout the journey—not added as a final scorecard.
+                FORT is applied throughout the process—not added as a final scorecard.
               </p>
             </div>
           </ScrollReveal>
         </div>
       </section>
 
-      {/* ── SECTION 4: FORT — ARHAM SECURE STYLE STICKY CARD STACK SCROLL ── */}
+      {/* ── SECTION 4: FORT — STICKY CARD STACK SCROLL ── */}
       <section
         id="fort-framework"
-        className="border-b border-[#DCE6F0]/80 bg-[#F4F8FB] py-16 sm:py-24 dark:border-[#143748]/80 dark:bg-[#031018]"
+        className="border-b border-[#D8E5F0] bg-[#F4F8FB] py-16 sm:py-20 lg:py-24 dark:border-[#143748] dark:bg-[#031018]"
       >
-        <div className="mx-auto max-w-[1360px] px-4 sm:px-10">
+        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
           <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] lg:gap-14 xl:gap-16">
-            {/* LEFT ASIDE: Sticky Editorial Intro (mirrors arhamsecure.com .wi-aside) */}
-            <div className="lg:sticky lg:top-[112px]">
+            {/* LEFT ASIDE: Sticky Editorial Intro */}
+            <div className="lg:sticky lg:top-[104px]">
               <ScrollReveal y={14}>
                 <span className="inline-flex items-center rounded-full border border-[#CBE3C8] bg-[#EAF6E8] px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.14em] text-[#2B7A34] uppercase dark:border-[#214D34] dark:bg-[#102B1D] dark:text-[#7CD649]">
                   FORT Framework
@@ -513,10 +521,9 @@ export default function HomePage({ onNavigate }: HomePageProps) {
 
               <ScrollReveal delay={0.14} y={12}>
                 <p className="editorial-lead mt-4 max-w-[44ch]">
-                  We use FORT—Fundamental Soundness, Growth Outlook, Market Risk, and Investment
-                  Trigger—as a practical research framework. It helps organize the questions we ask
-                  about a business, its growth prospects, valuation, risks, and potential
-                  developments.
+                  FORT brings structure to our research by connecting financial evidence, business
+                  context, market conditions, and emerging opportunities into a disciplined
+                  investment view.
                 </p>
               </ScrollReveal>
 
@@ -528,7 +535,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
               </ScrollReveal>
             </div>
 
-            {/* RIGHT STACK: Pure CSS Sticky Stacking Cards (mirrors arhamsecure.com .wi-stack + .wi-card) */}
+            {/* RIGHT STACK: Pure CSS Sticky Stacking Cards */}
             <div className="grid gap-7 pb-6">
               {FORT_CATEGORIES.map((category, idx) => (
                 <article
@@ -540,7 +547,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
                       zIndex: idx + 1,
                     } as CSSProperties
                   }
-                  className={`sticky top-[calc(76px+var(--i)*10px)] flex flex-col justify-between rounded-2xl border p-6 shadow-[0_-18px_40px_-28px_rgba(3,42,55,0.34)] transition-shadow duration-300 sm:p-7 lg:top-[calc(94px+var(--i)*18px)] lg:p-8 dark:shadow-[0_-18px_42px_-24px_rgba(0,0,0,0.85)] ${category.cardSurfaceClass}`}
+                  className={`sticky top-[calc(80px+var(--i)*10px)] flex flex-col justify-between rounded-2xl border p-6 shadow-[0_-18px_40px_-28px_rgba(3,42,55,0.34)] transition-shadow duration-300 sm:p-7 lg:top-[calc(88px+var(--i)*16px)] lg:p-8 dark:shadow-[0_-18px_42px_-24px_rgba(0,0,0,0.85)] ${category.cardSurfaceClass}`}
                 >
                   {/* Card Meta + Heading with Refined Uppercase F / O / R / T Initial */}
                   <div>
@@ -638,9 +645,9 @@ export default function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* ── SECTION 5: ROLE OF FORT (Original Deep Navy Gradient Contrast Band) ── */}
-      <section className="bg-gradient-to-br from-[#0A3A6B] via-[#063154] to-[#042F47] py-14 text-white sm:py-20">
-        <div className="mx-auto max-w-[1360px] px-4 sm:px-10">
+      {/* ── SECTION 5: ROLE OF FORT ── */}
+      <section className="bg-[#072C4C] py-16 text-white sm:py-20 lg:py-24">
+        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
           <ScrollReveal y={16}>
             <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-6">
@@ -668,18 +675,18 @@ export default function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* ── SECTION 6: CONSISTENCY & DISCIPLINE (Original Mint · Sky · Cream Cards) ── */}
-      <section className="border-b border-[#DCE6F0]/80 bg-[#F4F8F5] py-14 sm:py-20 dark:border-[#143748]/80 dark:bg-[#051722]">
-        <div className="mx-auto max-w-[1360px] px-4 sm:px-10">
+      {/* ── SECTION 6: CONSISTENCY & DISCIPLINE ── */}
+      <section className="border-b border-[#D8E5F0] bg-[#F4F8F5] py-16 sm:py-20 lg:py-24 dark:border-[#143748] dark:bg-[#051722]">
+        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
           <ScrollReveal y={14}>
             <span className="inline-flex items-center rounded-full border border-[#BBD4F0] bg-[#EAF1FB] px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.14em] text-[#0A3A6B] uppercase dark:border-[#1F4B6E] dark:bg-[#0E2840] dark:text-[#8CC4FF]">
               Consistency &amp; Discipline
             </span>
           </ScrollReveal>
 
-          <div className="mt-6 grid gap-5 md:grid-cols-3">
+          <div className="mt-6 grid items-stretch gap-5 md:grid-cols-3">
             {CONSISTENCY_POINTS.map((point, idx) => (
-              <ScrollReveal key={point.title} delay={idx * 0.06} y={14}>
+              <ScrollReveal key={point.title} delay={idx * 0.06} y={14} className="h-full">
                 <SpotlightCard
                   className={`flex h-full flex-col rounded-2xl border p-6 shadow-[0_12px_30px_-20px_rgba(10,58,107,0.12)] transition-transform duration-300 hover:-translate-y-0.5 sm:p-7 ${point.cardTint}`}
                 >
@@ -694,14 +701,9 @@ export default function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* ── SECTION 7: CLOSING & SMOOTH NEXT-PAGE PORTAL (Home → Products & Matrix) ── */}
+      {/* ── SECTION 7: SMOOTH NEXT-PAGE PORTAL (Home → Products & Matrix) ── */}
       <NextPageTransition
         key="home-to-products"
-        currentEyebrow={FIRM.brand}
-        currentHeadline="Research. Clarity. Conviction."
-        currentSummary="Our objective is to make research structured, consistent, and evidence-led. FORT helps structure questions, challenge assumptions, and reduce avoidable research errors. It does not eliminate risk or assure investment outcomes."
-        secondaryCtaLabel="Make an Enquiry"
-        onSecondary={() => onNavigate('desk', { deskTab: 'enquire' })}
         nextSectionLabel="Up Next · Research Products"
         nextPageTitle="SANKALP, EDGE & SHIFT"
         nextPageSubtitle="Explore our three structured research products side by side, review client deliverables, and take the interactive Product Matcher Quiz."
@@ -709,20 +711,20 @@ export default function HomePage({ onNavigate }: HomePageProps) {
         onNext={() => onNavigate('mandates', { mandatesTab: 'services' })}
         previewItems={[
           {
-            title: 'SANKALP · Stock-SIP',
-            subtitle: 'Disciplined 36-month direct equity investing with capital recycling.',
+            title: 'SANKALP · Monthly Compounders',
+            subtitle: 'One fundamentally researched stock each month for long-term wealth compounding.',
             dotClass: 'bg-[#2B7A34] dark:bg-[#7CD649]',
             onClick: () => onNavigate('mandates', { mandatesTab: 'services' }),
           },
           {
-            title: 'EDGE · Focused Growth',
-            subtitle: 'Up to 15 growth businesses validated by fundamentals and market strength.',
+            title: 'EDGE · Fundamentum Growth',
+            subtitle: 'Up to 15 stocks combining fundamental strength with price momentum.',
             dotClass: 'bg-[#0A3A6B] dark:bg-[#8CC4FF]',
             onClick: () => onNavigate('mandates', { mandatesTab: 'services' }),
           },
           {
-            title: 'SHIFT · Sector ETF Rotation',
-            subtitle: 'Data-driven rotation across liquid sector ETFs as leadership evolves.',
+            title: 'SHIFT · Value & Contrarian',
+            subtitle: 'Data-driven value and contrarian sector allocation through liquid ETFs.',
             dotClass: 'bg-[#D39B12] dark:bg-[#F5B800]',
             onClick: () => onNavigate('mandates', { mandatesTab: 'services' }),
           },

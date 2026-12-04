@@ -21,10 +21,13 @@ export const FIRM = {
   email: 'research@example.com', // [EDIT]
   phone: '+91 00000 00000', // [EDIT]
   hours: 'Mon – Fri, 9:30 AM – 6:00 PM IST', // [EDIT]
-  registeredName: '[Registered Entity Name]', // [EDIT]
-  sebiReg: 'INH000000000', // [EDIT] SEBI Research Analyst registration no.
+  registeredName: 'ARHAM QUANT RESEARCH PRIVATE LIMITED',
+  sebiReg: 'INH000032832',
+  cin: 'U66190GJ2011PTC066522 (formerly listed under U51109GJ2011PTC066522)',
   bseEnlistment: '0000', // [EDIT] BSE enlistment no.
-  office: '[Registered office address, City, State – PIN]', // [EDIT]
+  office: 'U-8, Jolly Plaza, Athwagate, Surat, Gujarat – 395001',
+  registrationStatus:
+    'Registered as Research Analyst with SEBI having registration number INH000032832.',
   complianceOfficer: '[Name] · compliance@example.com', // [EDIT]
   grievance: '[Name] · grievance@example.com · +91 00000 00000', // [EDIT]
 };
@@ -40,13 +43,13 @@ export const RESEARCH_JOURNEY: ResearchJourneyStage[] = [
     step: '01',
     title: 'Define & Scan',
     summary:
-      'Set the investable universe, apply liquidity and governance hygiene filters, and surface candidates aligned with strategy criteria.',
+      'Define the investible universe and use initial quantitative filters to identify companies worth researching.',
   },
   {
     step: '02',
     title: 'Quantitative Research',
     summary:
-      'Measure financial quality, earnings trajectory, valuation context, risk metrics, and market signals consistently across companies.',
+      'Evaluate shortlisted companies using FORT indicators to measure their fundamentals, outlook, risk, and triggers.',
   },
   {
     step: '03',
@@ -140,7 +143,8 @@ export const FORT_FRAMEWORK: FortPillarDetail[] = [
     letter: 'R',
     name: 'Risk',
     shortDesc: 'Valuation discipline, downside sensitivity, and market-related risk.',
-    coreQuestion: 'Does the price adequately reflect the business, its prospects, and its risks?',
+    coreQuestion:
+      'Is the current market price justified by the company’s growth prospects, and what downside risk could investors face if expectations are not met?',
     purpose:
       'Focuses on valuation comfort and market-related risk—evaluating whether prevailing market pricing leaves room for error or exposes capital to multiple compression.',
     accentLight: '#B98A00',
@@ -149,7 +153,6 @@ export const FORT_FRAMEWORK: FortPillarDetail[] = [
     quantIndicators: [
       'Beta, standard deviation, and downside deviation',
       'Historical maximum drawdown behavior',
-      'Risk-adjusted return ratios (Sharpe and Sortino)',
       'Valuation multiples versus sector peers and history',
       'PEG ratio and market-implied growth expectations',
     ],
@@ -159,8 +162,6 @@ export const FORT_FRAMEWORK: FortPillarDetail[] = [
       'Vulnerability to valuation multiple compression',
       'Downside profile and margin of safety',
     ],
-    scopeNote:
-      'Focuses strictly on valuation and market-related risk; business, financial, and governance risks sit within Fundamentals.',
   },
   {
     letter: 'T',
@@ -1466,14 +1467,18 @@ export interface ResearchService {
   id: 'shift' | 'edge' | 'sankalp';
   number: string;
   name: 'SANKALP' | 'EDGE' | 'SHIFT';
+  subHeading?: string;
   shortSummary: string;
   tag: string;
   subtitle: string;
+  intendedRoleLabel?: string;
   intendedRole: string;
   riskLevel: string;
   horizon: string;
   deployment: string;
   text: string;
+  paragraphs?: string[];
+  featuresLabel?: string;
   features: string[];
   coverage: string[];
   stats: { k: string; v: string }[];
@@ -1485,43 +1490,43 @@ export const SERVICES: ResearchService[] = [
     id: 'sankalp',
     number: '01',
     name: 'SANKALP',
-    shortSummary: 'A disciplined stock-SIP approach to long-term investing.',
-    tag: 'Disciplined stock-SIP research for long-term equity investing',
-    subtitle: 'Structured 36-month monthly stock accumulation with valuation discipline and capital recycling',
+    shortSummary: 'One stock each month. Selected for long-term compounding.',
+    tag: 'Monthly stock recommendation focused on long-term compounding',
+    subtitle: 'One carefully researched stock each month backed by fundamentals and valuation discipline',
     intendedRole:
-      'Designed as a steady, recurring direct-equity core for investors who prefer systematic monthly investing over lump-sum timing.',
+      'Designed for investors who aim to build long-term equity wealth by investing small amounts regularly each month in carefully selected, fundamentally strong stocks.',
     riskLevel: 'Moderate – High',
-    horizon: '36-month commitment',
-    deployment: 'Monthly stock-SIP accumulation',
-    text: 'SANKALP applies fundamental business research to a concentrated portfolio of conviction stocks accumulated on a monthly schedule over a 36-month horizon. Cost averaging and valuation discipline guide entries, while partial exits at predefined targets recycle capital even as profits remain invested for long-term compounding.',
+    horizon: 'Long-term compounding',
+    deployment: 'Monthly stock recommendation',
+    text: 'SANKALP is a monthly stock recommendation service focused on identifying fundamentally strong businesses with the potential to compound earnings and shareholder wealth over the long term. Each month, we present one carefully researched stock, backed by business fundamentals, growth durability, valuation discipline, and a long-term investment thesis.',
     features: [
-      'Concentrated portfolio of fundamentally researched businesses',
-      'Structured 36-month systematic stock-SIP discipline',
-      'Monthly cost averaging paired with valuation awareness',
-      'Capital recycling through partial exits at predefined targets',
+      'One fundamentally researched stock recommendation every month',
+      'Focus on consistent businesses with sustainable earnings growth',
+      'Emphasis on business quality, financial strength, and compounding potential',
+      'Valuation-conscious selection with a long-term investment perspective',
     ],
-    coverage: ['36-Month Stock SIP', 'Fundamental Conviction', 'Cost Averaging', 'Capital Recycling'],
+    coverage: ['One Stock Monthly', 'Long-Term Compounding', 'Business Quality', 'Gradual Diversification'],
     stats: [
-      { k: '36 Mo', v: 'Structured horizon' },
-      { k: 'Monthly', v: 'Stock-SIP cadence' },
-      { k: 'Recycle', v: 'Partial exits at targets' },
+      { k: 'Monthly', v: 'One Stock' },
+      { k: 'Long Term', v: 'Wealth Compounding' },
+      { k: 'Diversification', v: 'Gradual Diversification' },
     ],
     process: [
       {
-        t: 'Business research',
-        d: 'Evaluate fundamentals, earnings quality, growth potential, and sectoral positioning for every candidate.',
+        t: 'Business Research',
+        d: 'Evaluate business fundamentals, earnings quality, growth potential, financial strength, and competitive positioning.',
       },
       {
-        t: 'Selective inclusion',
-        d: 'Admit only businesses that meet fundamental and valuation thresholds into a focused portfolio.',
+        t: 'Selective Inclusion',
+        d: 'Select only businesses that meet our fundamental quality and valuation criteria.',
       },
       {
-        t: 'Monthly accumulation',
-        d: 'Follow a consistent 36-month stock-SIP cadence to average acquisition cost across market cycles.',
+        t: 'Monthly Stock Selection',
+        d: 'Identify and recommend one carefully researched stock each month with potential for long-term wealth creation.',
       },
       {
-        t: 'Capital recycling',
-        d: 'Use partial exits at defined targets to redeploy capital while allowing profits to remain invested.',
+        t: 'Investment Thesis & Review',
+        d: 'Define the investment rationale, key risks, and valuation outlook. Review the thesis as business fundamentals and market conditions evolve.',
       },
     ],
   },
@@ -1529,43 +1534,50 @@ export const SERVICES: ResearchService[] = [
     id: 'edge',
     number: '02',
     name: 'EDGE',
-    shortSummary: 'A growth-based investing approach.',
-    tag: 'Growth identification combining market strength and fundamental validation',
-    subtitle: 'Focused portfolio of up to 15 growth-oriented stocks with defined exit discipline',
+    shortSummary: 'Fundamentals identify the opportunity. Momentum signals the timing.',
+    tag: 'Fundamental strength paired with price momentum for tactical equity allocation',
+    subtitle: 'Focused portfolio of up to 15 stocks combining business fundamentals with price momentum',
+    intendedRoleLabel: 'Investment Role',
     intendedRole:
-      'Intended for growth-focused investors who can tolerate higher equity volatility in pursuit of expanding businesses backed by market strength.',
+      'Designed for growth-oriented investors seeking tactical equity allocation through fundamentally researched businesses supported by positive price momentum.',
     riskLevel: 'High',
-    horizon: '24 – 48 months',
+    horizon: '6 – 12 months',
     deployment: 'Gradual allocation across up to 15 stocks',
-    text: 'EDGE pairs market-strength screening—including 52-week highs, multi-year breakouts, trading volumes, and relative performance against the Nifty 500—with bottom-up fundamental evaluation. By validating sales and profit expansion, profitability, liquidity, and valuation, the strategy builds a selective portfolio of up to 15 stocks governed by explicit review and exit rules.',
-    features: [
-      'Screens for 52-week highs, multi-year breakouts, and volume participation',
-      'Relative performance benchmarked against the Nifty 500',
-      'Fundamental validation of revenue growth, profitability, liquidity, and valuation',
-      'Selective portfolio capped at 15 stocks with defined exit discipline',
+    text: 'EDGE combines fundamental research with price momentum to identify businesses demonstrating strong growth potential and improving market recognition.',
+    paragraphs: [
+      'EDGE combines fundamental research with price momentum to identify businesses demonstrating strong growth potential and improving market recognition.',
+      'Fundamental analysis evaluates business quality, earnings growth, financial strength, and valuation. Price momentum helps identify opportunities where market trends support the investment thesis.',
+      'The strategy seeks to build a focused portfolio of up to 15 stocks, combining business fundamentals with market strength and disciplined investment decisions.',
     ],
-    coverage: ['Up to 15 Stocks', 'Nifty 500 Relative Strength', 'Quant + Fundamental', 'Exit Rules'],
+    featuresLabel: 'Our Approach',
+    features: [
+      'Fundamental Strength — Focus on business quality, earnings growth, and financial health.',
+      'Momentum Trigger — Use price momentum to help identify when an opportunity becomes actionable.',
+      'Relative Strength — Assess performance against the Nifty 500.',
+      'Focused Portfolio — Up to 15 stocks with defined review and exit discipline.',
+    ],
+    coverage: ['Up to 15 Stocks', 'Nifty 500 Relative Strength', 'Price Momentum + Fundamental', 'Exit Discipline'],
     stats: [
-      { k: '≤ 15', v: 'Focused stock cap' },
-      { k: 'Nifty 500', v: 'Relative-strength screen' },
-      { k: '2-Way', v: 'Market + fundamental' },
+      { k: 'Fundamentum', v: 'Price Momentum + Fundamental' },
+      { k: 'Allocation', v: 'Tactical' },
+      { k: 'Portfolio', v: 'Up to 15 Stocks' },
     ],
     process: [
       {
-        t: 'Market-strength scan',
-        d: 'Identify emerging leadership through 52-week highs, multi-year breakouts, volumes, and Nifty 500 relative strength.',
+        t: 'Market & Momentum Scan',
+        d: 'Identify emerging market strength through 52-week highs, multi-year breakouts, trading volumes, and relative strength against the Nifty 500. Assess market risk and potential investment triggers.',
       },
       {
-        t: 'Fundamental validation',
-        d: 'Verify revenue and profit expansion, improving profitability, trading liquidity, and reasonable valuation.',
+        t: 'Fundamental Validation',
+        d: 'Evaluate business soundness, earnings quality, growth outlook, financial strength, and valuation to validate whether market momentum is supported by underlying fundamentals.',
       },
       {
-        t: 'Gradual allocation',
-        d: 'Build a focused portfolio of up to 15 stocks in measured steps rather than all at once.',
+        t: 'Focused Portfolio Allocation',
+        d: 'Build a concentrated portfolio of up to 15 fundamentally strong stocks supported by positive price momentum.',
       },
       {
-        t: 'Ongoing review & exit',
-        d: 'Reassess market signals and quarterly fundamentals continuously under pre-defined exit criteria.',
+        t: 'Ongoing Review & Exit',
+        d: 'Monitor business performance, price momentum, and investment triggers. Reassess holdings and act according to predefined review and exit criteria.',
       },
     ],
   },
@@ -1573,43 +1585,46 @@ export const SERVICES: ResearchService[] = [
     id: 'shift',
     number: '03',
     name: 'SHIFT',
-    shortSummary: 'An ETF-focused research approach.',
-    tag: 'Data-driven sector rotation through Exchange Traded Funds',
-    subtitle: 'Participate in shifting sector leadership through diversified ETFs',
+    subHeading: 'Value & Contrarian',
+    shortSummary: 'Look beyond market consensus. Identify value where others see uncertainty.',
+    tag: 'Data-driven value and contrarian sector allocation through liquid ETFs',
+    subtitle: 'Identify undervalued or overlooked sectors and emerging themes through liquid sector ETFs',
+    intendedRoleLabel: 'Intended Role',
     intendedRole:
-      'Built for investors who prefer diversified, sector-level exposure and dynamic capital rotation with lower dependence on individual stock selection.',
+      'Designed for investors seeking diversified, sector-level exposure through a disciplined value and contrarian approach, with lower dependence on individual company outcomes.',
     riskLevel: 'Low – Moderate',
-    horizon: '12 – 36+ months',
-    deployment: 'Dynamic rotation across liquid sector ETFs',
-    text: 'SHIFT uses a data-driven sector rotation framework to track emerging market themes and changing sector leadership. Rather than relying on single-company bets, capital is allocated across liquid Exchange Traded Funds (ETFs) and rotated systematically as relative strength shifts across sectors and market cycles.',
+    horizon: 'Sector Rotation',
+    deployment: 'Value & Contrarian',
+    text: 'SHIFT follows a data-driven value and contrarian approach to identify undervalued or overlooked sectors and emerging market themes. Rather than relying on individual stock selection, the strategy allocates across liquid sector ETFs, seeking opportunities where valuations, market sentiment, and sector fundamentals indicate an attractive risk-reward.',
+    featuresLabel: 'Strategy Highlights',
     features: [
-      'Tracks emerging market themes and early signs of sector strength',
-      'Provides diversified exposure through liquid sector ETFs',
-      'Reduces reliance on individual company outcomes',
-      'Continuous monitoring with dynamic rotation as leadership shifts',
+      'Value Identification — Identify sectors trading below their potential or historical valuation levels.',
+      'Contrarian Perspective — Look beyond prevailing market sentiment to uncover overlooked opportunities.',
+      'Sector Rotation — Reallocate exposure as relative value and sector opportunities evolve.',
+      'ETF-Based Exposure — Access sectors through liquid Exchange Traded Funds, reducing reliance on individual stock selection.',
     ],
-    coverage: ['Sector ETFs', 'Theme Mapping', 'Leadership Ranking', 'Dynamic Rotation'],
+    coverage: ['Value & Contrarian', 'Sector Rotation', 'Liquid ETFs', 'Thematic Allocation'],
     stats: [
-      { k: '4-Stage', v: 'Rotation framework' },
-      { k: 'ETFs', v: 'Diversified vehicle' },
-      { k: 'Dynamic', v: 'Sector reallocation' },
+      { k: 'Value', v: 'Contrarian Strategy' },
+      { k: 'Sector', v: 'Rotation Framework' },
+      { k: 'ETFs', v: 'Diversified Vehicle' },
     ],
     process: [
       {
-        t: 'Theme mapping',
+        t: 'Theme Mapping',
         d: 'Map structural and cyclical themes shaping sector performance across the economy.',
       },
       {
-        t: 'Sector leadership ranking',
-        d: 'Rank sectors quantitatively to detect early relative strength and momentum shifts.',
+        t: 'Value & Sentiment Assessment',
+        d: 'Evaluate sectors trading below historical valuation levels and look beyond prevailing consensus to uncover overlooked opportunities.',
       },
       {
-        t: 'ETF-based allocation',
-        d: 'Express sector views through liquid ETFs for broad, transparent exposure.',
+        t: 'ETF-Based Allocation',
+        d: 'Express sector views through liquid Exchange Traded Funds for diversified, transparent sector exposure.',
       },
       {
-        t: 'Dynamic rotation',
-        d: 'Reallocate across ETF sleeves as sector leadership evolves through the market cycle.',
+        t: 'Dynamic Sector Rotation',
+        d: 'Reallocate exposure across sector ETFs as relative value, fundamentals, and market opportunities evolve.',
       },
     ],
   },
@@ -1617,40 +1632,53 @@ export const SERVICES: ResearchService[] = [
 
 export const COMPARISON_ROWS = [
   {
+    metric: 'Product Type',
+    sankalp: 'Stock Recommendation Service',
+    edge: 'Model Portfolio',
+    shift: 'Model Portfolio',
+  },
+  {
     metric: 'Primary Focus',
-    sankalp: 'Concentrated, high-conviction direct equity stock-SIP',
-    edge: 'Up to 15 growth stocks showing market & fundamental strength',
-    shift: 'Data-driven sector rotation via liquid ETFs',
+    sankalp:
+      'Monthly recommendations of fundamentally strong businesses with long-term compounding potential',
+    edge: 'Growth-oriented stocks combining fundamental strength with positive price momentum',
+    shift: 'Mapping sectoral themes and identifying opportunities through liquid ETFs',
   },
   {
-    metric: 'Risk Profile',
-    sankalp: 'Moderate to High (long-term direct equity)',
-    edge: 'High (focused growth & higher volatility)',
-    shift: 'Low to Moderate (diversified sector ETFs)',
+    metric: 'Investment Approach',
+    sankalp: 'Long-Term Fundamental Investing',
+    edge: 'Fundamentum: Fundamental Research + Momentum',
+    shift: 'Thematic · Value & Contrarian',
   },
   {
-    metric: 'Indicative Horizon',
-    sankalp: '36-month commitment',
-    edge: '24 – 48 months',
-    shift: '12 – 36+ months',
+    metric: 'Risk Considerations',
+    sankalp: 'Direct equity exposure; risks vary by company and valuation',
+    edge: 'Focused equity exposure; risks vary with growth expectations and market momentum',
+    shift: 'Sector-level ETF exposure; risks vary with sector concentration and market conditions',
   },
   {
-    metric: 'Capital Deployment',
-    sankalp: 'Systematic monthly stock-SIP with capital recycling',
-    edge: 'Gradual allocation across up to 15 stocks',
-    shift: 'Dynamic reallocation across sector ETF sleeves',
+    metric: 'Investment Role',
+    sankalp: 'Long-term wealth creation through considered monthly stock recommendations',
+    edge: 'Tactical equity allocation through a focused stock portfolio',
+    shift: 'Thematic sector allocation through ETF-based portfolios',
   },
   {
-    metric: 'Review Rhythm',
-    sankalp: 'Quarterly results review & target-based partial exits',
-    edge: 'Continuous market-strength + quarterly fundamental checks',
-    shift: 'Ongoing sector ranking & leadership rotation alerts',
+    metric: 'Portfolio Structure',
+    sankalp: 'Individual stock recommendations',
+    edge: 'Model portfolio of up to 15 stocks',
+    shift: 'Sector-level ETF allocation',
   },
   {
-    metric: 'Custody & Execution',
-    sankalp: '100% self-executed in your own demat account',
-    edge: '100% self-executed in your own demat account',
-    shift: '100% self-executed in your own demat account',
+    metric: 'Research & Review',
+    sankalp: 'Research reassessment based on business performance, valuation, and relevant developments',
+    edge: 'Review of fundamentals, market strength, and investment triggers, as relevant',
+    shift: 'Review of sector themes, valuations, relative opportunities, and changing market conditions',
+  },
+  {
+    metric: 'Implementation',
+    sankalp: 'Investors evaluate and implement recommendations independently',
+    edge: 'Model portfolio research for investors to evaluate and implement independently',
+    shift: 'ETF-based model portfolio research for investors to evaluate and implement independently',
   },
 ];
 
@@ -1734,28 +1762,28 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
 export const DELIVERABLES = [
   {
     number: '01',
-    title: 'Structured research reports',
-    text: 'Written company or ETF views covering the FORT assessment, investment rationale, key risks, entry zones, and exit rules.',
+    title: 'Research Reports',
+    text: 'Research views on selected companies or ETFs, covering FORT-based assessment, investment rationale, key risks, and relevant price levels or review considerations, where applicable.',
   },
   {
     number: '02',
-    title: 'Quarterly reviews',
-    text: 'Every covered company is reassessed after quarterly results against the original thesis and financial checkpoints.',
+    title: 'Periodic Research Updates',
+    text: 'Research reassessments based on quarterly results, material developments, or changes in the investment thesis and relevant financial indicators, as appropriate.',
   },
   {
     number: '03',
-    title: 'Entry, review & exit updates',
-    text: 'Timely communication when a stock enters its defined zone or meets a pre-stated review or exit condition.',
+    title: 'Research & View Updates',
+    text: 'Updates on relevant price levels, investment triggers, or research considerations, wherever considered suitable.',
   },
   {
     number: '04',
-    title: 'Monthly market perspective',
-    text: 'A concise view of broader market conditions, sector leadership, and macro factors relevant to active coverage.',
+    title: 'Market Perspective',
+    text: 'Perspectives on market conditions, sector trends, market leadership, and macroeconomic factors relevant to the research coverage.',
   },
   {
     number: '05',
-    title: 'Direct analyst Q&A',
-    text: 'Clarity on published reports, methodology, and risk considerations directly from the research team.',
+    title: 'Analyst Interaction',
+    text: 'Clarifications on published research, methodology, and key risk considerations, subject to availability and applicable policies.',
   },
 ];
 
@@ -1921,7 +1949,7 @@ export const FAQS: FaqItem[] = [
   {
     category: 'SEBI & Compliance',
     q: 'Are returns assured or guaranteed?',
-    a: 'No. Investments in the securities market are subject to market risks. Neither quantitative screening nor analyst research eliminates market risk or assures returns.',
+    a: 'No. Investments in the securities market are subject to market risks. Neither quantitative research models nor analyst research eliminates market risk or assures returns.',
   },
   {
     category: 'Products',
