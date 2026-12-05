@@ -82,7 +82,12 @@ export default function App() {
 
   return (
     <div className="relative flex min-h-screen flex-col bg-[#F7F9FC] text-[#052436] transition-colors duration-300 dark:bg-[#031018] dark:text-[#F4F9FA]">
-      <Navbar currentPage={page} onNavigate={navigate} />
+      <Navbar
+        currentPage={page}
+        onNavigate={navigate}
+        onOpenPortfolioRating={handlePortfolioRatingClick}
+        isPortalSignedIn={Boolean(user)}
+      />
 
       <main className="relative z-10 flex-1">
         <AnimatePresence mode="wait">
@@ -196,7 +201,7 @@ export default function App() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.96 }}
             transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 sm:right-7 sm:bottom-7"
+            className="fixed right-7 bottom-7 z-40 hidden sm:block"
           >
             <motion.button
               type="button"
@@ -204,14 +209,14 @@ export default function App() {
               whileTap={{ scale: 0.97 }}
               onClick={handlePortfolioRatingClick}
               aria-haspopup={user ? undefined : 'dialog'}
-              className="group flex cursor-pointer items-center gap-2.5 rounded-full border border-[#C6D8E6] bg-white/95 py-2 pr-4 pl-2.5 text-left shadow-[0_16px_38px_-12px_rgba(4,47,71,0.32)] backdrop-blur-xl transition-colors hover:border-[#D49800] sm:gap-3 sm:py-2.5 sm:pr-5 sm:pl-3 dark:border-[#245A70] dark:bg-[#071E2C]/95 dark:shadow-[0_18px_48px_-14px_rgba(0,0,0,0.88),0_0_24px_-8px_rgba(245,184,0,0.28)] dark:hover:border-[#F5B800]"
+              className="group flex cursor-pointer items-center gap-2 rounded-full border border-[#C6D8E6] bg-white/95 py-1.5 pr-3.5 pl-2 text-left shadow-[0_14px_34px_-12px_rgba(4,47,71,0.3)] backdrop-blur-xl transition-colors hover:border-[#D49800] sm:gap-3 sm:py-2.5 sm:pr-5 sm:pl-3 dark:border-[#245A70] dark:bg-[#071E2C]/95 dark:shadow-[0_18px_48px_-14px_rgba(0,0,0,0.88),0_0_24px_-8px_rgba(245,184,0,0.28)] dark:hover:border-[#F5B800]"
               aria-label={user ? 'Open Portfolio Rating' : 'Sign in for Portfolio Rating'}
             >
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#D49800]/45 bg-[#FFF6D6] text-[#A87600] transition-colors group-hover:bg-[#F5B800] group-hover:text-[#031018] dark:border-[#F5B800]/45 dark:bg-[#0A2B3D]/80 dark:text-[#F5B800]">
-                <Gauge className="h-4 w-4" />
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#D49800]/45 bg-[#FFF6D6] text-[#A87600] transition-colors group-hover:bg-[#F5B800] group-hover:text-[#031018] sm:h-9 sm:w-9 dark:border-[#F5B800]/45 dark:bg-[#0A2B3D]/80 dark:text-[#F5B800]">
+                <Gauge className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
               </span>
               <span className="pr-0.5">
-                <span className="block font-mono text-[9.5px] font-semibold tracking-[0.14em] text-[#A87600] uppercase sm:text-[10px] dark:text-[#F5B800]">
+                <span className="hidden font-mono text-[10px] font-semibold tracking-[0.14em] text-[#A87600] uppercase sm:block dark:text-[#F5B800]">
                   {user ? 'Signed In' : 'Member Login'}
                 </span>
                 <span className="flex items-center gap-1.5 font-sans text-xs font-semibold text-[#052436] dark:text-[#F4F9FA]">
@@ -235,20 +240,20 @@ export default function App() {
       />
 
       {/* Institutional Navy Footer */}
-      <footer className="relative z-10 rounded-t-[28px] border-t border-white/10 bg-[#062845] text-white shadow-[0_-18px_48px_-28px_rgba(4,47,71,0.4)] sm:rounded-t-[36px]">
-        <div className="mx-auto max-w-[1360px] px-5 pt-14 pb-24 sm:px-8 sm:pt-18 sm:pb-20 lg:px-12">
-          <div className="grid gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-4">
+      <footer className="relative z-10 rounded-t-[24px] border-t border-white/10 bg-[#062845] text-white shadow-[0_-18px_48px_-28px_rgba(4,47,71,0.4)] sm:rounded-t-[36px]">
+        <div className="mx-auto max-w-[1360px] px-5 pt-12 pb-12 sm:px-8 sm:pt-16 sm:pb-16 lg:px-12">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-12">
+            <div className="lg:col-span-5">
               <ArhamLogo size="md" surface="dark" />
               <p className="mt-3.5 font-mono text-[11px] font-semibold tracking-[0.12em] text-[#F5C533] uppercase">
                 {FIRM.tagline}
               </p>
-              <p className="mt-3 max-w-sm font-prose text-[13.5px] font-normal leading-[1.8] text-[#C6DAE8]">
+              <p className="mt-3 max-w-md font-prose text-[13.5px] font-normal leading-[1.8] text-[#C6DAE8]">
                 Independent SEBI-registered equity and ETF research combining quantitative research
                 and models with analyst-led qualitative validation. Research only—no fund custody or
                 trade execution.
               </p>
-              <p className="mt-4 inline-flex flex-wrap items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 font-mono text-[11px] font-medium text-[#A9CF38]">
+              <p className="mt-4 font-mono text-[11px] font-medium text-[#A9CF38]">
                 SEBI RA: {FIRM.sebiReg} · BSE: {FIRM.bseEnlistment}
               </p>
               <div className="mt-4 space-y-1 font-prose text-[12px] leading-relaxed text-[#A8C4D8]">
@@ -258,143 +263,24 @@ export default function App() {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-8 text-xs sm:grid-cols-3 lg:col-span-8">
-              <div>
-                <p className="font-mono text-[11px] font-bold tracking-[0.12em] text-[#F5C533] uppercase">
-                  Research
+            <div className="lg:col-span-7">
+              <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 font-prose text-xs font-normal leading-[1.8] text-[#B9D0E0] sm:p-6">
+                <p>
+                  <strong className="font-sans text-[11px] font-bold tracking-[0.06em] text-[#F5C533] uppercase">
+                    Standard SEBI Statutory Warning:
+                  </strong>{' '}
+                  Investment in securities market are subject to market risks. Read all the related
+                  documents carefully before investing. Registration granted by SEBI and
+                  certification from NISM in no way guarantee performance of the intermediary or
+                  provide any assurance of returns to investors. All illustrative views and ratings
+                  on this website are educational tools only.
                 </p>
-                <ul className="mt-4 space-y-2.5 text-[#D2E2EE]">
-                  <li>
-                    <button
-                      type="button"
-                      onClick={() => navigate('home')}
-                      className="cursor-pointer transition-colors hover:text-[#F5C533]"
-                    >
-                      Home
-                    </button>
-                  </li>
-                  <li>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        navigate('home');
-                        window.setTimeout(() => {
-                          document
-                            .getElementById('how-we-research')
-                            ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                        }, 120);
-                      }}
-                      className="cursor-pointer transition-colors hover:text-[#F5C533]"
-                    >
-                      Research Approach
-                    </button>
-                  </li>
-                  <li>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        navigate('home');
-                        window.setTimeout(() => {
-                          document
-                            .getElementById('fort-framework')
-                            ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                        }, 120);
-                      }}
-                      className="cursor-pointer transition-colors hover:text-[#F5C533]"
-                    >
-                      FORT Framework
-                    </button>
-                  </li>
-                </ul>
-              </div>
-
-              <div>
-                <p className="font-mono text-[11px] font-bold tracking-[0.12em] text-[#F5C533] uppercase">
-                  Products
+                <p className="mt-4 border-t border-white/10 pt-3.5 font-sans text-[11px] text-[#8FAEC4]">
+                  © {new Date().getFullYear()} {FIRM.brand} ({FIRM.registeredName}). All rights
+                  reserved.
                 </p>
-                <ul className="mt-4 space-y-2.5 text-[#D2E2EE]">
-                  <li>
-                    <button
-                      type="button"
-                      onClick={() => navigate('mandates', { mandatesTab: 'services' })}
-                      className="cursor-pointer transition-colors hover:text-[#F5C533]"
-                    >
-                      SANKALP · EDGE · SHIFT
-                    </button>
-                  </li>
-                  <li>
-                    <button
-                      type="button"
-                      onClick={() => navigate('mandates', { mandatesTab: 'matcher' })}
-                      className="cursor-pointer transition-colors hover:text-[#F5C533]"
-                    >
-                      Product Matcher Quiz
-                    </button>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="col-span-2 sm:col-span-1">
-                <p className="font-mono text-[11px] font-bold tracking-[0.12em] text-[#F5C533] uppercase">
-                  Governance &amp; Desk
-                </p>
-                <ul className="mt-4 space-y-2.5 text-[#D2E2EE]">
-                  <li>
-                    <button
-                      type="button"
-                      onClick={() => navigate('desk', { deskTab: 'enquire' })}
-                      className="cursor-pointer transition-colors hover:text-[#F5C533]"
-                    >
-                      Onboarding &amp; Enquiry
-                    </button>
-                  </li>
-                  <li>
-                    <button
-                      type="button"
-                      onClick={() => navigate('desk', { deskTab: 'charter' })}
-                      className="cursor-pointer transition-colors hover:text-[#F5C533]"
-                    >
-                      SEBI Investor Charter
-                    </button>
-                  </li>
-                  <li>
-                    <button
-                      type="button"
-                      onClick={() => navigate('desk', { deskTab: 'disclosures' })}
-                      className="cursor-pointer transition-colors hover:text-[#F5C533]"
-                    >
-                      Disclosures &amp; Grievances
-                    </button>
-                  </li>
-                  <li>
-                    <button
-                      type="button"
-                      onClick={() => navigate('desk', { deskTab: 'faqs' })}
-                      className="cursor-pointer transition-colors hover:text-[#F5C533]"
-                    >
-                      Research FAQs
-                    </button>
-                  </li>
-                </ul>
               </div>
             </div>
-          </div>
-
-          <div className="mt-10 rounded-2xl border border-white/10 bg-white/[0.04] p-5 font-prose text-xs font-normal leading-[1.8] text-[#B9D0E0] sm:mt-12 sm:p-6">
-            <p>
-              <strong className="font-sans text-[11px] font-bold tracking-[0.06em] text-[#F5C533] uppercase">
-                Standard SEBI Statutory Warning:
-              </strong>{' '}
-              Investment in securities market are subject to market risks. Read all the related
-              documents carefully before investing. Registration granted by SEBI and certification
-              from NISM in no way guarantee performance of the intermediary or provide any
-              assurance of returns to investors. All illustrative views and ratings on this website
-              are educational tools only.
-            </p>
-            <p className="mt-3 font-sans text-[11px] text-[#8FAEC4]">
-              © {new Date().getFullYear()} {FIRM.brand} ({FIRM.registeredName}). All rights
-              reserved.
-            </p>
           </div>
         </div>
       </footer>

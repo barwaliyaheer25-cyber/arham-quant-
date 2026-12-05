@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowRight, ChevronDown, Menu, Moon, Sun, X } from 'lucide-react';
+import { ArrowRight, ChevronDown, Gauge, Menu, Moon, Sun, X } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { NavigateFn, PageId, RouteOptions } from '../types/navigation';
 import ArhamLogo from './ArhamLogo';
@@ -9,6 +9,8 @@ import { NovaButton, ScrollProgressBar } from './MotionPrimitives';
 interface NavbarProps {
   currentPage: PageId;
   onNavigate: NavigateFn;
+  onOpenPortfolioRating?: () => void;
+  isPortalSignedIn?: boolean;
 }
 
 interface NavSubItem {
@@ -76,7 +78,12 @@ const NAV_GROUPS: NavGroup[] = [
   },
 ];
 
-export default function Navbar({ currentPage, onNavigate }: NavbarProps) {
+export default function Navbar({
+  currentPage,
+  onNavigate,
+  onOpenPortfolioRating,
+  isPortalSignedIn = false,
+}: NavbarProps) {
   const { isDark, toggleTheme } = useTheme();
   const [openMenu, setOpenMenu] = useState<PageId | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -147,7 +154,7 @@ export default function Navbar({ currentPage, onNavigate }: NavbarProps) {
       }`}
     >
       {/* Primary Top Bar */}
-      <div className="mx-auto flex h-[72px] max-w-[1360px] items-center justify-between gap-3 px-5 sm:gap-8 sm:px-8 lg:px-12">
+      <div className="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-2 px-5 sm:h-[72px] sm:gap-6 sm:px-8 lg:px-12">
         {/* Zone 1: Brand Wordmark */}
         <button
           type="button"
@@ -251,7 +258,7 @@ export default function Navbar({ currentPage, onNavigate }: NavbarProps) {
             onClick={toggleTheme}
             aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
             title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
-            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#CBDCE4] bg-white/95 text-[#0A3A6B] shadow-[0_2px_8px_-4px_rgba(10,58,107,0.18)] transition-all hover:border-[#D49800] hover:text-[#A87600] dark:border-[#245A70] dark:bg-[#082231]/95 dark:text-[#F5B800] dark:hover:border-[#F5B800] dark:hover:bg-[#0B2D40]"
+            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#CBDCE4] bg-white/95 text-[#0A3A6B] shadow-[0_2px_8px_-4px_rgba(10,58,107,0.18)] transition-all hover:border-[#D49800] hover:text-[#A87600] sm:h-10 sm:w-10 dark:border-[#245A70] dark:bg-[#082231]/95 dark:text-[#F5B800] dark:hover:border-[#F5B800] dark:hover:bg-[#0B2D40]"
           >
             <AnimatePresence mode="wait" initial={false}>
               <motion.span
@@ -267,18 +274,19 @@ export default function Navbar({ currentPage, onNavigate }: NavbarProps) {
             </AnimatePresence>
           </button>
 
-          <NovaButton
-            label="Make an Enquiry"
-            variant="primary"
-            size="sm"
-            onClick={() => go('desk', { deskTab: 'enquire' })}
-            className="hidden lg:inline-flex"
-          />
+          <div className="hidden lg:block">
+            <NovaButton
+              label="Make an Enquiry"
+              variant="primary"
+              size="sm"
+              onClick={() => go('desk', { deskTab: 'enquire' })}
+            />
+          </div>
 
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className={`inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full border px-3.5 font-sans text-xs font-semibold transition-colors lg:hidden ${
+            className={`inline-flex h-9 w-9 cursor-pointer items-center justify-center gap-1.5 rounded-full border font-sans text-xs font-semibold transition-colors sm:h-10 sm:w-auto sm:px-3.5 lg:hidden ${
               mobileOpen
                 ? 'border-[#0A3A6B] bg-[#0A3A6B] text-white dark:border-[#F5B800] dark:bg-[#F5B800] dark:text-[#031018]'
                 : 'border-[#B9D0DE] bg-white/95 text-[#0A3A6B] dark:border-[#245A70] dark:bg-[#082231]/95 dark:text-[#F4F9FA]'
@@ -287,7 +295,7 @@ export default function Navbar({ currentPage, onNavigate }: NavbarProps) {
             aria-expanded={mobileOpen}
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-            <span>{mobileOpen ? 'Close' : 'Menu'}</span>
+            <span className="hidden sm:inline">{mobileOpen ? 'Close' : 'Menu'}</span>
           </button>
         </div>
       </div>
@@ -303,9 +311,9 @@ export default function Navbar({ currentPage, onNavigate }: NavbarProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-x-0 top-[64px] bottom-0 z-[60] overflow-y-auto border-t border-[#DCE7EC] bg-[#F7F9FC]/98 px-5 py-6 shadow-2xl backdrop-blur-xl lg:hidden dark:border-[#173E50] dark:bg-[#031018]/98"
+            className="fixed inset-x-0 top-16 bottom-0 z-[60] overflow-y-auto border-t border-[#DCE7EC] bg-[#F7F9FC]/98 px-5 py-6 shadow-2xl backdrop-blur-xl sm:top-[72px] sm:px-6 lg:hidden dark:border-[#173E50] dark:bg-[#031018]/98"
           >
-            <div className="mx-auto max-w-lg space-y-3.5 pb-14">
+            <div className="mx-auto max-w-lg space-y-3.5 pb-[max(4rem,env(safe-area-inset-bottom))]">
               {NAV_GROUPS.map((group) => (
                 <div
                   key={group.id}
@@ -345,7 +353,33 @@ export default function Navbar({ currentPage, onNavigate }: NavbarProps) {
                 </div>
               ))}
 
-              <div className="pt-2">
+              <div className="space-y-3 pt-2">
+                {onOpenPortfolioRating && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileOpen(false);
+                      onOpenPortfolioRating();
+                    }}
+                    className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-2xl border border-[#D8E5EE] bg-white px-4 py-3.5 text-left shadow-[0_6px_20px_-14px_rgba(10,58,107,0.14)] transition-colors hover:border-[#D49800] dark:border-[#173E50] dark:bg-[#071E2C] dark:hover:border-[#F5B800]"
+                  >
+                    <span className="flex items-center gap-3">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#D49800]/45 bg-[#FFF6D6] text-[#A87600] dark:border-[#F5B800]/45 dark:bg-[#0A2B3D] dark:text-[#F5B800]">
+                        <Gauge className="h-4 w-4" />
+                      </span>
+                      <span>
+                        <span className="block font-mono text-[10px] font-semibold tracking-[0.12em] text-[#A87600] uppercase dark:text-[#F5B800]">
+                          {isPortalSignedIn ? 'Signed In' : 'Member Login'}
+                        </span>
+                        <span className="block font-sans text-sm font-bold text-[#0A3A6B] dark:text-[#F4F9FA]">
+                          Portfolio Rating
+                        </span>
+                      </span>
+                    </span>
+                    <ArrowRight className="h-4 w-4 shrink-0 text-[#5A7B8A] dark:text-[#88A8B6]" />
+                  </button>
+                )}
+
                 <NovaButton
                   label="Make an Enquiry"
                   variant="primary"

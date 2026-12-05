@@ -50,7 +50,6 @@ export default function NextPageTransition({
   const decayTimerRef = useRef<number | null>(null);
   const decayRafRef = useRef<number | null>(null);
   const triggerTimerRef = useRef<number | null>(null);
-  const touchLastYRef = useRef<number | null>(null);
   const onNextRef = useRef(onNext);
 
   useEffect(() => {
@@ -157,54 +156,13 @@ export default function NextPageTransition({
       }
     };
 
-    const onTouchStart = (e: TouchEvent) => {
-      if (triggeredRef.current || isModalOpen()) return;
-      touchLastYRef.current = e.touches[0]?.clientY ?? null;
-    };
-
-    const onTouchMove = (e: TouchEvent) => {
-      if (triggeredRef.current || isModalOpen() || touchLastYRef.current === null) return;
-      const currentY = e.touches[0]?.clientY;
-      if (currentY === undefined) return;
-      const dy = touchLastYRef.current - currentY;
-      touchLastYRef.current = currentY;
-
-      const bottomNow = isAtPageBottom();
-      setAtBottom(bottomNow);
-
-      if (bottomNow && dy > 2) {
-        stopDecay();
-        const delta = Math.min(dy * 2.1, 64);
-        chargeRef.current = Math.min(OVERSCROLL_THRESHOLD, chargeRef.current + delta);
-        const ratio = chargeRef.current / OVERSCROLL_THRESHOLD;
-        setOverscrollProgress(ratio);
-
-        if (ratio >= 1) {
-          triggerNext();
-        }
-      }
-    };
-
-    const onTouchEnd = () => {
-      touchLastYRef.current = null;
-      if (!triggeredRef.current && chargeRef.current > 0) {
-        startDecay();
-      }
-    };
-
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('wheel', onWheel, { passive: true });
-    window.addEventListener('touchstart', onTouchStart, { passive: true });
-    window.addEventListener('touchmove', onTouchMove, { passive: true });
-    window.addEventListener('touchend', onTouchEnd, { passive: true });
     onScroll();
 
     return () => {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('wheel', onWheel);
-      window.removeEventListener('touchstart', onTouchStart);
-      window.removeEventListener('touchmove', onTouchMove);
-      window.removeEventListener('touchend', onTouchEnd);
       stopDecay();
       if (triggerTimerRef.current !== null) {
         window.clearTimeout(triggerTimerRef.current);
@@ -225,7 +183,7 @@ export default function NextPageTransition({
   return (
     <>
       <section className={`relative text-[#0D2236] dark:text-white ${sectionClassName}`}>
-        <div className="mx-auto max-w-[1360px] px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
+        <div className="mx-auto max-w-[1360px] px-5 py-14 sm:px-8 sm:py-20 lg:px-12">
           {/* Optional Editorial Closing Summary Row */}
           {(currentEyebrow || currentHeadline || currentSummary) && (
             <div className="flex flex-col items-start justify-between gap-6 border-b border-[#CADBEB]/85 pb-10 lg:flex-row lg:items-end lg:gap-10 dark:border-[#194356]/85">
@@ -277,7 +235,7 @@ export default function NextPageTransition({
                   <p className="editorial-body mt-3.5 max-w-[52ch]">{nextPageSubtitle}</p>
                 </div>
 
-                <div className="mt-7 flex flex-wrap items-center gap-4 pt-2">
+                <div className="mt-6 flex flex-wrap items-center gap-4 pt-2 sm:mt-7">
                   <NovaButton
                     label={primaryCtaLabel}
                     variant="gold"
@@ -289,8 +247,8 @@ export default function NextPageTransition({
                 </div>
               </div>
 
-              {/* Right: Clean Hairline-Divided Sub-Category Preview List (Zero Numbering) */}
-              <div className="flex flex-col justify-center border-t border-[#E0EBF4] bg-[#F6FAFD]/75 px-6 py-4 sm:px-8 sm:py-5 lg:col-span-5 lg:border-t-0 dark:border-[#153C4E] dark:bg-[#051621]/75">
+              {/* Right: Clean Hairline-Divided Sub-Category Preview List (Desktop lg+ only to avoid mobile bottom clutter) */}
+              <div className="hidden flex-col justify-center border-t border-[#E0EBF4] bg-[#F6FAFD]/75 px-6 py-5 sm:px-8 sm:py-5 lg:col-span-5 lg:flex lg:border-t-0 dark:border-[#153C4E] dark:bg-[#051621]/75">
                 <div className="divide-y divide-[#DFECF5] dark:divide-[#14394B]">
                   {previewItems.map((item) => (
                     <button

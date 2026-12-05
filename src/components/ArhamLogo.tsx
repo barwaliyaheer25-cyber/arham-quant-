@@ -8,8 +8,8 @@ interface ArhamLogoProps {
 }
 
 const SIZE_CLASSES: Record<'sm' | 'md' | 'lg', string> = {
-  sm: 'h-7 max-w-[155px] sm:h-9 sm:max-w-none w-auto',
-  md: 'h-9 max-w-[195px] sm:h-11 sm:max-w-none w-auto',
+  sm: 'h-7 max-w-[172px] object-left sm:h-9 sm:max-w-none w-auto',
+  md: 'h-9 max-w-[195px] object-left sm:h-11 sm:max-w-none w-auto',
   lg: 'h-11 sm:h-13 w-auto',
 };
 

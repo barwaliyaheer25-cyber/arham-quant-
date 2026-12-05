@@ -212,6 +212,8 @@ export function NovaButton({
     lg: 'h-[48px] sm:h-[50px] px-7 text-sm',
   };
 
+  const hasHiddenDisplay = /\bhidden\b/.test(className);
+
   return (
     <motion.button
       type={type}
@@ -219,7 +221,7 @@ export function NovaButton({
       onClick={onClick}
       whileHover={disabled ? undefined : { y: -1.5 }}
       whileTap={disabled ? undefined : { scale: 0.985 }}
-      className={`group inline-flex cursor-pointer items-center justify-center gap-2.5 whitespace-nowrap rounded-full font-sans font-semibold tracking-[-0.01em] transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-40 ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
+      className={`group ${hasHiddenDisplay ? '' : 'inline-flex'} cursor-pointer items-center justify-center gap-2.5 whitespace-nowrap rounded-full font-sans font-semibold tracking-[-0.01em] transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-40 ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
     >
       <span className="nova-btn-text-wrap">
         <span className="nova-btn-text-default">{label}</span>

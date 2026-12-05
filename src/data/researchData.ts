@@ -18,8 +18,8 @@ export const LOGO_PATH = '/assets/aistudio/Arham_Quant_blue_jpg_e4fda15b.jpg';
 export const FIRM = {
   brand: 'ARHAM QUANT',
   tagline: 'Research. Clarity. Conviction.',
-  email: 'research@example.com', // [EDIT]
-  phone: '+91 00000 00000', // [EDIT]
+  email: 'compliance@arhamquant.com',
+  phone: '+91 7433 066 660',
   hours: 'Mon – Fri, 9:30 AM – 6:00 PM IST', // [EDIT]
   registeredName: 'ARHAM QUANT RESEARCH PRIVATE LIMITED',
   sebiReg: 'INH000032832',
@@ -32,7 +32,7 @@ export const FIRM = {
   principalOfficerEmail: 'principalofficer@arham.com',
   complianceOfficer: '[Compliance Officer Name] · compliance@arhamquant.com', // [EDIT]
   principalOfficer: 'principalofficer@arham.com',
-  grievance: 'compliance@arhamquant.com · +91 00000 00000', // [EDIT]
+  grievance: 'compliance@arhamquant.com · +91 7433 066 660',
 };
 
 export interface ResearchJourneyStage {

@@ -1,4 +1,5 @@
-import type { CSSProperties } from 'react';
+import { useState, type CSSProperties } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { NavigateFn } from '../types/navigation';
 import {
@@ -7,6 +8,7 @@ import {
   NovaButton,
   ScrollReveal,
   SpotlightCard,
+  STUDIO_EASE,
   TextReveal,
 } from './MotionPrimitives';
 import NextPageTransition from './NextPageTransition';
@@ -302,6 +304,11 @@ const CONSISTENCY_POINTS = [
 ] as const;
 
 export default function HomePage({ onNavigate }: HomePageProps) {
+  const [mobileFortIdx, setMobileFortIdx] = useState(0);
+  const activeMobileFort = FORT_CATEGORIES[mobileFortIdx] ?? FORT_CATEGORIES[0];
+  const nextMobileFortIdx = (mobileFortIdx + 1) % FORT_CATEGORIES.length;
+  const nextMobileFort = FORT_CATEGORIES[nextMobileFortIdx];
+
   const scrollToSection = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
@@ -312,16 +319,16 @@ export default function HomePage({ onNavigate }: HomePageProps) {
       <section className="relative border-b border-[#D8E5F0] bg-white py-12 sm:py-16 lg:flex lg:min-h-[calc(100vh-72px)] lg:items-center lg:py-20 dark:border-[#143748] dark:bg-[#031018]">
         <div className="relative z-10 mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-12">
           <HeroEntrance delay={0.04}>
-            <div className="flex flex-wrap items-center justify-end gap-2 sm:gap-4">
+            <div className="flex flex-wrap items-center justify-start gap-2 sm:justify-end sm:gap-4">
               <span className="font-mono text-[10.5px] font-medium tracking-[0.06em] text-[#62748A] uppercase sm:text-[11px] dark:text-[#95B4C2]">
                 SEBI Registered Research Analyst · BSE Enlisted
               </span>
             </div>
           </HeroEntrance>
 
-          <div className="mt-6 sm:mt-8">
+          <div className="mt-5 sm:mt-8">
             <TextReveal immediate delay={0.1}>
-              <h1 className="max-w-[18ch] font-heading text-[clamp(2.25rem,6vw,5rem)] font-extrabold leading-[1.04] tracking-[-0.04em] text-[#0A3A6B] dark:text-[#F4F9FA]">
+              <h1 className="max-w-[18ch] font-heading text-[clamp(2rem,7.6vw,5rem)] font-extrabold leading-[1.05] tracking-[-0.04em] text-[#0A3A6B] dark:text-[#F4F9FA]">
                 Research. Clarity.{' '}
                 <span className="inline-block text-[#2B7A34] dark:text-[#F5B800]">
                   Conviction.
@@ -330,9 +337,9 @@ export default function HomePage({ onNavigate }: HomePageProps) {
             </TextReveal>
           </div>
 
-          <DrawRule delay={0.22} className="mt-8 bg-[#D4E2EE] sm:mt-10 dark:bg-[#1D4B5E]" />
+          <DrawRule delay={0.22} className="mt-7 bg-[#D4E2EE] sm:mt-10 dark:bg-[#1D4B5E]" />
 
-          <div className="mt-7 max-w-[46rem] space-y-6 sm:mt-9 sm:space-y-7">
+          <div className="mt-6 max-w-[46rem] space-y-5 sm:mt-9 sm:space-y-7">
             <HeroEntrance delay={0.26}>
               <div className="space-y-4">
                 <p className="editorial-lead">
@@ -381,17 +388,17 @@ export default function HomePage({ onNavigate }: HomePageProps) {
       {/* ── SECTION 2: ABOUT ARHAM QUANT & RESEARCH APPROACH ── */}
       <section
         id="how-we-research"
-        className="border-b border-[#D5E3F1] bg-[#F2F6FA] py-16 sm:py-20 lg:flex lg:min-h-[calc(100vh-72px)] lg:items-center lg:py-20 dark:border-[#143748] dark:bg-[#061A28]"
+        className="border-b border-[#D5E3F1] bg-[#F2F6FA] py-14 sm:py-20 lg:flex lg:min-h-[calc(100vh-72px)] lg:items-center lg:py-20 dark:border-[#143748] dark:bg-[#061A28]"
       >
         <div className="mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-12">
           <div className="max-w-[50rem]">
             <ScrollReveal y={14}>
-              <span className="inline-flex items-center rounded-full border border-[#E6D08A]/75 bg-[#FFF6DC] px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.14em] text-[#9A7200] uppercase dark:border-[#F5B800]/30 dark:bg-[#2B2410] dark:text-[#F5B800]">
+              <span className="inline-flex items-center rounded-full border border-[#E6D08A]/75 bg-[#FFF6DC] px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.14em] text-[#9A7200] uppercase max-sm:border-0 max-sm:bg-transparent max-sm:p-0 dark:border-[#F5B800]/30 dark:bg-[#2B2410] dark:text-[#F5B800] dark:max-sm:bg-transparent">
                 How We Research
               </span>
             </ScrollReveal>
             <TextReveal delay={0.08} className="mt-4">
-              <h2 className="font-heading text-[clamp(1.85rem,3.6vw,3.1rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-[#0A3A6B] dark:text-[#F4F9FA]">
+              <h2 className="font-heading text-[clamp(1.65rem,5.4vw,3.1rem)] font-extrabold leading-[1.09] tracking-[-0.03em] text-[#0A3A6B] dark:text-[#F4F9FA]">
                 A structured approach to equity research.
               </h2>
             </TextReveal>
@@ -404,15 +411,15 @@ export default function HomePage({ onNavigate }: HomePageProps) {
             </ScrollReveal>
           </div>
 
-          <DrawRule delay={0.1} className="my-9 bg-[#CADCF0] sm:my-12 dark:bg-[#1A4354]" />
+          <DrawRule delay={0.1} className="my-10 bg-[#CADCF0] sm:my-12 dark:bg-[#1A4354]" />
 
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
+          <div className="grid gap-6 sm:gap-8 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-5">
               <ScrollReveal y={14}>
                 <p className="font-mono text-[11px] font-bold tracking-[0.14em] text-[#2B7A34] uppercase dark:text-[#7CD649]">
                   Our Approach
                 </p>
-                <h3 className="mt-3 font-heading text-[clamp(1.5rem,2.6vw,2.2rem)] font-extrabold leading-[1.12] tracking-[-0.025em] text-[#0A3A6B] dark:text-[#F4F9FA]">
+                <h3 className="mt-3 font-heading text-[clamp(1.4rem,4.5vw,2.2rem)] font-extrabold leading-[1.14] tracking-[-0.025em] text-[#0A3A6B] dark:text-[#F4F9FA]">
                   Screen with data. Validate with understanding.
                 </h3>
               </ScrollReveal>
@@ -420,7 +427,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
 
             <div className="lg:col-span-7">
               <ScrollReveal delay={0.08} y={14}>
-                <div className="rounded-2xl border border-[#D4E2EE] bg-white/95 p-6 shadow-[0_14px_34px_-22px_rgba(10,58,107,0.14)] sm:p-8 dark:border-[#1B495C] dark:bg-[#082132]/90">
+                <div className="rounded-2xl border border-[#D4E2EE] bg-white/95 p-6 shadow-[0_14px_34px_-22px_rgba(10,58,107,0.14)] max-sm:rounded-none max-sm:border-0 max-sm:bg-transparent max-sm:p-0 max-sm:shadow-none sm:p-8 dark:border-[#1B495C] dark:bg-[#082132]/90 dark:max-sm:bg-transparent">
                   <p className="editorial-body">
                     Our process begins with data—quantitative research helps us measure, scan the
                     investment universe, identify patterns, compare companies, and shortlist
@@ -442,17 +449,17 @@ export default function HomePage({ onNavigate }: HomePageProps) {
       {/* ── SECTION 3: RESEARCH PROCESS — FIVE HORIZONTAL CARDS ── */}
       <section
         id="research-journey"
-        className="border-b border-[#D8E5F0] bg-white py-16 sm:py-20 lg:flex lg:min-h-[calc(100vh-72px)] lg:items-center lg:py-20 dark:border-[#143748] dark:bg-[#04131E]"
+        className="border-b border-[#D8E5F0] bg-white py-14 sm:py-20 lg:flex lg:min-h-[calc(100vh-72px)] lg:items-center lg:py-20 dark:border-[#143748] dark:bg-[#04131E]"
       >
         <div className="mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-12">
           <div className="max-w-[46rem]">
             <ScrollReveal y={14}>
-              <span className="inline-flex items-center rounded-full border border-[#BBD4F0] bg-[#EAF1FB] px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.14em] text-[#0A3A6B] uppercase dark:border-[#1F4B6E] dark:bg-[#0E2840] dark:text-[#8CC4FF]">
+              <span className="inline-flex items-center rounded-full border border-[#BBD4F0] bg-[#EAF1FB] px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.14em] text-[#0A3A6B] uppercase max-sm:border-0 max-sm:bg-transparent max-sm:p-0 dark:border-[#1F4B6E] dark:bg-[#0E2840] dark:text-[#8CC4FF] dark:max-sm:bg-transparent">
                 Research Process
               </span>
             </ScrollReveal>
             <TextReveal delay={0.08} className="mt-4">
-              <h2 className="font-heading text-[clamp(1.75rem,3.2vw,2.65rem)] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#0A3A6B] dark:text-[#F4F9FA]">
+              <h2 className="font-heading text-[clamp(1.6rem,5.2vw,2.65rem)] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#0A3A6B] dark:text-[#F4F9FA]">
                 From Screening to Conviction.
               </h2>
             </TextReveal>
@@ -463,14 +470,37 @@ export default function HomePage({ onNavigate }: HomePageProps) {
             </ScrollReveal>
           </div>
 
+          {/* Mobile Clean Borderless Numbered List (< md) — Zero Stacked Card Boxes */}
+          <ol
+            className="mt-8 divide-y divide-[#E2ECF4] border-y border-[#E2ECF4] md:hidden dark:divide-[#153A4C] dark:border-[#153A4C]"
+            aria-label="Research process stages"
+          >
+            {JOURNEY_STAGES.map((stage) => (
+              <li key={stage.step} className="flex items-start gap-4 py-4">
+                <span className="mt-0.5 w-6 shrink-0 font-mono text-xs font-bold text-[#9A7200] tabular-nums dark:text-[#F5B800]">
+                  {stage.step}
+                </span>
+                <div className="min-w-0">
+                  <h3 className="font-heading text-[15px] font-extrabold leading-snug tracking-[-0.015em] text-[#0A3A6B] dark:text-[#F4F9FA]">
+                    {stage.title}
+                  </h3>
+                  <p className="mt-1 font-prose text-[13.5px] leading-relaxed text-[#466275] dark:text-[#A5C0CC]">
+                    {stage.description}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          {/* Desktop / Tablet Five Horizontal Cards (md+) */}
           <ul
-            className="mt-8 grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-5"
+            className="mt-8 hidden items-stretch gap-4 md:grid md:grid-cols-2 lg:grid-cols-5"
             aria-label="Research process stages"
           >
             {JOURNEY_STAGES.map((stage, idx) => (
               <ScrollReveal key={stage.step} delay={idx * 0.05} y={16} className="h-full">
                 <li
-                  className={`flex h-full flex-col justify-between rounded-2xl border border-[#D4E2EE] border-t-[3px] bg-white p-5 shadow-[0_12px_28px_-20px_rgba(10,58,107,0.14)] transition-transform duration-300 hover:-translate-y-1 sm:p-6 dark:border-[#1A4356] dark:bg-[#071D2B] ${stage.topBorderClass}`}
+                  className={`flex h-full flex-col justify-between rounded-2xl border border-[#D4E2EE] border-t-[3px] bg-white p-6 shadow-[0_12px_28px_-20px_rgba(10,58,107,0.14)] transition-transform duration-300 hover:-translate-y-1 dark:border-[#1A4356] dark:bg-[#071D2B] ${stage.topBorderClass}`}
                 >
                   <div>
                     <h3 className="font-heading text-base font-extrabold leading-snug tracking-[-0.015em] text-[#0A3A6B] dark:text-[#F4F9FA]">
@@ -486,7 +516,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
           </ul>
 
           <ScrollReveal delay={0.14} y={12}>
-            <div className="mt-6 rounded-2xl border border-[#E7D49A] bg-[#FFF6DC] px-6 py-4 dark:border-[#F5B800]/35 dark:bg-[#241E0E]/85">
+            <div className="mt-6 rounded-2xl border border-[#E7D49A] bg-[#FFF6DC] px-6 py-4 max-sm:rounded-none max-sm:border-0 max-sm:bg-transparent max-sm:px-0 max-sm:py-1 dark:border-[#F5B800]/35 dark:bg-[#241E0E]/85 dark:max-sm:bg-transparent">
               <p className="font-heading text-sm font-bold tracking-[-0.01em] text-[#8E6900] sm:text-base dark:text-[#F5B800]">
                 FORT is applied throughout the process—not added as a final scorecard.
               </p>
@@ -498,20 +528,20 @@ export default function HomePage({ onNavigate }: HomePageProps) {
       {/* ── SECTION 4: FORT — STICKY CARD STACK SCROLL ── */}
       <section
         id="fort-framework"
-        className="border-b border-[#D8E5F0] bg-[#F4F8FB] py-16 sm:py-20 lg:py-24 dark:border-[#143748] dark:bg-[#031018]"
+        className="border-b border-[#D8E5F0] bg-[#F4F8FB] py-14 sm:py-20 lg:py-24 dark:border-[#143748] dark:bg-[#031018]"
       >
         <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
           <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] lg:gap-14 xl:gap-16">
             {/* LEFT ASIDE: Sticky Editorial Intro */}
             <div className="lg:sticky lg:top-[104px]">
               <ScrollReveal y={14}>
-                <span className="inline-flex items-center rounded-full border border-[#CBE3C8] bg-[#EAF6E8] px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.14em] text-[#2B7A34] uppercase dark:border-[#214D34] dark:bg-[#102B1D] dark:text-[#7CD649]">
+                <span className="inline-flex items-center rounded-full border border-[#CBE3C8] bg-[#EAF6E8] px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.14em] text-[#2B7A34] uppercase max-sm:border-0 max-sm:bg-transparent max-sm:p-0 dark:border-[#214D34] dark:bg-[#102B1D] dark:text-[#7CD649] dark:max-sm:bg-transparent">
                   FORT Framework
                 </span>
               </ScrollReveal>
 
               <TextReveal delay={0.08} className="mt-4">
-                <h2 className="font-heading text-[clamp(1.85rem,3.2vw,2.85rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-[#0A3A6B] dark:text-[#F4F9FA]">
+                <h2 className="font-heading text-[clamp(1.65rem,5.4vw,2.85rem)] font-extrabold leading-[1.09] tracking-[-0.03em] text-[#0A3A6B] dark:text-[#F4F9FA]">
                   A consistent framework for{' '}
                   <span className="text-[#2B7A34] dark:text-[#F5B800]">
                     asking the right questions.
@@ -535,8 +565,156 @@ export default function HomePage({ onNavigate }: HomePageProps) {
               </ScrollReveal>
             </div>
 
-            {/* RIGHT STACK: Pure CSS Sticky Stacking Cards */}
-            <div className="grid gap-7 pb-6">
+            {/* MOBILE FOCUSED F / O / R / T SWITCHER (< lg) — One Calm Pillar at a Time */}
+            <div className="lg:hidden">
+              <div
+                role="tablist"
+                aria-label="FORT Framework pillars"
+                className="grid grid-cols-4 gap-1.5 rounded-2xl border border-[#D4E2EE] bg-white p-1.5 dark:border-[#1A4356] dark:bg-[#071D2B]"
+              >
+                {FORT_CATEGORIES.map((cat, idx) => {
+                  const selected = idx === mobileFortIdx;
+                  const shortLabel =
+                    cat.initial === 'F'
+                      ? 'Quality'
+                      : cat.initial === 'O'
+                        ? 'Outlook'
+                        : cat.initial === 'R'
+                          ? 'Risk'
+                          : 'Trigger';
+                  return (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={selected}
+                      onClick={() => setMobileFortIdx(idx)}
+                      className={`flex min-h-[48px] cursor-pointer flex-col items-center justify-center rounded-xl px-1 py-1.5 transition-colors ${
+                        selected
+                          ? 'bg-[#0A3A6B] text-white shadow-sm dark:bg-[#F5B800] dark:text-[#031018]'
+                          : 'text-[#466275] hover:bg-[#F2F6FA] dark:text-[#9BB8C4] dark:hover:bg-[#0B2536]'
+                      }`}
+                    >
+                      <span className="font-heading text-base font-black leading-none">
+                        {cat.initial}
+                      </span>
+                      <span
+                        className={`mt-1 font-mono text-[9.5px] font-semibold tracking-[0.04em] uppercase ${
+                          selected
+                            ? 'text-white/90 dark:text-[#031018]/85'
+                            : 'text-[#62748A] dark:text-[#8EAAB7]'
+                        }`}
+                      >
+                        {shortLabel}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <AnimatePresence mode="wait">
+                <motion.article
+                  key={activeMobileFort.id}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.2, ease: STUDIO_EASE }}
+                  className={`mt-4 rounded-2xl border p-6 ${activeMobileFort.cardSurfaceClass}`}
+                >
+                  <h3
+                    aria-label={activeMobileFort.fullTitle}
+                    className={`font-heading text-xl font-extrabold leading-tight tracking-[-0.025em] ${activeMobileFort.headingTextClass}`}
+                  >
+                    {activeMobileFort.titlePrefix}
+                    <span
+                      className={`inline-block text-[1.24em] font-black leading-none tracking-[-0.02em] ${activeMobileFort.initialClass}`}
+                    >
+                      {activeMobileFort.initial}
+                    </span>
+                    {activeMobileFort.titleSuffix}
+                  </h3>
+
+                  <p className={`mt-2.5 font-sans text-sm leading-relaxed ${activeMobileFort.subTextClass}`}>
+                    <strong className={`font-semibold ${activeMobileFort.strongLabelClass}`}>
+                      What it examines:
+                    </strong>{' '}
+                    {activeMobileFort.examines}
+                  </p>
+
+                  <div className="mt-5 space-y-5">
+                    <div className="border-t border-current/10 pt-4">
+                      <p
+                        className={`font-mono text-[10.5px] font-bold tracking-[0.12em] uppercase ${activeMobileFort.quantLabelClass}`}
+                      >
+                        Quantitative indicators may include
+                      </p>
+                      <ul
+                        className={`mt-2.5 space-y-2 text-[13.5px] leading-relaxed ${activeMobileFort.listTextClass}`}
+                      >
+                        {activeMobileFort.quantitative.map((item) => (
+                          <li key={item} className="flex items-start gap-2.5">
+                            <span
+                              className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${activeMobileFort.quantDotClass}`}
+                              aria-hidden="true"
+                            />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="border-t border-current/10 pt-4">
+                      <p
+                        className={`font-mono text-[10.5px] font-bold tracking-[0.12em] uppercase ${activeMobileFort.qualLabelClass}`}
+                      >
+                        Qualitative assessment may include
+                      </p>
+                      <ul
+                        className={`mt-2.5 space-y-2 text-[13.5px] leading-relaxed ${activeMobileFort.listTextClass}`}
+                      >
+                        {activeMobileFort.qualitative.map((item) => (
+                          <li key={item} className="flex items-start gap-2.5">
+                            <span
+                              className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${activeMobileFort.qualDotClass}`}
+                              aria-hidden="true"
+                            />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+
+                  {activeMobileFort.coreQuestion && (
+                    <div className={`mt-5 rounded-xl border px-4 py-3.5 ${activeMobileFort.coreBoxClass}`}>
+                      <p className={`font-sans text-[13.5px] leading-relaxed ${activeMobileFort.coreTextClass}`}>
+                        <strong className={`font-semibold ${activeMobileFort.coreLabelClass}`}>
+                          Core question:
+                        </strong>{' '}
+                        {activeMobileFort.coreQuestion}
+                      </p>
+                    </div>
+                  )}
+
+                  <div className="mt-5 flex items-center justify-between border-t border-current/10 pt-4">
+                    <span className="font-mono text-[11px] font-semibold text-[#62748A] tabular-nums dark:text-[#8EAAB7]">
+                      {mobileFortIdx + 1} / {FORT_CATEGORIES.length}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setMobileFortIdx(nextMobileFortIdx)}
+                      className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 font-sans text-xs font-bold text-[#0A3A6B] transition-colors hover:text-[#2B7A34] dark:text-[#F5B800]"
+                    >
+                      <span>Next: {nextMobileFort.fullTitle}</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                </motion.article>
+              </AnimatePresence>
+            </div>
+
+            {/* RIGHT STACK: Pure CSS Sticky Stacking Cards (Desktop lg+) */}
+            <div className="hidden gap-7 pb-6 lg:grid">
               {FORT_CATEGORIES.map((category, idx) => (
                 <article
                   key={category.id}
@@ -547,7 +725,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
                       zIndex: idx + 1,
                     } as CSSProperties
                   }
-                  className={`sticky top-[calc(80px+var(--i)*10px)] flex flex-col justify-between rounded-2xl border p-6 shadow-[0_-18px_40px_-28px_rgba(3,42,55,0.34)] transition-shadow duration-300 sm:p-7 lg:top-[calc(88px+var(--i)*16px)] lg:p-8 dark:shadow-[0_-18px_42px_-24px_rgba(0,0,0,0.85)] ${category.cardSurfaceClass}`}
+                  className={`flex flex-col justify-between rounded-2xl border p-6 shadow-[0_-18px_40px_-28px_rgba(3,42,55,0.34)] transition-shadow duration-300 sm:p-7 lg:sticky lg:top-[calc(88px+var(--i)*16px)] lg:p-8 dark:shadow-[0_-18px_42px_-24px_rgba(0,0,0,0.85)] ${category.cardSurfaceClass}`}
                 >
                   {/* Card Meta + Heading with Refined Uppercase F / O / R / T Initial */}
                   <div>
@@ -573,16 +751,18 @@ export default function HomePage({ onNavigate }: HomePageProps) {
                       {category.examines}
                     </p>
 
-                    {/* Quantitative & Qualitative Columns */}
-                    <div className="mt-5 grid gap-4 md:grid-cols-2">
-                      <div className={`rounded-xl border p-4 sm:p-5 ${category.quantBoxClass}`}>
+                    {/* Quantitative & Qualitative Columns (Hairline-divided on <sm for calm reading; boxed on sm+) */}
+                    <div className="mt-5 grid gap-5 sm:gap-4 md:grid-cols-2">
+                      <div
+                        className={`rounded-xl border p-4 max-sm:rounded-none max-sm:border-0 max-sm:border-t max-sm:bg-transparent max-sm:px-0 max-sm:pt-4 max-sm:pb-0 sm:p-5 dark:max-sm:bg-transparent ${category.quantBoxClass}`}
+                      >
                         <p
                           className={`font-mono text-[10.5px] font-bold tracking-[0.12em] uppercase ${category.quantLabelClass}`}
                         >
                           Quantitative indicators may include
                         </p>
                         <ul
-                          className={`mt-3 space-y-2 text-[13px] leading-relaxed sm:text-[13.5px] ${category.listTextClass}`}
+                          className={`mt-2.5 space-y-2 text-[13px] leading-relaxed sm:mt-3 sm:text-[13.5px] ${category.listTextClass}`}
                         >
                           {category.quantitative.map((item) => (
                             <li key={item} className="flex items-start gap-2.5">
@@ -596,14 +776,16 @@ export default function HomePage({ onNavigate }: HomePageProps) {
                         </ul>
                       </div>
 
-                      <div className={`rounded-xl border p-4 sm:p-5 ${category.qualBoxClass}`}>
+                      <div
+                        className={`rounded-xl border p-4 max-sm:rounded-none max-sm:border-0 max-sm:border-t max-sm:bg-transparent max-sm:px-0 max-sm:pt-4 max-sm:pb-0 sm:p-5 dark:max-sm:bg-transparent ${category.qualBoxClass}`}
+                      >
                         <p
                           className={`font-mono text-[10.5px] font-bold tracking-[0.12em] uppercase ${category.qualLabelClass}`}
                         >
                           Qualitative assessment may include
                         </p>
                         <ul
-                          className={`mt-3 space-y-2 text-[13px] leading-relaxed sm:text-[13.5px] ${category.listTextClass}`}
+                          className={`mt-2.5 space-y-2 text-[13px] leading-relaxed sm:mt-3 sm:text-[13.5px] ${category.listTextClass}`}
                         >
                           {category.qualitative.map((item) => (
                             <li key={item} className="flex items-start gap-2.5">
@@ -621,7 +803,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
 
                   {/* Core Question or Scope Note */}
                   {category.coreQuestion && (
-                    <div className={`mt-4 rounded-xl border px-4 py-3.5 sm:px-5 ${category.coreBoxClass}`}>
+                    <div className={`mt-5 rounded-xl border px-4 py-3.5 sm:mt-4 sm:px-5 ${category.coreBoxClass}`}>
                       <p className={`font-sans text-[13.5px] leading-relaxed sm:text-sm ${category.coreTextClass}`}>
                         <strong className={`font-semibold ${category.coreLabelClass}`}>
                           Core question:
@@ -646,10 +828,10 @@ export default function HomePage({ onNavigate }: HomePageProps) {
       </section>
 
       {/* ── SECTION 5: RESEARCH DISCIPLINE + CONSISTENCY & DISCIPLINE (Unified Full-Viewport Band) ── */}
-      <section className="border-b border-[#D8E5F0] bg-white py-16 sm:py-20 lg:flex lg:min-h-[calc(100vh-72px)] lg:items-center lg:py-16 dark:border-[#143748] dark:bg-[#051722]">
-        <div className="mx-auto w-full max-w-[1360px] space-y-8 px-5 sm:px-8 lg:space-y-10 lg:px-12">
+      <section className="border-b border-[#D8E5F0] bg-white py-14 sm:py-20 lg:flex lg:min-h-[calc(100vh-72px)] lg:items-center lg:py-16 dark:border-[#143748] dark:bg-[#051722]">
+        <div className="mx-auto w-full max-w-[1360px] space-y-10 px-5 sm:px-8 lg:space-y-10 lg:px-12">
           <ScrollReveal y={16}>
-            <div className="rounded-3xl bg-[#072C4C] p-7 text-white shadow-[0_24px_56px_-28px_rgba(4,47,71,0.45)] sm:p-10 lg:p-12">
+            <div className="rounded-3xl bg-[#072C4C] p-6 text-white shadow-[0_24px_56px_-28px_rgba(4,47,71,0.45)] sm:p-10 lg:p-12">
               <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
                 <div className="lg:col-span-6">
                   <span className="inline-flex items-center rounded-full border border-[#F2B705]/40 bg-[#F2B705]/15 px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.14em] text-[#F5C533] uppercase">
@@ -678,12 +860,30 @@ export default function HomePage({ onNavigate }: HomePageProps) {
 
           <div>
             <ScrollReveal y={14}>
-              <span className="inline-flex items-center rounded-full border border-[#BBD4F0] bg-[#EAF1FB] px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.14em] text-[#0A3A6B] uppercase dark:border-[#1F4B6E] dark:bg-[#0E2840] dark:text-[#8CC4FF]">
+              <span className="inline-flex items-center rounded-full border border-[#BBD4F0] bg-[#EAF1FB] px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.14em] text-[#0A3A6B] uppercase max-sm:border-0 max-sm:bg-transparent max-sm:p-0 dark:border-[#1F4B6E] dark:bg-[#0E2840] dark:text-[#8CC4FF] dark:max-sm:bg-transparent">
                 Consistency &amp; Discipline
               </span>
             </ScrollReveal>
 
-            <div className="mt-5 grid items-stretch gap-5 md:grid-cols-3">
+            {/* Mobile Clean Borderless Editorial Rows (< md) */}
+            <div className="mt-4 divide-y divide-[#E2ECF4] border-y border-[#E2ECF4] md:hidden dark:divide-[#153A4C] dark:border-[#153A4C]">
+              {CONSISTENCY_POINTS.map((point) => (
+                <div key={point.title} className="flex items-start gap-4 py-4">
+                  <span className="mt-0.5 w-6 shrink-0 font-mono text-xs font-bold text-[#9A7200] tabular-nums dark:text-[#F5B800]">
+                    {point.step}
+                  </span>
+                  <div className="min-w-0">
+                    <h3 className="font-heading text-base font-extrabold tracking-[-0.02em] text-[#0A3A6B] dark:text-[#F4F9FA]">
+                      {point.title}
+                    </h3>
+                    <p className="editorial-note mt-1.5">{point.body}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Desktop / Tablet Tinted Cards (md+) */}
+            <div className="mt-5 hidden items-stretch gap-5 md:grid md:grid-cols-3">
               {CONSISTENCY_POINTS.map((point, idx) => (
                 <ScrollReveal key={point.title} delay={idx * 0.06} y={14} className="h-full">
                   <SpotlightCard
