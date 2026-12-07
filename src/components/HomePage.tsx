@@ -570,13 +570,13 @@ export default function HomePage({ onNavigate }: HomePageProps) {
               <div
                 role="tablist"
                 aria-label="FORT Framework pillars"
-                className="grid grid-cols-4 gap-1.5 rounded-2xl border border-[#D4E2EE] bg-white p-1.5 dark:border-[#1A4356] dark:bg-[#071D2B]"
+                className="grid grid-cols-[1.32fr_1fr_0.82fr_0.96fr] gap-1 rounded-2xl border border-[#D4E2EE] bg-white p-1 sm:grid-cols-4 sm:gap-1.5 sm:p-1.5 dark:border-[#1A4356] dark:bg-[#071D2B]"
               >
                 {FORT_CATEGORIES.map((cat, idx) => {
                   const selected = idx === mobileFortIdx;
                   const shortLabel =
                     cat.initial === 'F'
-                      ? 'Quality'
+                      ? 'Fundamental'
                       : cat.initial === 'O'
                         ? 'Outlook'
                         : cat.initial === 'R'
@@ -589,7 +589,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
                       role="tab"
                       aria-selected={selected}
                       onClick={() => setMobileFortIdx(idx)}
-                      className={`flex min-h-[48px] cursor-pointer flex-col items-center justify-center rounded-xl px-1 py-1.5 transition-colors ${
+                      className={`flex min-h-[48px] cursor-pointer flex-col items-center justify-center rounded-xl px-1.5 py-1.5 transition-colors ${
                         selected
                           ? 'bg-[#0A3A6B] text-white shadow-sm dark:bg-[#F5B800] dark:text-[#031018]'
                           : 'text-[#466275] hover:bg-[#F2F6FA] dark:text-[#9BB8C4] dark:hover:bg-[#0B2536]'
@@ -599,7 +599,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
                         {cat.initial}
                       </span>
                       <span
-                        className={`mt-1 font-mono text-[9.5px] font-semibold tracking-[0.04em] uppercase ${
+                        className={`mt-1 whitespace-nowrap font-sans text-[9.5px] font-semibold leading-none tracking-[-0.02em] sm:text-[11px] ${
                           selected
                             ? 'text-white/90 dark:text-[#031018]/85'
                             : 'text-[#62748A] dark:text-[#8EAAB7]'
