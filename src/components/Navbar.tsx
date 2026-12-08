@@ -22,6 +22,7 @@ interface NavSubItem {
 
 interface NavGroup {
   id: PageId;
+  matchPages?: PageId[];
   label: string;
   items?: NavSubItem[];
 }
@@ -29,20 +30,34 @@ interface NavGroup {
 const NAV_GROUPS: NavGroup[] = [
   { id: 'home', label: 'Home' },
   {
-    id: 'mandates',
+    id: 'matrix',
+    matchPages: ['sankalp', 'edge', 'shift', 'matrix', 'matcher', 'mandates'],
     label: 'Products',
     items: [
       {
-        label: 'SANKALP, EDGE & SHIFT',
-        desc: 'Stock-SIP, growth-based, and ETF-focused products compared side by side',
-        page: 'mandates',
-        options: { mandatesTab: 'services' },
+        label: 'SANKALP',
+        desc: 'Monthly stock recommendation focused on long-term compounding',
+        page: 'sankalp',
+      },
+      {
+        label: 'EDGE',
+        desc: 'Fundamental strength paired with price momentum across up to 15 stocks',
+        page: 'edge',
+      },
+      {
+        label: 'SHIFT',
+        desc: 'Value & contrarian sector allocation through liquid ETFs',
+        page: 'shift',
+      },
+      {
+        label: 'Product Comparison Matrix',
+        desc: 'Compare SANKALP, EDGE, and SHIFT side by side across all parameters',
+        page: 'matrix',
       },
       {
         label: 'Product Matcher Quiz',
-        desc: '3-step alignment across role, volatility tolerance, and capital cadence',
-        page: 'mandates',
-        options: { mandatesTab: 'matcher' },
+        desc: '3-step alignment across objective, style, and portfolio usage',
+        page: 'matcher',
       },
     ],
   },
@@ -168,7 +183,9 @@ export default function Navbar({
         {/* Zone 2: Desktop Navigation (lg+) */}
         <nav className="hidden items-center gap-2 lg:flex" aria-label="Primary navigation">
           {NAV_GROUPS.map((group) => {
-            const isActive = currentPage === group.id;
+            const isActive = group.matchPages
+              ? group.matchPages.includes(currentPage)
+              : currentPage === group.id;
             const isOpen = openMenu === group.id;
             const hasSub = Boolean(group.items?.length);
 
@@ -223,25 +240,44 @@ export default function Navbar({
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 6, scale: 0.98 }}
                       transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                      className="absolute top-full left-0 z-50 w-[350px] pt-3"
+                      className="absolute top-full left-0 z-50 w-[360px] pt-3"
                     >
                       <div className="space-y-1 rounded-2xl border border-[#D4E2EE] bg-white/98 p-2 shadow-[0_24px_60px_-18px_rgba(4,47,71,0.24)] backdrop-blur-xl dark:border-[#1E4F63] dark:bg-[#051824]/98 dark:shadow-[0_28px_64px_-20px_rgba(0,0,0,0.88)]">
-                        {group.items.map((sub) => (
-                          <button
-                            key={sub.label}
-                            type="button"
-                            onClick={() => go(sub.page, sub.options)}
-                            className="group flex w-full cursor-pointer flex-col rounded-xl px-4 py-3 text-left transition-colors hover:bg-[#EAF1FB]/75 dark:hover:bg-[#0A2C3E]"
-                          >
-                            <span className="flex items-center justify-between text-[13px] font-semibold text-[#0A3A6B] group-hover:text-[#2B7A34] dark:text-[#F4F9FA] dark:group-hover:text-[#F5B800]">
-                              {sub.label}
-                              <ArrowRight className="h-3.5 w-3.5 -translate-x-1 text-[#2B7A34] opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100 dark:text-[#F5B800]" />
-                            </span>
-                            <span className="mt-1 font-prose text-xs font-normal leading-relaxed text-[#577483] dark:text-[#8EAAB7]">
-                              {sub.desc}
-                            </span>
-                          </button>
-                        ))}
+                        {group.items.map((sub) => {
+                          const isSubActive = !sub.options && currentPage === sub.page;
+                          return (
+                            <button
+                              key={sub.label}
+                              type="button"
+                              onClick={() => go(sub.page, sub.options)}
+                              className={`group flex w-full cursor-pointer flex-col rounded-xl px-4 py-2.5 text-left transition-colors ${
+                                isSubActive
+                                  ? 'bg-[#EAF1FB] dark:bg-[#0A2C3E]'
+                                  : 'hover:bg-[#EAF1FB]/75 dark:hover:bg-[#0A2C3E]'
+                              }`}
+                            >
+                              <span
+                                className={`flex items-center justify-between text-[13px] font-semibold ${
+                                  isSubActive
+                                    ? 'text-[#2B7A34] dark:text-[#F5B800]'
+                                    : 'text-[#0A3A6B] group-hover:text-[#2B7A34] dark:text-[#F4F9FA] dark:group-hover:text-[#F5B800]'
+                                }`}
+                              >
+                                {sub.label}
+                                <ArrowRight
+                                  className={`h-3.5 w-3.5 text-[#2B7A34] transition-all duration-200 dark:text-[#F5B800] ${
+                                    isSubActive
+                                      ? 'translate-x-0 opacity-100'
+                                      : '-translate-x-1 opacity-0 group-hover:translate-x-0 group-hover:opacity-100'
+                                  }`}
+                                />
+                              </span>
+                              <span className="mt-0.5 font-prose text-xs font-normal leading-relaxed text-[#577483] dark:text-[#8EAAB7]">
+                                {sub.desc}
+                              </span>
+                            </button>
+                          );
+                        })}
                       </div>
                     </motion.div>
                   )}
@@ -314,44 +350,63 @@ export default function Navbar({
             className="fixed inset-x-0 top-16 bottom-0 z-[60] overflow-y-auto border-t border-[#DCE7EC] bg-[#F7F9FC]/98 px-5 py-6 shadow-2xl backdrop-blur-xl sm:top-[72px] sm:px-6 lg:hidden dark:border-[#173E50] dark:bg-[#031018]/98"
           >
             <div className="mx-auto max-w-lg space-y-3.5 pb-[max(4rem,env(safe-area-inset-bottom))]">
-              {NAV_GROUPS.map((group) => (
-                <div
-                  key={group.id}
-                  className="rounded-2xl border border-[#D8E5EE] bg-white/90 p-4 shadow-[0_6px_20px_-14px_rgba(10,58,107,0.14)] dark:border-[#173E50] dark:bg-[#071E2C]/90"
-                >
-                  <button
-                    type="button"
-                    onClick={() => go(group.id)}
-                    className={`flex min-h-[40px] w-full cursor-pointer items-center justify-between font-heading text-base font-bold ${
-                      currentPage === group.id
-                        ? 'text-[#0A3A6B] dark:text-[#F5B800]'
-                        : 'text-[#0D2236] dark:text-[#E8F2F5]'
-                    }`}
+              {NAV_GROUPS.map((group) => {
+                const isGroupActive = group.matchPages
+                  ? group.matchPages.includes(currentPage)
+                  : currentPage === group.id;
+
+                return (
+                  <div
+                    key={group.id}
+                    className="rounded-2xl border border-[#D8E5EE] bg-white/90 p-4 shadow-[0_6px_20px_-14px_rgba(10,58,107,0.14)] dark:border-[#173E50] dark:bg-[#071E2C]/90"
                   >
-                    <span>{group.label}</span>
-                    <ArrowRight className="h-4 w-4 text-[#2B7A34] dark:text-[#F5B800]" />
-                  </button>
-                  {group.items && (
-                    <div className="mt-2 grid gap-1.5 border-t border-[#E6EFF3] pt-2.5 dark:border-[#153A4C]">
-                      {group.items.map((sub) => (
-                        <button
-                          key={sub.label}
-                          type="button"
-                          onClick={() => go(sub.page, sub.options)}
-                          className="flex cursor-pointer flex-col rounded-xl px-3 py-2 text-left transition-colors hover:bg-[#EAF1FB]/75 dark:hover:bg-[#0A293A]"
-                        >
-                          <span className="font-sans text-[13px] font-semibold text-[#0A3A6B] dark:text-[#F4F9FA]">
-                            {sub.label}
-                          </span>
-                          <span className="mt-0.5 font-prose text-[11.5px] leading-snug text-[#53707E] dark:text-[#8EAAB7]">
-                            {sub.desc}
-                          </span>
-                        </button>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              ))}
+                    <button
+                      type="button"
+                      onClick={() => go(group.id)}
+                      className={`flex min-h-[40px] w-full cursor-pointer items-center justify-between font-heading text-base font-bold ${
+                        isGroupActive
+                          ? 'text-[#0A3A6B] dark:text-[#F5B800]'
+                          : 'text-[#0D2236] dark:text-[#E8F2F5]'
+                      }`}
+                    >
+                      <span>{group.label}</span>
+                      <ArrowRight className="h-4 w-4 text-[#2B7A34] dark:text-[#F5B800]" />
+                    </button>
+                    {group.items && (
+                      <div className="mt-2 grid gap-1.5 border-t border-[#E6EFF3] pt-2.5 dark:border-[#153A4C]">
+                        {group.items.map((sub) => {
+                          const isSubActive = !sub.options && currentPage === sub.page;
+                          return (
+                            <button
+                              key={sub.label}
+                              type="button"
+                              onClick={() => go(sub.page, sub.options)}
+                              className={`flex cursor-pointer flex-col rounded-xl px-3 py-2 text-left transition-colors ${
+                                isSubActive
+                                  ? 'bg-[#EAF1FB] dark:bg-[#0A293A]'
+                                  : 'hover:bg-[#EAF1FB]/75 dark:hover:bg-[#0A293A]'
+                              }`}
+                            >
+                              <span
+                                className={`font-sans text-[13px] font-semibold ${
+                                  isSubActive
+                                    ? 'text-[#2B7A34] dark:text-[#F5B800]'
+                                    : 'text-[#0A3A6B] dark:text-[#F4F9FA]'
+                                }`}
+                              >
+                                {sub.label}
+                              </span>
+                              <span className="mt-0.5 font-prose text-[11.5px] leading-snug text-[#53707E] dark:text-[#8EAAB7]">
+                                {sub.desc}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
 
               <div className="space-y-3 pt-2">
                 {onOpenPortfolioRating && (

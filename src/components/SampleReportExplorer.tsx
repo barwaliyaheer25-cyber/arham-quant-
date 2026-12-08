@@ -506,7 +506,7 @@ export default function SampleReportExplorer({ onNavigate }: SampleReportExplore
                 label="Compare All Strategies"
                 variant="outline"
                 size="sm"
-                onClick={() => onNavigate('mandates', { mandatesTab: 'services' })}
+                onClick={() => onNavigate('matrix')}
                 className="w-full sm:w-auto"
               />
             </div>

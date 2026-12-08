@@ -4,34 +4,46 @@ import { ArrowRight, Gauge, Lock, LogOut } from 'lucide-react';
 import { FIRM } from './data/researchData';
 import {
   DeskTab,
-  MandatesTab,
   NavigateFn,
   PageId,
+  ProductPageId,
   RouteOptions,
 } from './types/navigation';
 import ArhamLogo from './components/ArhamLogo';
 import GovernanceDeskPage from './components/GovernanceDeskPage';
 import HomePage from './components/HomePage';
-import MandatesPage from './components/MandatesPage';
+import MatrixPage from './components/MatrixPage';
 import Navbar from './components/Navbar';
 import PortfolioLoginModal, {
   signOutPortalUser,
   usePortalUser,
 } from './components/PortfolioLoginModal';
 import PortfolioReviewTool from './components/PortfolioReviewTool';
+import ProductDetailPage from './components/ProductDetailPage';
+import ProductMatcherPage from './components/ProductMatcherPage';
 import { HeroEntrance, NovaButton, TextReveal } from './components/MotionPrimitives';
 
-const VALID_PAGES: PageId[] = ['home', 'mandates', 'desk', 'portfolio'];
+const PRODUCT_PAGES: ProductPageId[] = ['sankalp', 'edge', 'shift'];
+const VALID_PAGES: PageId[] = [
+  'home',
+  'sankalp',
+  'edge',
+  'shift',
+  'matrix',
+  'matcher',
+  'desk',
+  'portfolio',
+];
 
 function parseInitialPage(): PageId {
   const hash = window.location.hash.replace('#', '') as PageId;
+  if (hash === 'mandates') return 'matrix';
   return VALID_PAGES.includes(hash) ? hash : 'home';
 }
 
 export default function App() {
   const user = usePortalUser();
   const [page, setPage] = useState<PageId>(parseInitialPage);
-  const [mandatesTab, setMandatesTab] = useState<MandatesTab>('services');
   const [deskTab, setDeskTab] = useState<DeskTab>('enquire');
   const [preselectedMandate, setPreselectedMandate] = useState<string | undefined>(undefined);
   const [prefilledNotes, setPrefilledNotes] = useState<string | undefined>(undefined);
@@ -47,11 +59,13 @@ export default function App() {
   }, []);
 
   const navigate: NavigateFn = useCallback((nextPage: PageId, options?: RouteOptions) => {
-    const safePage: PageId =
-      nextPage === 'analytics' || nextPage === 'process' || nextPage === 'about'
-        ? 'home'
-        : nextPage;
-    if (options?.mandatesTab) setMandatesTab(options.mandatesTab);
+    let safePage: PageId = nextPage;
+    if (nextPage === 'analytics' || nextPage === 'process' || nextPage === 'about') {
+      safePage = 'home';
+    } else if (nextPage === 'mandates') {
+      safePage = options?.mandatesTab === 'matcher' ? 'matcher' : 'matrix';
+    }
+
     if (options?.deskTab) setDeskTab(options.deskTab);
     if (options?.preselectMandate) setPreselectedMandate(options.preselectMandate);
     if (options?.prefillNotes !== undefined) setPrefilledNotes(options.prefillNotes);
@@ -79,6 +93,8 @@ export default function App() {
   };
 
   const showFloatingRatingCta = page !== 'portfolio';
+  const isProductPage = (p: PageId): p is ProductPageId =>
+    PRODUCT_PAGES.includes(p as ProductPageId);
 
   return (
     <div className="relative flex min-h-screen flex-col bg-[#F7F9FC] text-[#052436] transition-colors duration-300 dark:bg-[#031018] dark:text-[#F4F9FA]">
@@ -100,13 +116,13 @@ export default function App() {
           >
             {page === 'home' && <HomePage onNavigate={navigate} />}
 
-            {page === 'mandates' && (
-              <MandatesPage
-                activeTab={mandatesTab}
-                onChangeTab={setMandatesTab}
-                onNavigate={navigate}
-              />
+            {isProductPage(page) && (
+              <ProductDetailPage productId={page} onNavigate={navigate} />
             )}
+
+            {page === 'matrix' && <MatrixPage onNavigate={navigate} />}
+
+            {page === 'matcher' && <ProductMatcherPage onNavigate={navigate} />}
 
             {page === 'desk' && (
               <GovernanceDeskPage

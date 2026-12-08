@@ -363,7 +363,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
                   variant="primary"
                   size="lg"
                   icon={<ArrowRight className="h-4 w-4" />}
-                  onClick={() => onNavigate('mandates', { mandatesTab: 'services' })}
+                  onClick={() => onNavigate('matrix')}
                   className="w-full sm:w-auto"
                 />
                 <NovaButton
@@ -901,38 +901,38 @@ export default function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* ── SECTION 7: SMOOTH NEXT-PAGE PORTAL (Home → Products & Matrix) ── */}
+      {/* ── SECTION 7: SMOOTH NEXT-PAGE PORTAL (Home → SANKALP & Individual Products) ── */}
       <NextPageTransition
         key="home-to-products"
         nextSectionLabel="Up Next · Research Products"
         nextPageTitle="SANKALP, EDGE & SHIFT"
-        nextPageSubtitle="Explore our three structured research products side by side, review client deliverables, and take the interactive Product Matcher Quiz."
-        primaryCtaLabel="Explore Strategies"
-        onNext={() => onNavigate('mandates', { mandatesTab: 'services' })}
+        nextPageSubtitle="Explore dedicated pages for each of our three research products, or review them side by side in the Product Comparison Matrix."
+        primaryCtaLabel="Explore SANKALP"
+        onNext={() => onNavigate('sankalp')}
         previewItems={[
           {
             title: 'SANKALP · Monthly Compounders',
             subtitle: 'One fundamentally researched stock each month for long-term wealth compounding.',
             dotClass: 'bg-[#2B7A34] dark:bg-[#7CD649]',
-            onClick: () => onNavigate('mandates', { mandatesTab: 'services' }),
+            onClick: () => onNavigate('sankalp'),
           },
           {
             title: 'EDGE · Fundamentum Growth',
             subtitle: 'Up to 15 stocks combining fundamental strength with price momentum.',
             dotClass: 'bg-[#0A3A6B] dark:bg-[#8CC4FF]',
-            onClick: () => onNavigate('mandates', { mandatesTab: 'services' }),
+            onClick: () => onNavigate('edge'),
           },
           {
             title: 'SHIFT · Value & Contrarian',
             subtitle: 'Data-driven value and contrarian sector allocation through liquid ETFs.',
             dotClass: 'bg-[#D39B12] dark:bg-[#F5B800]',
-            onClick: () => onNavigate('mandates', { mandatesTab: 'services' }),
+            onClick: () => onNavigate('shift'),
           },
           {
-            title: 'Product Matcher Quiz',
-            subtitle: 'Match your investing horizon, risk comfort, and capital cadence.',
+            title: 'Product Comparison Matrix',
+            subtitle: 'Compare all three research products side by side across 8 parameters.',
             dotClass: 'bg-[#0F766E] dark:bg-[#5EEAD4]',
-            onClick: () => onNavigate('mandates', { mandatesTab: 'matcher' }),
+            onClick: () => onNavigate('matrix'),
           },
         ]}
       />

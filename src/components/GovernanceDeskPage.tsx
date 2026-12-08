@@ -1515,20 +1515,20 @@ export default function GovernanceDeskPage({
           nextSectionLabel="Continue Exploring"
           nextPageTitle="Research Products & Home"
           nextPageSubtitle="Ready to explore our research strategies or start a conversation with the ARHAM QUANT research desk? Jump directly to any section."
-          primaryCtaLabel="Explore Strategies"
-          onNext={() => onNavigate('mandates', { mandatesTab: 'services' })}
+          primaryCtaLabel="Open Comparison Matrix"
+          onNext={() => onNavigate('matrix')}
           previewItems={[
             {
-              title: 'SANKALP, EDGE & SHIFT',
-              subtitle: 'Compare all three research products and client deliverables.',
+              title: 'Product Comparison Matrix',
+              subtitle: 'Compare SANKALP, EDGE, and SHIFT side by side across all parameters.',
               dotClass: 'bg-[#2B7A34] dark:bg-[#7CD649]',
-              onClick: () => onNavigate('mandates', { mandatesTab: 'services' }),
+              onClick: () => onNavigate('matrix'),
             },
             {
               title: 'Product Matcher Quiz',
               subtitle: 'Identify which research product aligns with your investing preferences.',
               dotClass: 'bg-[#0A3A6B] dark:bg-[#8CC4FF]',
-              onClick: () => onNavigate('mandates', { mandatesTab: 'matcher' }),
+              onClick: () => onNavigate('matcher'),
             },
             {
               title: 'Private Research Enquiry',

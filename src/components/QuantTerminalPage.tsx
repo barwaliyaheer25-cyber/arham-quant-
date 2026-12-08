@@ -145,11 +145,11 @@ export default function QuantTerminalPage({
           </div>
           <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
             <NovaButton
-              label="Explore Strategies"
+              label="Open Comparison Matrix"
               variant="gold"
               size="md"
               icon={<ArrowRight className="h-3.5 w-3.5" />}
-              onClick={() => onNavigate('mandates', { mandatesTab: 'services' })}
+              onClick={() => onNavigate('matrix')}
               className="w-full sm:w-auto"
             />
             <NovaButton
