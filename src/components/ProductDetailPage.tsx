@@ -1,5 +1,5 @@
 import { ArrowRight, CheckCircle2, Compass, Table2 } from 'lucide-react';
-import { DELIVERABLES, SERVICES } from '../data/researchData';
+import { SERVICES } from '../data/researchData';
 import { NavigateFn, ProductPageId } from '../types/navigation';
 import {
   DrawRule,
@@ -268,8 +268,7 @@ export default function ProductDetailPage({ productId, onNavigate }: ProductDeta
                     size="lg"
                     icon={<ArrowRight className="h-4 w-4" />}
                     onClick={() =>
-                      onNavigate('desk', {
-                        deskTab: 'enquire',
+                      onNavigate('enquiry', {
                         preselectMandate: svc.name,
                       })
                     }
@@ -470,57 +469,7 @@ export default function ProductDetailPage({ productId, onNavigate }: ProductDeta
         </div>
       </section>
 
-      {/* ── SECTION 4: SUBSCRIBER RESEARCH DELIVERY ── */}
-      <section className="border-t border-[#DCE6F0] py-12 sm:py-16 lg:py-20 dark:border-[#143748]">
-        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
-          <ScrollReveal y={18}>
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <p className="font-mono text-[11px] font-semibold tracking-[0.12em] text-[#2E7412] uppercase dark:text-[#63B631]">
-                  Subscriber Research Delivery
-                </p>
-                <h2 className="mt-2 font-heading text-2xl font-extrabold tracking-[-0.025em] text-[#0A3A6B] sm:text-3xl dark:text-[#F4F9FA]">
-                  What Every {svc.name} Subscription Includes
-                </h2>
-              </div>
-              <p className="max-w-md font-prose text-xs font-normal leading-relaxed text-[#557585] sm:text-sm dark:text-[#8EAAB7]">
-                Published research, periodic updates, and view notices are delivered strictly
-                through verified official channels.
-              </p>
-            </div>
-          </ScrollReveal>
-
-          {/* Mobile Clean Borderless Deliverables List (< md) */}
-          <div className="mt-6 divide-y divide-[#DCE6F0] border-y border-[#DCE6F0] md:hidden dark:divide-[#153A4C] dark:border-[#153A4C]">
-            {DELIVERABLES.map((item) => (
-              <div key={item.number} className="py-4">
-                <h3 className="font-heading text-[15px] font-bold tracking-[-0.02em] text-[#052436] dark:text-[#F4F9FA]">
-                  {item.title}
-                </h3>
-                <p className="editorial-note mt-1.5">{item.text}</p>
-              </div>
-            ))}
-          </div>
-
-          {/* Desktop / Tablet Five Deliverables Cards (md+) */}
-          <div className="mt-8 hidden items-stretch gap-5 md:grid md:grid-cols-2 lg:grid-cols-5">
-            {DELIVERABLES.map((item, idx) => (
-              <ScrollReveal key={item.number} delay={idx * 0.05} y={16} className="h-full">
-                <SpotlightCard className="arham-glass flex h-full flex-col justify-between rounded-2xl border border-[#C6DCE5] p-6 transition-transform duration-300 hover:-translate-y-1 dark:border-[#173D4F]">
-                  <div>
-                    <h3 className="font-heading text-base font-bold tracking-[-0.02em] text-[#052436] dark:text-[#F4F9FA]">
-                      {item.title}
-                    </h3>
-                    <p className="editorial-note mt-2.5 sm:mt-3">{item.text}</p>
-                  </div>
-                </SpotlightCard>
-              </ScrollReveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── SECTION 5: NEXT-PAGE TRANSITION ── */}
+      {/* ── SECTION 4: NEXT-PAGE TRANSITION ── */}
       <NextPageTransition
         key={nextPortal.key}
         nextSectionLabel={nextPortal.nextSectionLabel}

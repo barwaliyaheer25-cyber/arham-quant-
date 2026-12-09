@@ -63,14 +63,8 @@ const NAV_GROUPS: NavGroup[] = [
   },
   {
     id: 'desk',
-    label: 'Governance',
+    label: 'Investor Desk',
     items: [
-      {
-        label: 'Onboarding & Enquiry',
-        desc: '5-step SEBI onboarding sequence and private research enquiry desk',
-        page: 'desk',
-        options: { deskTab: 'enquire' },
-      },
       {
         label: 'SEBI Investor Charter',
         desc: 'Investor rights, obligations, and copyable regulatory identification ledger',
@@ -91,6 +85,7 @@ const NAV_GROUPS: NavGroup[] = [
       },
     ],
   },
+  { id: 'enquiry', label: 'Onboarding & Enquiry' },
 ];
 
 export default function Navbar({
@@ -315,7 +310,7 @@ export default function Navbar({
               label="Make an Enquiry"
               variant="primary"
               size="sm"
-              onClick={() => go('desk', { deskTab: 'enquire' })}
+              onClick={() => go('enquiry')}
             />
           </div>
 
@@ -440,7 +435,7 @@ export default function Navbar({
                   variant="primary"
                   size="md"
                   icon={<ArrowRight className="h-4 w-4" />}
-                  onClick={() => go('desk', { deskTab: 'enquire' })}
+                  onClick={() => go('enquiry')}
                   className="w-full"
                 />
               </div>

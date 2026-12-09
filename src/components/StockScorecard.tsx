@@ -231,8 +231,7 @@ export default function StockScorecard({ onNavigate, compact = false }: StockSco
                       <button
                         type="button"
                         onMouseDown={() =>
-                          onNavigate('desk', {
-                            deskTab: 'enquire',
+                          onNavigate('enquiry', {
                             prefillNotes: `Coverage request for stock: ${query}`,
                           })
                         }
@@ -291,8 +290,7 @@ export default function StockScorecard({ onNavigate, compact = false }: StockSco
             <button
               type="button"
               onClick={() =>
-                onNavigate('desk', {
-                  deskTab: 'enquire',
+                onNavigate('enquiry', {
                   prefillNotes: `Coverage request for: ${missedQuery}`,
                 })
               }

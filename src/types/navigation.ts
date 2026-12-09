@@ -9,12 +9,13 @@ export type PageId =
   | ProductPageId
   | 'matrix'
   | 'matcher'
+  | 'enquiry'
   | 'desk'
   | 'portfolio';
 
 export type AnalyticsTab = 'scorecard' | 'report' | 'predictor';
 export type MandatesTab = 'services' | 'matcher';
-export type DeskTab = 'enquire' | 'charter' | 'disclosures' | 'faqs';
+export type DeskTab = 'charter' | 'disclosures' | 'faqs';
 
 export interface RouteOptions {
   analyticsTab?: AnalyticsTab;

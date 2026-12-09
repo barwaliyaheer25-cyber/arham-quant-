@@ -14,6 +14,7 @@ import GovernanceDeskPage from './components/GovernanceDeskPage';
 import HomePage from './components/HomePage';
 import MatrixPage from './components/MatrixPage';
 import Navbar from './components/Navbar';
+import OnboardingEnquiryPage from './components/OnboardingEnquiryPage';
 import PortfolioLoginModal, {
   signOutPortalUser,
   usePortalUser,
@@ -31,6 +32,7 @@ const VALID_PAGES: PageId[] = [
   'shift',
   'matrix',
   'matcher',
+  'enquiry',
   'desk',
   'portfolio',
 ];
@@ -44,7 +46,7 @@ function parseInitialPage(): PageId {
 export default function App() {
   const user = usePortalUser();
   const [page, setPage] = useState<PageId>(parseInitialPage);
-  const [deskTab, setDeskTab] = useState<DeskTab>('enquire');
+  const [deskTab, setDeskTab] = useState<DeskTab>('charter');
   const [preselectedMandate, setPreselectedMandate] = useState<string | undefined>(undefined);
   const [prefilledNotes, setPrefilledNotes] = useState<string | undefined>(undefined);
   const [loginModalOpen, setLoginModalOpen] = useState(false);
@@ -124,13 +126,19 @@ export default function App() {
 
             {page === 'matcher' && <ProductMatcherPage onNavigate={navigate} />}
 
+            {page === 'enquiry' && (
+              <OnboardingEnquiryPage
+                onNavigate={navigate}
+                preselectedMandate={preselectedMandate}
+                prefilledNotes={prefilledNotes}
+              />
+            )}
+
             {page === 'desk' && (
               <GovernanceDeskPage
                 activeTab={deskTab}
                 onChangeTab={setDeskTab}
                 onNavigate={navigate}
-                preselectedMandate={preselectedMandate}
-                prefilledNotes={prefilledNotes}
               />
             )}
 

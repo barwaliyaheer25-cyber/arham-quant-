@@ -570,8 +570,7 @@ export default function PortfolioReviewTool({ onNavigate }: PortfolioReviewToolP
                   size="sm"
                   icon={<ArrowRight strokeWidth={1.8} className="h-3.5 w-3.5" />}
                   onClick={() =>
-                    onNavigate('desk', {
-                      deskTab: 'enquire',
+                    onNavigate('enquiry', {
                       preselectMandate: diagnostic.recommendedMandate,
                       prefillNotes: diagnostic.summaryText,
                     })

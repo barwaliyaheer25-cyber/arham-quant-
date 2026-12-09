@@ -250,7 +250,7 @@ export default function SampleReportExplorer({ onNavigate }: SampleReportExplore
                         </button>
                         <button
                           type="button"
-                          onMouseDown={() => onNavigate('desk', { deskTab: 'enquire' })}
+                          onMouseDown={() => onNavigate('enquiry')}
                           className="rounded-full border border-[#3E9B45]/60 bg-[#EAF6E8] px-3.5 py-1.5 font-sans text-[11px] font-semibold text-[#2B7A34] hover:bg-[#3E9B45] hover:text-white dark:border-[#63B631]/60 dark:bg-[#63B631]/15 dark:text-[#7CD649] dark:hover:bg-[#63B631] dark:hover:text-[#031018]"
                         >
                           Contact Research Desk
@@ -494,8 +494,7 @@ export default function SampleReportExplorer({ onNavigate }: SampleReportExplore
                 size="sm"
                 icon={<ArrowRight className="h-3.5 w-3.5" />}
                 onClick={() =>
-                  onNavigate('desk', {
-                    deskTab: 'enquire',
+                  onNavigate('enquiry', {
                     preselectMandate: selected.mandate,
                     prefillNotes: `Interested in ${selected.mandate} research reports (reviewed ${selected.company} sample format).`,
                   })

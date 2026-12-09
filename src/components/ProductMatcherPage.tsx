@@ -386,8 +386,7 @@ export default function ProductMatcherPage({ onNavigate }: ProductMatcherPagePro
                         size="md"
                         icon={<ArrowRight className="h-3.5 w-3.5" />}
                         onClick={() =>
-                          onNavigate('desk', {
-                            deskTab: 'enquire',
+                          onNavigate('enquiry', {
                             preselectMandate: matchedProfile.enquiryMandate,
                           })
                         }
@@ -407,18 +406,18 @@ export default function ProductMatcherPage({ onNavigate }: ProductMatcherPagePro
 
       {/* Next-Page Continuation Portal */}
       <NextPageTransition
-        key="matcher-to-desk"
-        nextSectionLabel="Up Next · Governance & Desk"
+        key="matcher-to-enquiry"
+        nextSectionLabel="Up Next · Client Desk"
         nextPageTitle="Onboarding & Enquiry"
         nextPageSubtitle="Review our SEBI client onboarding process, transparent research boundaries, and submit a private research enquiry directly to our desk."
         primaryCtaLabel="Continue to Onboarding & Enquiry"
-        onNext={() => onNavigate('desk', { deskTab: 'enquire' })}
+        onNext={() => onNavigate('enquiry')}
         previewItems={[
           {
             title: 'Onboarding & Enquiry',
             subtitle: 'SEBI client onboarding steps and private research enquiry desk.',
             dotClass: 'bg-[#2B7A34] dark:bg-[#7CD649]',
-            onClick: () => onNavigate('desk', { deskTab: 'enquire' }),
+            onClick: () => onNavigate('enquiry'),
           },
           {
             title: 'SEBI Charter & MITC',
